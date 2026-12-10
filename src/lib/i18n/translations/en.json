@@ -1,0 +1,601 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "solutions": "Green Energy",
+    "projects": "Landscape Lighting",
+    "products": "Products & Equipment",
+    "contact": "Contact",
+    "more": "More",
+    "companies": "Companies",
+    "team": "Team",
+    "partners": "Partners",
+    "news": "News",
+    "careers": "Careers",
+    "visit": "Visit"
+  },
+  "hero": {
+    "brand": "Mashariki Life",
+    "title": "New Life from the East",
+    "subtitle": "Warmth, brightness and technology for modern living in Rwanda.",
+    "description": "One-stop solutions for green energy and quality home lighting."
+  },
+  "greenEnergy": {
+    "eyebrow": "Green Energy",
+    "title": "Green energy solutions for homes and businesses.",
+    "subtitle": "Solar PV and energy storage products, with customized design, installation and maintenance.",
+    "cards": [
+      {
+        "title": "Solar Energy Storage Products",
+        "description": "PV panels and energy storage systems for residential, commercial and industrial use.",
+        "detail": "We supply, design, install and maintain residential, commercial and industrial PV and energy storage systems for household power, factory production and standby power for commercial parks. Backed by China's proven new energy technologies and supply chain, we help local clients cut power expenses and resolve unstable power issues."
+      },
+      {
+        "title": "Home Energy Solutions",
+        "description": "A smart home energy system that cuts household power costs and gives emergency backup power.",
+        "detail": "Flexibly integrating energy storage, PV systems and other devices, we create a diversified smart home energy ecosystem. It cuts household power costs, raises self-consumption of on-site renewable power and offers emergency backup power. The smart energy management system plans operation around your consumption patterns and peak and off-peak tariffs."
+      },
+      {
+        "title": "C&I Energy Storage Solutions",
+        "description": "Energy storage for industrial parks, charging hubs and commercial offices.",
+        "detail": "Our energy management system uses a cloud-edge-end collaborative architecture with flexibility, security and autonomous optimization. It serves zero-carbon industrial parks, PV-storage charging hubs and commercial offices, and covers peak load shifting, dynamic capacity upgrading, grid demand response and off-grid emergency power supply."
+      },
+      {
+        "title": "Solar + Storage + EV Charging",
+        "description": "PV generation, energy storage and smart chargers in one system, lowering power costs by 40%.",
+        "detail": "Solar power supplies the chargers first by day, and excess energy is stored and discharged at peak hours, lowering power costs by 40%. The system supports off-grid operation, reaches 95% overall efficiency and lifts renewable energy utilization by over 60%."
+      }
+    ]
+  },
+  "ecosystem": {
+    "whatWeDo": {
+      "eyebrow": "Products and services",
+      "title": "One stop for green energy and better home."
+    },
+    "selectedWork": {
+      "eyebrow": "Selected work",
+      "title": "Projects across cities, stadiums and landmarks."
+    },
+    "trustedWith": {
+      "eyebrow": "Authorized brands",
+      "title": "Official authorizations from leading brands."
+    }
+  },
+  "cta": {
+    "prefix": "Let's build",
+    "title": "Ready to power, light or elevate your next project?",
+    "description": "From a home solar system to city lighting, we design, supply, build and maintain across East Africa.",
+    "talkToTeam": "Talk to our team",
+    "exploreSolutions": "Explore solutions"
+  },
+  "about": {
+    "eyebrow": "Our Story",
+    "title": "One-stop for green energy and better home.",
+    "subtitle": "Rooted in Rwanda and serving the eight countries of East Africa with green energy, landscape lighting and quality home products.",
+    "profileEyebrow": "Company Profile",
+    "profileTitle": "Mashariki Life",
+    "profileSubtitle": "A comprehensive green industry service provider with deep market presence across East Africa.",
+    "profileIntro": "Mashariki Life is a comprehensive green industry service provider headquartered in Rwanda with deep market presence across eight East African countries.",
+    "allianceLabel": "Formed by the merger of Thinda and Thinko,",
+    "allianceDesc": "we integrate premium industrial resources from China and hold official authorized distribution rights for a full lineup of top-tier brands covering solar PV & energy storage systems, new energy vehicles, electric two-wheelers, indoor & outdoor lighting fixtures, and more.",
+    "processDesc": "We implement strict full-lifecycle quality control and deliver complete end-to-end supporting services.",
+    "coreSegmentsLabel": "Our three core business segments:",
+    "coreSegmentsDesc": "Green Energy, Landscape Lighting, Premium Home Living. We offer end-to-end services including product supply, customized solution design, engineering construction, investment and operation.",
+    "visionStatement": "We empower urban development with green technology and upgrade residential living standards via superior products, fully supporting East Africa's green urbanization drive and the pursuit of higher quality life.",
+    "segmentsEyebrow": "Our Three Core Segments",
+    "segmentsTitle": "End-to-end services across East Africa.",
+    "segmentsSubtitle": "From product supply to engineering construction, we deliver end-to-end green solutions.",
+    "segments": {
+      "greenEnergy": "Green Energy",
+      "greenEnergyDesc": "Solar PV, storage, hybrid systems for homes, businesses and utilities.",
+      "landscapeLighting": "Landscape Lighting",
+      "landscapeLightingDesc": "Urban, park & waterfront lighting design and construction.",
+      "premiumHome": "Premium Home Living",
+      "premiumHomeDesc": "Premium home materials, finishes and smart living solutions."
+    },
+    "thinda": {
+      "title": "Thinda — Landscape Lighting Specialists",
+      "description": "Founded in Rwanda, Thinda provides complete landscape lighting services, from design to maintenance: customized lighting design, fixture & display screen supply, intelligent infrastructure construction, green energy deployment, power supply & distribution, and engineering construction & maintenance.",
+      "valueLabel": "Business Value:",
+      "valueDesc": "We provide customized green lighting solutions with clear cost and savings figures: power consumption, operational cost savings, investment payback period, and investment & operation cooperation models. We maintain a complete authorized industrial ecosystem for high-end indoor & outdoor lighting fixtures imported from China.",
+      "scopeLabel": "Scope of Work:",
+      "scopeDesc": "Our core service scope includes urban nightscape illumination, roadway lighting, architectural landscape lighting, park & commercial complex lighting renovation and upgrade projects.",
+      "services": [
+        "Lighting Design",
+        "Lighting Fixtures and Display Screens",
+        "Smart Infrastructure",
+        "Green Energy",
+        "Power Supply and Distribution",
+        "Construction Engineering"
+      ]
+    },
+    "thinko": {
+      "title": "Thinko — Smart & Green Energy Systems",
+      "description": "Established in Rwanda, Thinko New Green Energy is an innovative tech enterprise focused on the integration of green energy and smart city infrastructure.",
+      "valueLabel": "Value Proposition:",
+      "valueDesc": "We deliver full-scenario low-carbon, cost-effective green energy solutions for residential and commercial clients, including solar PV & energy storage systems, eco home lighting, new energy vehicles and charging hardware.",
+      "ecosystemLabel": "Ecosystem Integration:",
+      "ecosystemDesc": "Centered on integrated solar-storage-charging technology, we unify hardware manufacturing partners and intelligent management systems to provide localized end-to-end services.",
+      "products": [
+        "Solar Energy Storage Products",
+        "Residential Solar Systems",
+        "Eco-Friendly Home Lighting",
+        "Commercial & Industrial Green Power Grids",
+        "New Energy Vehicles & Charging Equipment",
+        "Green Power Engineering & Construction"
+      ]
+    },
+    "cta": {
+      "prefix": "Let's build",
+      "title": "Ready to power, light or elevate your next project?",
+      "description": "From a home solar system to city lighting, we design, supply, build and maintain across East Africa.",
+      "contactBtn": "Contact Us",
+      "exploreBtn": "Explore Solutions"
+    }
+  },
+  "solutions": {
+    "eyebrow": "Green Energy",
+    "title": "Thinko Green Energy Solutions.",
+    "subtitle": "Integrated systems for homes, industry and future-ready power infrastructure.",
+    "eyebrowEcosystem": "Ecosystem",
+    "titleEcosystem": "Four focused Green Energy sectors."
+  },
+  "products": {
+    "eyebrow": "Quality Home",
+    "heroTitle": "An elevated lifestyle, crafted in the East",
+    "heroSubtitle": "We curate premium home goods and complete renovation supplies imported from China, building a localized one-stop home procurement platform in East Africa to bring refined modern living to every household.",
+    "heroDescription": "From premium furnishings to complete renovation kits — we source, curate and deliver the finest Chinese-manufactured home products across East Africa.",
+    "ctaExplore": "Explore Solutions",
+    "ctaContact": "Contact Us",
+    "galleryEyebrow": "Full Product Portfolio Showcase",
+    "galleryTitle": "Discover our complete range of premium home products.",
+    "lightingSolutionsEyebrow": "Featured Lighting Solutions",
+    "lightingSolutionsTitle": "Premium lighting systems for every environment.",
+    "lightingSolutionsSubtitle": "From intelligent street infrastructure to refined indoor and outdoor architectural lighting — engineered for modern African spaces.",
+    "lightingCard1Title": "Smart Energy-Saving Street Lamps",
+    "lightingCard1Desc": "Intelligent roadway and urban landscape lighting featuring smart dimming, integrated public Wi-Fi options, and 5G micro base station support.",
+    "lightingCard1Tag1": "Smart Dimming",
+    "lightingCard1Tag2": "Public Wi-Fi",
+    "lightingCard1Tag3": "5G Ready",
+    "lightingCard1Tag4": "IP66 Rated",
+    "lightingCard2Title": "Smart Indoor Lighting",
+    "lightingCard2Desc": "Premium indoor architectural lighting featuring main lighting elements (recessed downlights, magnetic track spotlights, pendant lamps) and auxiliary atmosphere control (flexible LED light strips, decorative wall lamps).",
+    "lightingCard2Tag1": "Recessed Downlights",
+    "lightingCard2Tag2": "Track Spotlights",
+    "lightingCard2Tag3": "LED Strips",
+    "lightingCard2Tag4": "Atmosphere Control",
+    "lightingCard3Title": "Outdoor & Landscape Lamps",
+    "lightingCard3Desc": "IP-rated durable architectural and garden lighting solutions, including outdoor lawn lamps, underground lights, wall washers, and decorative festival lighting.",
+    "lightingCard3Tag1": "IP65 Waterproof",
+    "lightingCard3Tag2": "Wall Washers",
+    "lightingCard3Tag3": "Lawn Lamps",
+    "lightingCard3Tag4": "Festival Lighting",
+    "lightingCard4Title": "Home Lamps",
+    "lightingCard4Desc": "Ambient Home Lamps & Decorative Lights: Functional and artistic lighting solutions designed to elevate home interiors. This includes smart LED lamps, customizable accent lights, and energy-efficient fixtures that adapt to various residential moods and setups.",
+    "lightingCard4Tag1": "Smart LED Lamps",
+    "lightingCard4Tag2": "Accent Lighting",
+    "lightingCard4Tag3": "Energy-Efficient Fixtures",
+    "lightingCard4Tag4": "Affordable Pricing",
+    "lightingCard5Title": "Display Products",
+    "lightingCard5Desc": "High-performance lighting solutions for commercial and industrial applications, including LED Display screens, high bay lights, and specialized task lighting.",
+    "lightingCard5Tag1": "LED Display Screens",
+    "lightingCard5Tag2": "High Bay Lights",
+    "lightingCard5Tag3": "Specialized Task Lighting",
+    "lightingCard5Tag4": "Energy-Efficient Solutions",
+    "lightingCard6Title": "Solar Panels with Battery Storage and Inverter",
+    "lightingCard6Desc": "High-efficiency solar photovoltaic modules integrated with advanced battery storage and smart inverters, delivering continuous clean power and seamless energy independence for commercial and residential properties.",
+    "lightingCard6Tag1": "Energy-Efficient",
+    "lightingCard6Tag2": "Battery Storage",
+    "lightingCard6Tag3": "Smart Inverter",
+    "lightingCard6Tag4": "Commercial & Residential",
+    "lightingImagePlaceholder": "Photo coming soon",
+    "lightingWhatsappCta": "Inquire via WhatsApp",
+    "sustainabilityEyebrow": "Our Commitment",
+    "sustainabilityTitle": "Our Commitment to Better Living",
+    "sustainabilityP1": "Delivering superior living standards lies at the heart of everything we do. From raw material sourcing and production manufacturing to regional distribution, we prioritize eco-friendliness, energy efficiency, circular sustainability and environmental accountability at every stage.",
+    "missionLabel": "Our mission:",
+    "sustainabilityP2": "Deliver high-performance, long-lasting products while minimizing carbon footprints, striking a perfect balance between comfortable living and environmental protection.",
+    "sustainabilityBanner": "We provide full-cycle professional support for all partners"
+  },
+  "projects": {
+    "eyebrow": "Portfolio",
+    "title": "Projects that light, power and move Africa.",
+    "subtitle": "Explore our products and delivered projects — filter by category to see how it comes together."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's talk.",
+    "subtitle": "Project brief, partnership, press or a career question — we'd love to hear from you.",
+    "sendMessage": "Send a message",
+    "getInTouch": "Get in touch.",
+    "fullName": "Full name",
+    "email": "Email",
+    "company": "Company",
+    "phone": "Phone",
+    "enquiryType": "Enquiry type",
+    "message": "Message",
+    "general": "General",
+    "solutions": "Solutions",
+    "products": "Products",
+    "partnerships": "Partnerships",
+    "press": "Press",
+    "careers": "Careers",
+    "sendMessageBtn": "Send message",
+    "messageSent": "Message sent ✓",
+    "headquarters": "Headquarters",
+    "kigali": "Kigali, Rwanda",
+    "divisions": "Divisions",
+    "thinda": "Thinda — thindacoltd@gmail.com",
+    "thinko": "Thinko — thinkocoltd@gmail.com",
+    "groove": "Mashariki Groove — masharikigroove@gmail.com",
+    "kgStreet": "KN 89 St, No. 19"
+  },
+  "companies": {
+    "eyebrow": "Our Companies",
+    "title": "Our companies.",
+    "subtitle": "Mashariki Life was formed by Thinda and Thinko. Each company keeps its own specialty.",
+    "details": [
+      "Mashariki Life brings Thinda and Thinko together as a one-stop provider of green energy, landscape lighting and quality home products.",
+      "Lighting design, lighting fixtures and display screens, intelligent construction, power supply and distribution, and construction engineering.",
+      "Solar energy storage products, solar household products, commercial and industrial green power, new energy vehicles and charging equipment.",
+      "Craft beer from the container bar, live matches on a big LED screen, garden tents for groups, and a place to see Mashariki Life lighting in real use."
+    ]
+  },
+  "team": {
+    "eyebrow": "People",
+    "title": "The people behind Mashariki Life.",
+    "subtitle": "A multidisciplinary team of engineers, designers, operators and creatives — headquartered in Kigali, working across Africa.",
+    "eyebrowLeadership": "Leadership & Team",
+    "titleLeadership": "Meet the people building the future from the East."
+  },
+  "news": {
+    "eyebrow": "News & Media",
+    "title": "The latest from Mashariki.",
+    "subtitle": "Announcements, projects and press releases from across the group."
+  },
+  "partners": {
+    "eyebrow": "Partners",
+    "title": "Authorized brands, genuine products.",
+    "subtitle": "We hold official authorizations from leading brands and guarantee product quality from the source.",
+    "eyebrowEcosystem": "Authorized brands",
+    "titleEcosystem": "Brands we are authorized to supply."
+  },
+  "careers": {
+    "eyebrow": "Careers",
+    "title": "Build the future — from the East.",
+    "subtitle": "We hire engineers, designers, sales leaders, technicians and creators who want to shape modern Africa.",
+    "openRoles": "Open roles",
+    "currentlyHiring": "Currently hiring.",
+    "culture": "Culture",
+    "whatWeOffer": "What we offer.",
+    "values": {
+      "impact": {
+        "title": "Impact",
+        "desc": "Ship work that lights and powers real communities."
+      },
+      "growth": {
+        "title": "Growth",
+        "desc": "Global tech partners, continuous learning."
+      },
+      "team": {
+        "title": "Team",
+        "desc": "Multidisciplinary, multicultural, ambitious."
+      },
+      "rewards": {
+        "title": "Rewards",
+        "desc": "Competitive pay, health cover, project bonuses."
+      }
+    }
+  },
+  "footer": {
+    "subscribe": "Subscribe",
+    "emailPlaceholder": "Your email",
+    "copyright": "All rights reserved.",
+    "kigali": "Kigali, Rwanda.",
+    "group": "Group",
+    "businesses": "Businesses",
+    "explore": "Explore",
+    "description": "New Life from the East. One-stop for green energy and better home, rooted in Rwanda and serving East Africa.",
+    "subscribeSuccess": "Thank you for subscribing to Mashariki Life!",
+    "subscribeError": "Sorry, we could not subscribe you. Please try again later.",
+    "registered": "Registered",
+    "registeredValue": "Mashariki Life Group — registered in Rwanda",
+    "companyCode": "Company Code / TIN",
+    "viewLocation": "View location on Google Maps"
+  },
+  "stats": {
+    "countries": "Countries served",
+    "projects": "Projects completed",
+    "years": "Years experience",
+    "brands": "Authorized brands"
+  },
+  "divisions": {
+    "greenEnergy": {
+      "name": "Green Energy",
+      "desc": "Solar PV, storage, hybrid systems",
+      "detail": "Residential, commercial and industrial solar PV and energy storage systems: product supply, customized design, installation and maintenance."
+    },
+    "landscapeLighting": {
+      "name": "Landscape Lighting",
+      "desc": "Urban, road and architectural lighting",
+      "detail": "Urban nightscape lighting, road lighting, architectural landscape lighting, and lighting renovation for parks and commercial areas."
+    },
+    "qualityHome": {
+      "name": "Quality Home",
+      "desc": "Home lamps, decoration materials, appliances",
+      "detail": "High-quality home lamps, decoration materials and household appliances selected from China for a comfortable, modern home."
+    },
+    "smartCities": {
+      "name": "Smart Street Lights",
+      "desc": "Smart dimming, public Wi-Fi, 5G ready",
+      "detail": "Intelligent lighting with smart dimming, public Wi-Fi, 5G micro base station, intelligent security, environmental monitoring, public address and emergency rescue."
+    },
+    "engineering": {
+      "name": "Design & Engineering",
+      "desc": "Solution design and project construction",
+      "detail": "Integrated design and construction for lighting and green power projects, including lighting design, power supply and distribution."
+    },
+    "displayScreens": {
+      "name": "Display Screens",
+      "desc": "Indoor and outdoor LED display screens",
+      "detail": "Indoor and outdoor LED display screens for venues, stages, shops and public spaces, available to buy or rent."
+    },
+    "construction": {
+      "name": "Installation & Maintenance",
+      "desc": "Construction, installation, after-sales",
+      "detail": "Project construction, installation and after-sales maintenance for lighting and green energy systems."
+    },
+    "energyStorage": {
+      "name": "Energy Storage",
+      "desc": "Residential and C&I energy storage",
+      "detail": "Residential and commercial and industrial energy storage systems, in indoor and outdoor cabinets from 25 kW / 50 kWh to 100 kW / 239 kWh."
+    },
+    "newEnergyVehicles": {
+      "name": "New Energy Vehicles",
+      "desc": "EVs, motorcycles, chargers",
+      "detail": "Sales and supporting services for new energy vehicles and electric motorcycles, with EV chargers, e-bike charging stations and battery swapping cabinets."
+    },
+    "buildingMaterials": {
+      "name": "Building Materials",
+      "desc": "Doors, windows, bathroom fittings",
+      "detail": "Bathroom sanitary products, customized high-end doors and windows, floor tiles and flooring for home decoration."
+    }
+  },
+  "companiesData": {
+    "masharikiLife": {
+      "tag": "The Group",
+      "tagline": "One-stop for green energy and better home."
+    },
+    "thinda": {
+      "tag": "Landscape Lighting",
+      "tagline": "Urban nightscape, road and architectural lighting, from design to maintenance."
+    },
+    "thinko": {
+      "tag": "Green Energy Technology",
+      "tagline": "Solar, energy storage and charging solutions for homes and businesses."
+    },
+    "masharikiGroove": {
+      "tag": "Garden Lounge & Bar · Kigali",
+      "tagline": "A garden lounge and bar in Kigali, under a giant tree wrapped in lights."
+    }
+  },
+  "language": {
+    "en": "EN",
+    "zh": "中文"
+  },
+  "home": {
+    "division": "Division",
+    "discover": "Discover",
+    "allProjects": "All projects",
+    "imageOf": "Image {current} of {total}",
+    "closeFullscreen": "Close full-screen view",
+    "scrollHint": "Scroll horizontally to view the next image",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "thumbnails": "Gallery thumbnails"
+  },
+  "cookieConsent": {
+    "title": "Cookies & Privacy Consent",
+    "description": "We value your privacy. We use cookies and related technologies to optimize your experience, provide security, and understand how our website is used. Please choose whether you accept or deny cookies.",
+    "accept": "Accept cookies",
+    "deny": "Deny",
+    "cookiePolicy": "Cookie Policy",
+    "privacyPolicy": "Privacy Policy",
+    "settings": "Cookie Settings"
+  },
+  "gallery": {
+    "categories": {
+      "all": "All",
+      "urbanlighting": "Urban Lighting",
+      "landscape": "Landscape",
+      "smartcity": "Smart City",
+      "stadium": "Stadium",
+      "displays": "Displays",
+      "stage": "Stage",
+      "products": "Products",
+      "corporate": "Corporate",
+      "solarandstorage": "Solar & Storage"
+    },
+    "viewDetails": "View details",
+    "noMatches": "No items match your search.",
+    "technicalSpecifications": "Technical specifications",
+    "features": "Structural & engineering features",
+    "caseStudy": "Case study",
+    "requestQuote": "Request a quote",
+    "close": "Close",
+    "items": {
+      "hqBuilding": "Mashariki Life headquarters, Kigali",
+      "cityNightAerial": "Urban night lighting master plan",
+      "cityLedAerial": "Media facade & architectural LED",
+      "batteryStorage": "Utility battery energy storage",
+      "solarHomeDiagram": "Residential solar PV system",
+      "smartCityDiagram": "Smart city power & data network",
+      "solarParkingCanopy": "Solar parking canopy",
+      "evChargers": "EV chargers & infrastructure",
+      "waterfrontPavilion": "Waterfront public realm",
+      "urbanNightWaterfront": "Urban waterfront lighting",
+      "landscapePlaza": "Historic plaza lighting",
+      "stadiumAerial": "Sports stadium lighting",
+      "stationHallLighting": "Transit hub lighting",
+      "concertStage": "Live event production & stages",
+      "indoorLamps": "Bespoke indoor lighting",
+      "stageMovingLight": "Stage dynamic fixtures",
+      "stadiumLights1": "Arena floodlighting system",
+      "stadiumLights2": "High mast athletic lighting",
+      "stadiumLights3": "Perimeter digital signage",
+      "productSolar": "Monocrystalline Solar Modules",
+      "productInverter": "Hybrid Power Inverters",
+      "productBattery": "Residential Energy Storage",
+      "productPanel": "Commercial PV Modules",
+      "stageRigging": "Aluminum Truss Systems",
+      "stageScreen": "Rental LED Wall Modules",
+      "stageConcert": "Live Event Laser Systems",
+      "stageLighting": "Intelligent Beam Fixtures",
+      "lawnLamps": "Decorative Lawn & Garden Lamps",
+      "ledIndoorScreen": "Indoor LED Display Screen",
+      "ledOutdoorScreen": "Outdoor LED Display Screen",
+      "ledTransparent": "Transparent & Flexible LED",
+      "longiPanel": "LONGi Hi-MO 9 PV Modules",
+      "megatankStorage": "Megatank GC Energy Storage",
+      "smartStreetLamp": "Smart Street Lamps",
+      "ebikeCharging": "E-bike Charging & Battery Swap"
+    },
+    "descriptions": {
+      "hqBuilding": "Mashariki Life headquarters, Kigali",
+      "cityNightAerial": "Urban night lighting master plan",
+      "cityLedAerial": "Media facade & architectural LED",
+      "batteryStorage": "Utility battery energy storage",
+      "solarHomeDiagram": "Residential solar PV system",
+      "smartCityDiagram": "Smart city power & data network",
+      "solarParkingCanopy": "Solar parking canopy",
+      "evChargers": "EV chargers & infrastructure",
+      "waterfrontPavilion": "Waterfront public realm",
+      "urbanNightWaterfront": "Urban waterfront lighting",
+      "landscapePlaza": "Historic plaza lighting",
+      "stadiumAerial": "Sports stadium lighting",
+      "stationHallLighting": "Transit hub lighting",
+      "concertStage": "Live event production & stages",
+      "indoorLamps": "Bespoke indoor lighting",
+      "stageMovingLight": "Stage dynamic fixtures",
+      "stadiumLights1": "Arena floodlighting system",
+      "stadiumLights2": "High mast athletic lighting",
+      "stadiumLights3": "Perimeter digital signage",
+      "productSolar": "Monocrystalline Solar Modules",
+      "productInverter": "Hybrid Power Inverters",
+      "productBattery": "Residential Energy Storage",
+      "productPanel": "Commercial PV Modules",
+      "stageRigging": "Aluminum Truss Systems",
+      "stageScreen": "Rental LED Wall Modules",
+      "stageConcert": "Live Event Laser Systems",
+      "stageLighting": "Intelligent Beam Fixtures",
+      "lawnLamps": "Decorative Lawn & Garden Lamps",
+      "ledIndoorScreen": "Indoor LED Display Screen",
+      "ledOutdoorScreen": "Outdoor LED Display Screen",
+      "ledTransparent": "Transparent & Flexible LED",
+      "longiPanel": "LONGi Hi-MO 9 PV Modules",
+      "megatankStorage": "Megatank GC Energy Storage",
+      "smartStreetLamp": "Smart Street Lamps",
+      "ebikeCharging": "E-bike Charging & Battery Swap"
+    },
+    "specLabels": {
+      "Laser power": "Laser power",
+      "Beam divergence": "Beam divergence",
+      "Control": "Control",
+      "Pixel pitch": "Pixel pitch",
+      "Brightness": "Brightness",
+      "Refresh rate": "Refresh rate",
+      "Contrast ratio": "Contrast ratio",
+      "Cabinet": "Cabinet",
+      "Viewing angle": "Viewing angle",
+      "Lifespan": "Lifespan",
+      "Protection rating": "Protection rating",
+      "Operating temperature": "Operating temperature",
+      "Transparency": "Transparency",
+      "Weight": "Weight",
+      "Thickness": "Thickness",
+      "Model": "Model",
+      "Power output": "Power output",
+      "Cell technology": "Cell technology",
+      "Module efficiency": "Module efficiency",
+      "Bifaciality": "Bifaciality",
+      "Temperature coefficient": "Temperature coefficient",
+      "Warranty": "Warranty",
+      "Series": "Series",
+      "Power / capacity": "Power / capacity",
+      "Cell chemistry": "Cell chemistry",
+      "Installation": "Installation",
+      "Grid modes": "Grid modes",
+      "Cooling": "Cooling",
+      "Safety": "Safety",
+      "Luminaire": "Luminaire",
+      "Pole height": "Pole height",
+      "Connectivity": "Connectivity",
+      "Options": "Options",
+      "Protection": "Protection",
+      "Charging station": "Charging station",
+      "Swap cabinet": "Swap cabinet",
+      "Swap time": "Swap time",
+      "Activation": "Activation"
+    },
+    "featureText": {
+      "stageConcert": {
+        "0": "Professional-grade system design",
+        "1": "Modular installation and maintenance",
+        "2": "Energy-efficient operation",
+        "3": "Adaptable project configuration"
+      },
+      "ledIndoorScreen": {
+        "0": "Professional-grade system design",
+        "1": "Modular installation and maintenance",
+        "2": "Energy-efficient operation",
+        "3": "Adaptable project configuration"
+      },
+      "ledOutdoorScreen": {
+        "0": "Professional-grade system design",
+        "1": "Modular installation and maintenance",
+        "2": "Energy-efficient operation",
+        "3": "Adaptable project configuration"
+      },
+      "ledTransparent": {
+        "0": "Professional-grade system design",
+        "1": "Modular installation and maintenance",
+        "2": "Energy-efficient operation",
+        "3": "Adaptable project configuration"
+      },
+      "longiPanel": {
+        "0": "Professional-grade system design",
+        "1": "Modular installation and maintenance",
+        "2": "Energy-efficient operation",
+        "3": "Adaptable project configuration"
+      },
+      "megatankStorage": {
+        "0": "Professional-grade system design",
+        "1": "Modular installation and maintenance",
+        "2": "Energy-efficient operation",
+        "3": "Adaptable project configuration"
+      },
+      "smartStreetLamp": {
+        "0": "Professional-grade system design",
+        "1": "Modular installation and maintenance",
+        "2": "Energy-efficient operation",
+        "3": "Adaptable project configuration"
+      },
+      "ebikeCharging": {
+        "0": "Professional-grade system design",
+        "1": "Modular installation and maintenance",
+        "2": "Energy-efficient operation",
+        "3": "Adaptable project configuration"
+      }
+    },
+    "caseStudies": {
+      "stageConcert": "Configured for commercial, infrastructure and public-space projects across East Africa.",
+      "ledIndoorScreen": "Configured for commercial, infrastructure and public-space projects across East Africa.",
+      "ledOutdoorScreen": "Configured for commercial, infrastructure and public-space projects across East Africa.",
+      "ledTransparent": "Configured for commercial, infrastructure and public-space projects across East Africa.",
+      "longiPanel": "Configured for commercial, infrastructure and public-space projects across East Africa.",
+      "megatankStorage": "Configured for commercial, infrastructure and public-space projects across East Africa.",
+      "smartStreetLamp": "Configured for commercial, infrastructure and public-space projects across East Africa.",
+      "ebikeCharging": "Configured for commercial, infrastructure and public-space projects across East Africa."
+    }
+  }
+}

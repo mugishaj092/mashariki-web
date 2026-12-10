@@ -1,0 +1,6 @@
+{
+  "name": "Mashariki Life",
+  "description": "Green energy, smart lighting, and better living — powering Africa with Thinda, Thinko and Mashariki Groove.",
+  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"],
+  "permissions": []
+}

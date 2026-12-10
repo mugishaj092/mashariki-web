@@ -1,0 +1,49 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+.output
+.vinxi
+.tanstack/**
+.nitro
+*.local
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# Local settings (copy .env.example to .env)
+.env
+
+# Ignore heavy image assets: loose catalogue pages in public/ and the unused
+# upload library stay on the local machine only.
+public/*.HEIC
+public/*.heic
+public/*.png
+public/*.PNG
+public/*.jpg
+public/*.jpeg
+public/uploads/
+# ...except the logos the site actually uses
+!public/brand-logo.png
+!public/logo.png
+!public/life.png
+!public/brand.png

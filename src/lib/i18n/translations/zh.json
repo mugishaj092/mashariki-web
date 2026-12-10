@@ -1,0 +1,648 @@
+{
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "solutions": "绿色能源",
+    "projects": "景观照明",
+    "products": "产品与设备",
+    "contact": "联系我们",
+    "more": "更多",
+    "companies": "公司",
+    "team": "团队",
+    "partners": "合作伙伴",
+    "news": "新闻",
+    "careers": "职业",
+    "visit": "访问"
+  },
+  "hero": {
+    "brand": "Mashariki Life",
+    "title": "来自东方的新生活",
+    "subtitle": "为卢旺达带来来自东方的温馨、光明与科技新生活。",
+    "description": "中高端绿色能源与品质家居照明一站式解决方案。"
+  },
+  "greenEnergy": {
+    "eyebrow": "绿色能源",
+    "title": "面向家庭与企业的绿色能源解决方案。",
+    "subtitle": "光伏与储能产品供应，以及定制化方案设计、安装施工与运维服务。",
+    "cards": [
+      {
+        "title": "光伏储能产品",
+        "description": "面向户用及工商业的光伏组件与储能系统。",
+        "detail": "业务覆盖户用、工商业太阳能光伏系统与储能发电系统的产品供应、定制化方案设计、安装施工及运维服务，可满足家庭日常用电、工厂生产供电、商业园区稳压备电等需求。依托中国成熟新能源技术与供应链优势，为当地用户降低用电成本、解决电力不稳难题。"
+      },
+      {
+        "title": "家庭能源生态解决方案",
+        "description": "降低家庭用电成本并提供应急备用电源的家庭智慧能源系统。",
+        "detail": "通过灵活配置储能、光伏系统等设备，打造多元化的家庭智慧能源生态系统，实现降低家庭用电成本、提高新能源发电自耗率以及应急备用电源等功能。家庭智慧能源管理系统可依据用电习惯和峰谷电价制定智能运行方案。"
+      },
+      {
+        "title": "工商业储能解决方案",
+        "description": "适用于工业园区、光储充电站与商业写字楼的储能方案。",
+        "detail": "以数字化技术构建云边端协同体系，具备灵活适配、安全可靠、智能寻优等优势，可应用于零碳工业园区、光储充电站、商业写字楼等工商业场景，满足削峰填谷、动态增容、需求侧响应、应急备电等应用需求。"
+      },
+      {
+        "title": "光伏储充一体化解决方案",
+        "description": "整合光伏发电、储能与智能充电设备，降低 40% 用电成本。",
+        "detail": "白天光伏发电优先供给充电桩使用，余电存入储能系统，并在电价高峰时段放电，降低 40% 用电成本。系统支持离网运行，综合效率高达 95%，可提升绿电利用率 60% 以上。"
+      }
+    ]
+  },
+  "ecosystem": {
+    "whatWeDo": {
+      "eyebrow": "产品与服务",
+      "title": "绿色能源与品质家居，一站式服务。"
+    },
+    "selectedWork": {
+      "eyebrow": "精选项目",
+      "title": "遍及城市、场馆与地标的项目。"
+    },
+    "trustedWith": {
+      "eyebrow": "授权品牌",
+      "title": "一线品牌官方授权。"
+    }
+  },
+  "cta": {
+    "prefix": "让我们一起",
+    "title": "准备好为您的下一个项目供电、照明或升级了吗？",
+    "description": "从家庭光伏系统到城市照明，我们在东非提供设计、供货、施工与运维服务。",
+    "talkToTeam": "与我们的团队交谈",
+    "exploreSolutions": "探索解决方案"
+  },
+  "about": {
+    "eyebrow": "我们的故事",
+    "title": "绿色能源与品质家居一站式服务。",
+    "subtitle": "扎根卢旺达、深耕东非八国，提供绿色能源、景观照明与品质家居产品及服务。",
+    "profileEyebrow": "公司简介",
+    "profileTitle": "Mashariki Life",
+    "profileSubtitle": "一家综合性绿色产业服务商，在东非各地拥有深厚的市场影响力。",
+    "profileIntro": "Mashariki Life是一家综合性绿色产业服务商，总部位于卢旺达，在东非八个国家拥有深厚的市场影响力。",
+    "allianceLabel": "由 Thinda 与 Thinko 合并而成，",
+    "allianceDesc": "我们整合来自中国的优质工业资源，拥有完整的顶级品牌官方授权分销权，涵盖太阳能光伏与储能系统、新能源汽车、电动两轮车、室内外照明灯具等全系列产品。",
+    "processDesc": "我们实施严格的全生命周期质量控制，并提供完整的端到端配套服务。",
+    "coreSegmentsLabel": "我们的三大核心业务板块：",
+    "coreSegmentsDesc": "绿色能源、景观照明、品质家居。我们提供从产品供应、定制化方案设计、工程施工到投资运营的全产业链服务。",
+    "visionStatement": "我们以绿色科技赋能城市发展，以优质产品提升居住品质，全力支持东非绿色城市化进程和更高品质生活的追求。",
+    "segmentsEyebrow": "我们的三大核心板块",
+    "segmentsTitle": "覆盖东非的全产业链服务。",
+    "segmentsSubtitle": "从产品供应到工程施工，我们交付端到端的绿色解决方案。",
+    "segments": {
+      "greenEnergy": "绿色能源",
+      "greenEnergyDesc": "家用、商业及公用事业级太阳能光伏、储能与混合系统。",
+      "landscapeLighting": "景观照明",
+      "landscapeLightingDesc": "城市、公园及水域照明的设计与施工。",
+      "premiumHome": "品质家居",
+      "premiumHomeDesc": "优质家居材料、饰面与智能生活解决方案。"
+    },
+    "thinda": {
+      "title": "Thinda — 景观照明专家",
+      "description": "Thinda成立于卢旺达，拥有成熟的景观照明全流程服务体系，提供从定制化照明设计、灯具与显示屏幕供应、智能基础设施建设、绿色能源部署、电力供应与配电到工程施工与维护的一站式集成能力。",
+      "valueLabel": "商业价值：",
+      "valueDesc": "我们提供定制化绿色照明解决方案，核心数据透明：功耗、运营成本节约、投资回收期及投资运营合作模式。我们维护完整的授权工业生态系统，引进中国高端室内外照明灯具。",
+      "scopeLabel": "运营项目：",
+      "scopeDesc": "我们的核心服务范围包括城市夜景照明、道路照明、建筑景观照明、公园及商业综合体照明改造升级项目。",
+      "services": [
+        "照明设计",
+        "照明灯具与显示屏幕",
+        "智能施工",
+        "绿色能源",
+        "电力供应与配电",
+        "工程施工"
+      ]
+    },
+    "thinko": {
+      "title": "Thinko — 智能与绿色能源系统",
+      "description": "Thinko新能源成立于卢旺达，是一家专注于绿色能源与智慧城市基础设施整合的创新科技企业。",
+      "valueLabel": "价值主张：",
+      "valueDesc": "我们为住宅和商业客户提供全场景低碳、经济高效的绿色能源解决方案，包括太阳能光伏与储能系统、生态家居照明、新能源车辆与充电硬件。",
+      "ecosystemLabel": "生态系统整合：",
+      "ecosystemDesc": "以光储充一体化技术为核心，我们整合硬件制造合作伙伴与智能管理系统，提供本地化的端到端服务。",
+      "products": [
+        "太阳能储能产品",
+        "家用太阳能系统",
+        "生态友好型家居照明",
+        "商业与工业绿色电网",
+        "新能源车辆与充电设备",
+        "绿色电力工程与施工"
+      ]
+    },
+    "cta": {
+      "prefix": "让我们一起",
+      "title": "准备好为您的下一个项目供电、照明或升级了吗？",
+      "description": "从家庭光伏系统到城市照明，我们在东非提供设计、供货、施工与运维服务。",
+      "contactBtn": "联系我们",
+      "exploreBtn": "探索解决方案"
+    }
+  },
+  "solutions": {
+    "eyebrow": "绿色能源",
+    "title": "Thinko 绿色能源解决方案。",
+    "subtitle": "为家庭、工业和未来就绪的电力基础设施提供的集成系统。",
+    "eyebrowEcosystem": "生态系统",
+    "titleEcosystem": "四个专注的绿色能源领域。"
+  },
+  "products": {
+    "eyebrow": "品质家居",
+    "heroTitle": "源自东方的精致生活方式",
+    "heroSubtitle": "我们精选来自中国的高端家居用品和完整的翻新材料，在东非建立本地化的一站式家居采购平台，为每个家庭带来精致的现代生活。",
+    "heroDescription": "从高端家具到完整的翻新套件——我们在东非采购、精选并配送最优质的中国制造家居产品。",
+    "ctaExplore": "探索解决方案",
+    "ctaContact": "联系我们",
+    "galleryEyebrow": "完整产品组合展示",
+    "galleryTitle": "发现我们完整的优质家居产品系列。",
+    "lightingSolutionsEyebrow": "精选照明解决方案",
+    "lightingSolutionsTitle": "适用于各种环境的高端照明系统。",
+    "lightingSolutionsSubtitle": "从智能街道基础设施到精致的室内外建筑照明——为现代非洲空间量身定制。",
+    "lightingCard1Title": "智能节能路灯",
+    "lightingCard1Desc": "智能道路及城市景观照明，具备智能调光、公共 Wi-Fi 集成以及 5G 微基站支持。",
+    "lightingCard1Tag1": "智能调光",
+    "lightingCard1Tag2": "公共 Wi-Fi",
+    "lightingCard1Tag3": "支持 5G",
+    "lightingCard1Tag4": "IP66 防护",
+    "lightingCard2Title": "智能室内照明",
+    "lightingCard2Desc": "高端室内建筑照明，包含主照明元素（嵌入式筒灯、磁吸轨道射灯、吊灯）以及辅助氛围调控（柔性 LED 灯带、装饰壁灯）。",
+    "lightingCard2Tag1": "嵌入式筒灯",
+    "lightingCard2Tag2": "轨道射灯",
+    "lightingCard2Tag3": "LED 灯带",
+    "lightingCard2Tag4": "氛围调控",
+    "lightingCard3Title": "户外与景观灯具",
+    "lightingCard3Desc": "具备 IP 防护等级的耐用建筑与园林照明方案，包括户外草坪灯、埋地灯、洗墙灯及节日装饰照明。",
+    "lightingCard3Tag1": "IP65 防水",
+    "lightingCard3Tag2": "洗墙灯",
+    "lightingCard3Tag3": "草坪灯",
+    "lightingCard3Tag4": "节日照明",
+    "lightingCard4Title": "家居灯具",
+    "lightingCard4Desc": "氛围家居灯具与装饰灯：旨在提升家居内饰的功能性与艺术性照明解决方案。包括智能 LED 灯、个性化重点照明以及适应各种居住氛围的节能灯具。",
+    "lightingCard4Tag1": "智能 LED 灯",
+    "lightingCard4Tag2": "重点照明",
+    "lightingCard4Tag3": "节能灯具",
+    "lightingCard4Tag4": "亲民价格",
+    "lightingCard5Title": "显示屏与商业照明",
+    "lightingCard5Desc": "适用于商业和工业应用的高性能照明解决方案，包括 LED 显示屏、工矿灯和专业工作照明。",
+    "lightingCard5Tag1": "LED 显示屏",
+    "lightingCard5Tag2": "工矿灯",
+    "lightingCard5Tag3": "专业作业灯",
+    "lightingCard5Tag4": "节能方案",
+    "lightingCard6Title": "光伏太阳能板与储能逆变系统",
+    "lightingCard6Desc": "高效率太阳能光伏组件，整合先进电池储能系统与智能逆变器，为工商业及住宅提供持续清洁电力与能源自给保障。",
+    "lightingCard6Tag1": "高能效",
+    "lightingCard6Tag2": "电池储能",
+    "lightingCard6Tag3": "智能逆变器",
+    "lightingCard6Tag4": "工商业与住宅",
+    "lightingImagePlaceholder": "图片即将上线",
+    "lightingWhatsappCta": "通过 WhatsApp 咨询",
+    "sustainabilityEyebrow": "我们的承诺",
+    "sustainabilityTitle": "我们守护您的理想生活方式",
+    "sustainabilityP1": "提供卓越的生活标准是我们一切工作的核心。从原材料采购、生产制造到区域分销，我们在每个阶段都优先考虑环保性、能源效率、循环可持续性和环境责任。",
+    "missionLabel": "我们的使命：",
+    "sustainabilityP2": "提供高性能、耐用的产品，同时最小化碳足迹，在舒适生活与环境保护之间取得完美平衡。",
+    "sustainabilityBanner": "我们为所有合作伙伴提供全周期的专业支持"
+  },
+  "projects": {
+    "eyebrow": "作品集",
+    "title": "点亮、供电和推动非洲的产品与落地项目。",
+    "subtitle": "探索我们的产品阵容与已交付工程项目——按类别筛选以查看详细内容。"
+  },
+  "contact": {
+    "eyebrow": "联系我们",
+    "title": "让我们谈谈。",
+    "subtitle": "项目简报、合作、媒体或职业问题——我们很乐意听到您的消息。",
+    "sendMessage": "发送消息",
+    "getInTouch": "联系我们。",
+    "fullName": "全名",
+    "email": "电子邮件",
+    "company": "公司",
+    "phone": "电话",
+    "enquiryType": "咨询类型",
+    "message": "消息",
+    "general": "一般",
+    "solutions": "解决方案",
+    "products": "产品",
+    "partnerships": "合作",
+    "press": "媒体",
+    "careers": "职业",
+    "sendMessageBtn": "发送消息",
+    "messageSent": "消息已发送 ✓",
+    "headquarters": "总部",
+    "kigali": "卢旺达基加利",
+    "divisions": "部门",
+    "thinda": "Thinda — thindacoltd@gmail.com",
+    "thinko": "Thinko — thinkocoltd@gmail.com",
+    "groove": "Mashariki Groove — masharikigroove@gmail.com",
+    "kgStreet": "KN 89 St, No. 19"
+  },
+  "companies": {
+    "eyebrow": "我们的公司",
+    "title": "我们的公司。",
+    "subtitle": "Mashariki Life 由 Thinda 与 Thinko 合并而成，各公司保有自身的专业领域。",
+    "details": [
+      "Mashariki Life 整合 Thinda 与 Thinko，提供绿色能源、景观照明与品质家居一站式服务。",
+      "照明设计、灯具及显示屏、智能化建设、供配电与工程施工。",
+      "光伏储能产品、家用太阳能产品、工商业绿电、新能源车辆及充电设备。",
+      "集装箱酒吧供应精酿啤酒，户外大型 LED 屏直播赛事，花园帐篷适合聚会，也是亲身体验 Mashariki Life 照明的场所。"
+    ]
+  },
+  "team": {
+    "eyebrow": "人们",
+    "title": "Mashariki Life 背后的人们。",
+    "subtitle": "一支由工程师、设计师、运营人员和创作者组成的跨学科团队——总部位于基加利，在非洲各地工作。",
+    "eyebrowLeadership": "领导层与团队",
+    "titleLeadership": "认识那些从东方建设未来的人们。"
+  },
+  "news": {
+    "eyebrow": "新闻与媒体",
+    "title": "Mashariki 的最新动态。",
+    "subtitle": "来自集团各地的公告、项目和新闻稿。"
+  },
+  "partners": {
+    "eyebrow": "合作伙伴",
+    "title": "品牌授权，正品保障。",
+    "subtitle": "我们取得一线品牌官方授权，从源头把控产品品质。",
+    "eyebrowEcosystem": "授权品牌",
+    "titleEcosystem": "我们获授权供应的品牌。"
+  },
+  "careers": {
+    "eyebrow": "职业",
+    "title": "从东方建设未来。",
+    "subtitle": "我们招聘工程师、设计师、销售领袖、技术人员和创作者，他们希望塑造现代非洲。",
+    "openRoles": "开放职位",
+    "currentlyHiring": "正在招聘。",
+    "culture": "文化",
+    "whatWeOffer": "我们提供什么。",
+    "values": {
+      "impact": {
+        "title": "影响力",
+        "desc": "交付点亮和供电真实社区的工作。"
+      },
+      "growth": {
+        "title": "成长",
+        "desc": "全球科技合作伙伴，持续学习。"
+      },
+      "team": {
+        "title": "团队",
+        "desc": "跨学科、跨文化、雄心勃勃。"
+      },
+      "rewards": {
+        "title": "回报",
+        "desc": "有竞争力的薪酬、健康保障、项目奖金。"
+      }
+    }
+  },
+  "footer": {
+    "subscribe": "订阅",
+    "emailPlaceholder": "您的邮箱",
+    "copyright": "版权所有。",
+    "kigali": "卢旺达基加利。",
+    "group": "集团",
+    "businesses": "业务",
+    "explore": "探索",
+    "description": "来自东方的新生活。绿色能源与品质家居一站式服务，扎根卢旺达，服务东非。",
+    "subscribeSuccess": "感谢您订阅 Mashariki Life！",
+    "subscribeError": "抱歉，订阅未成功，请稍后再试。",
+    "registered": "注册信息",
+    "registeredValue": "Mashariki Life Group — 注册于卢旺达",
+    "companyCode": "公司代码 / 税号",
+    "viewLocation": "在 Google 地图查看位置"
+  },
+  "stats": {
+    "countries": "服务国家",
+    "projects": "完成项目",
+    "years": "年经验",
+    "brands": "授权品牌"
+  },
+  "divisions": {
+    "greenEnergy": {
+      "name": "绿色能源",
+      "desc": "太阳能光伏、储能、混合系统",
+      "detail": "户用及工商业太阳能光伏与储能系统：产品供应、定制化方案设计、安装施工及运维服务。"
+    },
+    "landscapeLighting": {
+      "name": "景观照明",
+      "desc": "城市、道路与建筑景观照明",
+      "detail": "城市夜景亮化、道路照明、建筑景观照明，以及园区和商业场景灯光改造升级。"
+    },
+    "qualityHome": {
+      "name": "品质家居",
+      "desc": "家居灯具、家装建材与生活电器",
+      "detail": "甄选源自中国的精品家居灯具、全屋家装建材与家用生活电器，打造舒适的现代家居生活。"
+    },
+    "smartCities": {
+      "name": "智慧路灯",
+      "desc": "智能调光、公共 Wi-Fi、5G 微基站",
+      "detail": "集智能调光照明、公共 Wi-Fi、5G 微基站、智能安防、环境监测、公共广播与应急救援于一体。"
+    },
+    "engineering": {
+      "name": "设计与工程",
+      "desc": "方案设计与工程施工",
+      "detail": "照明与绿电项目的设计施工一体化服务，涵盖照明设计、供配电等。"
+    },
+    "displayScreens": {
+      "name": "显示屏幕",
+      "desc": "室内外 LED 显示屏",
+      "detail": "适用于场馆、舞台、商铺与公共空间的室内外 LED 显示屏，可购买或租赁。"
+    },
+    "construction": {
+      "name": "安装与运维",
+      "desc": "施工、安装与售后",
+      "detail": "照明与绿色能源系统的工程施工、安装及后期运维服务。"
+    },
+    "energyStorage": {
+      "name": "能源储存",
+      "desc": "户用及工商业储能",
+      "detail": "户用及工商业储能系统，提供室内与户外机柜，规格涵盖 25kW/50kWh 至 100kW/239kWh。"
+    },
+    "newEnergyVehicles": {
+      "name": "新能源车辆",
+      "desc": "电动汽车、摩托车、充电器",
+      "detail": "新能源汽车与电动摩托车销售及配套服务，并提供充电桩、电动自行车充电桩与充换电柜。"
+    },
+    "buildingMaterials": {
+      "name": "建筑材料",
+      "desc": "门、窗户、卫浴配件",
+      "detail": "卫浴洁具产品、高端定制门窗、地砖与地板等家装材料。"
+    }
+  },
+  "language": {
+    "en": "EN",
+    "zh": "中文"
+  },
+  "companiesData": {
+    "masharikiLife": {
+      "tag": "集团",
+      "tagline": "绿色能源与品质家居一站式服务。"
+    },
+    "thinda": {
+      "tag": "景观照明",
+      "tagline": "城市夜景亮化、道路照明与建筑景观照明，从设计到运维。"
+    },
+    "thinko": {
+      "tag": "绿色能源科技",
+      "tagline": "面向家庭与企业的光伏、储能与充电解决方案。"
+    },
+    "masharikiGroove": {
+      "tag": "花园休闲酒吧 · 基加利",
+      "tagline": "位于基加利的花园休闲酒吧，坐落在一棵缠满灯光的大树下。"
+    }
+  },
+  "home": {
+    "division": "分区",
+    "discover": "探索",
+    "allProjects": "全部项目",
+    "imageOf": "第 {current} 张，共 {total} 张",
+    "closeFullscreen": "关闭全屏视图",
+    "scrollHint": "横向滑动查看下一张图片",
+    "previousImage": "上一张图片",
+    "nextImage": "下一张图片",
+    "thumbnails": "图库缩略图"
+  },
+  "cookieConsent": {
+    "title": "Cookie 与隐私政策确认",
+    "description": "我们重视您的隐私。我们使用 Cookie 及相关技术来改善您的浏览体验、提供网站功能并了解网站流量。请选择接受或拒绝 Cookie 及相关政策。",
+    "accept": "接受 Cookie",
+    "deny": "拒绝",
+    "cookiePolicy": "Cookie 政策",
+    "privacyPolicy": "隐私政策",
+    "settings": "Cookie 设置"
+  },
+  "gallery": {
+    "categories": {
+      "all": "全部",
+      "urbanlighting": "城市照明",
+      "landscape": "景观",
+      "smartcity": "智慧城市",
+      "stadium": "体育场",
+      "displays": "显示屏",
+      "stage": "舞台",
+      "products": "产品",
+      "corporate": "企业",
+      "solarandstorage": "太阳能与储能"
+    },
+    "viewDetails": "查看详情",
+    "noMatches": "没有符合搜索条件的项目。",
+    "technicalSpecifications": "技术规格",
+    "features": "结构与工程特点",
+    "caseStudy": "案例",
+    "requestQuote": "索取报价",
+    "close": "关闭",
+    "items": {
+      "hqBuilding": "Mashariki Life 卢旺达总部（KN 89 路 19 号）",
+      "cityNightAerial": "城市夜景照明总体规划",
+      "cityLedAerial": "媒体立面与建筑 LED",
+      "batteryStorage": "公用事业级电池储能",
+      "solarHomeDiagram": "住宅太阳能光伏系统",
+      "smartCityDiagram": "智慧城市电力与数据网络",
+      "solarParkingCanopy": "太阳能停车棚",
+      "evChargers": "电动汽车充电设施",
+      "waterfrontPavilion": "滨水公共空间",
+      "urbanNightWaterfront": "城市滨水照明",
+      "landscapePlaza": "历史广场照明",
+      "stadiumAerial": "体育场照明",
+      "stationHallLighting": "交通枢纽照明",
+      "concertStage": "现场活动制作与舞台",
+      "indoorLamps": "定制室内照明",
+      "stageMovingLight": "舞台动态灯具",
+      "stadiumLights1": "场馆泛光照明系统",
+      "stadiumLights2": "高杆体育照明",
+      "stadiumLights3": "场边数字标牌",
+      "productSolar": "单晶太阳能组件",
+      "productInverter": "混合动力逆变器",
+      "productBattery": "住宅储能系统",
+      "productPanel": "商用光伏组件",
+      "stageRigging": "铝合金桁架系统",
+      "stageScreen": "租赁 LED 屏幕模组",
+      "stageConcert": "现场活动激光系统",
+      "stageLighting": "智能光束灯具",
+      "lawnLamps": "装饰草坪与园林灯",
+      "ledIndoorScreen": "室内 LED 显示屏",
+      "ledOutdoorScreen": "户外 LED 显示屏",
+      "ledTransparent": "透明与柔性 LED",
+      "longiPanel": "LONGi Hi-MO 9 光伏组件",
+      "megatankStorage": "Megatank GC 储能系统",
+      "smartStreetLamp": "智能路灯",
+      "ebikeCharging": "电动自行车充电与换电"
+    },
+    "descriptions": {
+      "hqBuilding": "Mashariki Life 位于卢旺达基加利的总部大楼。",
+      "cityNightAerial": "灯光璀璨的城区夜景航拍。",
+      "cityLedAerial": "城市航拍，可见大型建筑 LED 媒体立面。",
+      "batteryStorage": "公用事业级光伏电站旁的集装箱式电池储能系统。",
+      "solarHomeDiagram": "住宅太阳能光伏系统示意图。",
+      "smartCityDiagram": "智慧城市数据采集与配电示意图。",
+      "solarParkingCanopy": "集成电动汽车充电桩的太阳能停车棚。",
+      "evChargers": "一排直流快速电动汽车充电桩。",
+      "waterfrontPavilion": "夜间景观照明下的滨水亭台。",
+      "urbanNightWaterfront": "夜色中灯火通明的滨水天际线。",
+      "landscapePlaza": "采用沉浸式投影照明的历史广场。",
+      "stadiumAerial": "灯光点亮的体育场夜间航拍。",
+      "stationHallLighting": "采用线性功能照明的大型交通枢纽大厅。",
+      "concertStage": "配有 LED 屏幕动画的大型户外演唱会舞台。",
+      "indoorLamps": "精选室内装饰灯与落地灯。",
+      "stageMovingLight": "专业摇头舞台灯具特写。",
+      "stadiumLights1": "专业场馆体育照明系统。",
+      "stadiumLights2": "照亮运动场的高杆泛光灯。",
+      "stadiumLights3": "沿体育场跑道布置的 LED 围栏显示屏。",
+      "productSolar": "高效单晶太阳能电池板。",
+      "productInverter": "智能混合太阳能逆变器系统。",
+      "productBattery": "锂离子家用储能电池组模块。",
+      "productPanel": "商用光伏部署方案图。",
+      "stageRigging": "重型演唱会舞台桁架结构吊装系统。",
+      "stageScreen": "高清租赁 LED 显示屏模组。",
+      "stageConcert": "沉浸式演唱会光束激光系统。",
+      "stageLighting": "DMX 控制的舞台摇头灯阵列。",
+      "lawnLamps": "装饰性户外草坪灯与园林灯。",
+      "ledIndoorScreen": "专业室内外 LED 显示屏，提供高亮度、无缝拼接的全景视觉系统，适用于商业广告、体育场馆、演唱会及文旅夜游项目。",
+      "ledOutdoorScreen": "专业室内外 LED 显示屏，提供高亮度、无缝拼接的全景视觉系统，适用于商业广告、体育场馆、演唱会及文旅夜游项目。",
+      "ledTransparent": "专业室内外 LED 显示屏，提供高亮度、无缝拼接的全景视觉系统，适用于商业广告、体育场馆、演唱会及文旅夜游项目。",
+      "longiPanel": "LONGi Hi-MO 9 LR8-66HYD（635~670M）高效双面组件，采用 HPBC 2.0 背接触技术，配备全面屏防尘防雪设计，适用于严苛的地面电站与工商业场景。",
+      "megatankStorage": "Megatank GC 系列工商业一体化电池储能系统，容量从 25 kW / 50 kWh 扩展至 100 kW / 239 kWh，支持室内及户外安装。",
+      "smartStreetLamp": "多功能智慧路灯，在一根灯杆上集成节能 LED 道路照明、智能调光、公共 Wi-Fi、环境监测及 5G 微基站预留功能。",
+      "ebikeCharging": "面向城市出行车队的电动自行车充电站与换电系统：扫码启动的充电位和自动换电柜，让骑手出行不停歇。"
+    },
+    "specLabels": {
+      "Laser power": "激光功率",
+      "Beam divergence": "光束发散角",
+      "Control": "控制方式",
+      "Pixel pitch": "像素间距",
+      "Brightness": "亮度",
+      "Refresh rate": "刷新率",
+      "Contrast ratio": "对比度",
+      "Cabinet": "箱体",
+      "Viewing angle": "可视角度",
+      "Lifespan": "使用寿命",
+      "Protection rating": "防护等级",
+      "Operating temperature": "工作温度",
+      "Transparency": "透明度",
+      "Weight": "重量",
+      "Thickness": "厚度",
+      "Model": "型号",
+      "Power output": "输出功率",
+      "Cell technology": "电池技术",
+      "Module efficiency": "组件效率",
+      "Bifaciality": "双面率",
+      "Temperature coefficient": "温度系数",
+      "Warranty": "质保",
+      "Series": "系列",
+      "Power / capacity": "功率 / 容量",
+      "Cell chemistry": "电芯化学体系",
+      "Installation": "安装方式",
+      "Grid modes": "并网模式",
+      "Cooling": "冷却方式",
+      "Safety": "安全系统",
+      "Luminaire": "灯具",
+      "Pole height": "灯杆高度",
+      "Connectivity": "连接方式",
+      "Options": "可选配置",
+      "Protection": "防护",
+      "Charging station": "充电站",
+      "Swap cabinet": "换电柜",
+      "Swap time": "换电时间",
+      "Activation": "启用方式"
+    },
+    "specValues": {
+      "ledIndoorScreen": {
+        "1": "600 – 1,200 尼特",
+        "4": "600 × 337.5 mm 压铸铝箱体，600 mm × 337.5 mm 模块化设计",
+        "5": "水平 160° / 垂直 160°",
+        "6": "100,000 小时，失效率 ≤ 0.0001%"
+      },
+      "ledOutdoorScreen": {
+        "1": "5,500 – 10,000 尼特",
+        "2": "正面 IP66 / 背面 IP65",
+        "4": "960 × 960 mm 防水压铸铝箱体",
+        "5": "-20 °C 至 +55 °C",
+        "6": "Novastar / Colorlight 控制系统，4G 远程控制 + 亮度自动感应"
+      },
+      "ledTransparent": {
+        "2": "4,000 – 6,000 尼特",
+        "3": "约 12 kg/m²",
+        "4": "10 mm 灯条 / 柔性硅胶模组"
+      },
+      "longiPanel": {
+        "2": "HPBC 2.0 背接触（BC）电池",
+        "3": "最高 24.8%",
+        "4": "约 80%",
+        "6": "15 年产品质保 / 30 年功率质保"
+      },
+      "megatankStorage": {
+        "1": "25 kW / 50 kWh 至 100 kW / 239 kWh",
+        "2": "磷酸铁锂（LFP），循环寿命 > 6,000 次",
+        "3": "室内或户外安装，IP55 柜体",
+        "4": "并网、离网及混合模式，无缝切换",
+        "5": "集成液冷 / 强制风冷热管理",
+        "6": "BMS + EMS，气溶胶灭火，烟雾与温度监测"
+      },
+      "smartStreetLamp": {
+        "0": "60 W – 250 W LED，光效 140 – 160 lm/W",
+        "1": "6 m – 12 m 热浸镀锌钢灯杆",
+        "2": "NB-IoT / LoRa 单灯控制，支持智能调光计划",
+        "3": "公共 Wi-Fi 热点，预留 5G 微基站安装位",
+        "4": "监控摄像头、环境传感器、广播音柱、LED 信息屏、电动汽车充电桩",
+        "5": "IP66 / IK09，10 kV 防浪涌保护"
+      },
+      "ebikeCharging": {
+        "0": "6 / 10 / 12 位充电口，220 V 交流电，分路计量",
+        "1": "8 – 12 个仓位，支持 48 V / 60 V / 72 V 电池",
+        "2": "每次换电 < 20 秒",
+        "3": "扫码、RFID 卡及手机 App 钱包",
+        "4": "IP54 户外柜体，过流 / 过温自动断电",
+        "5": "4G 云平台，支持电量（SOC）与收益报表"
+      }
+    },
+    "featureText": {
+      "stageConcert": {
+        "0": "专业级系统设计",
+        "1": "模块化安装与维护",
+        "2": "节能高效运行",
+        "3": "适应不同项目场景"
+      },
+      "ledIndoorScreen": {
+        "0": "磁吸式前维护模组，维护无需停机",
+        "1": "超薄箱体，适合壁挂与嵌入式安装",
+        "2": "共阴极驱动，功耗降低 20–30%",
+        "3": "同一箱体系列可实现弧形、转角及吊顶安装"
+      },
+      "ledOutdoorScreen": {
+        "0": "高亮度面板，阳光下清晰可读，并可根据环境光自动调光",
+        "1": "经抗风荷载计算的钢结构设计，适用于建筑立面与立柱安装",
+        "2": "无缝全景拼接，适用于体育场围栏屏与楼顶广告牌",
+        "3": "电源与接收卡支持热插拔，可前维护或后维护"
+      },
+      "ledTransparent": {
+        "0": "直接安装于玻璃幕墙，不遮挡自然采光",
+        "1": "柔性模组可弯曲贴合立柱、拱形及圆柱结构",
+        "2": "低功耗，适用于零售店面与酒店中庭"
+      },
+      "longiPanel": {
+        "0": "全面屏防尘防雪设计：正面无主栅，不易积灰",
+        "1": "BC 技术消除正面遮挡，有效发电面积更大",
+        "2": "弱光与高温环境下发电表现更优",
+        "3": "加强型边框，可承受大雪和强风荷载"
+      },
+      "megatankStorage": {
+        "0": "一体化柜体：PCS、电池、BMS、EMS 与消防系统预先集成",
+        "1": "支持并机扩容，满足更大的工商业负载",
+        "2": "削峰填谷、负荷转移与备用电源集于一套系统",
+        "3": "通过云端 EMS 实现远程监控与调度"
+      },
+      "smartStreetLamp": {
+        "0": "自适应智能调光，节能最高可达 60%",
+        "1": "模块化支架，运营商无需更换灯杆即可加装 5G 设备",
+        "2": "集中式城市管理平台，具备故障告警功能"
+      },
+      "ebikeCharging": {
+        "0": "预留太阳能直流输入，适用于离网及混合供电场景",
+        "1": "每个仓位均配备独立的烟雾与温度监测",
+        "2": "运营商车队管理后台：使用率、收益与电池健康状况一目了然"
+      }
+    },
+    "caseStudies": {
+      "stageConcert": "已用于东非地区的商业、基础设施及公共空间项目。",
+      "ledIndoorScreen": "已在基加利为商业广告客户部署企业大堂视频墙与控制室显示屏，近距离观看也能呈现无缝全景画面。",
+      "ledOutdoorScreen": "应用于体育场围栏屏、演唱会主屏及文旅夜游投影墙等对高亮度和防水性能要求严格的场景。",
+      "ledTransparent": "应用于零售店面和酒店中庭的媒体立面广告。",
+      "longiPanel": "已用于东非地区的地面电站及工商业屋顶电站项目。",
+      "megatankStorage": "已部署于需要削峰填谷和可靠备用电源的工厂、酒店及数据机房。",
+      "smartStreetLamp": "已在市政道路和园区内推广应用，作为智慧城市的基础设施骨干。",
+      "ebikeCharging": "专为东非城市中向电动化转型的摩托出租车和外卖配送车队设计。"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+// Cloudflare Worker settings. Nitro merges this into the generated
+// .output/server/wrangler.json at build time.
+// "mashariki-life" is the worker attached to masharikilife.com; keep this name,
+// otherwise `npx wrangler deploy` publishes to a new, unconnected worker.
+{
+  "name": "mashariki-life",
+  // Fixed date: the build otherwise uses the local date, which Cloudflare (UTC)
+  // can reject as "in the future" late in the evening in Kigali.
+  "compatibility_date": "2026-10-01"
+}
