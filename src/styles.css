@@ -335,6 +335,32 @@
   }
 }
 
+/* Home "How we are built" section. */
+.built-ui {
+  --built-bg: #0b1512;
+  --built-surface: #121e1a;
+  --built-border: rgb(255 255 255 / 10%);
+  --built-border-strong: rgb(255 255 255 / 18%);
+  --built-text: #ffffff;
+  --built-muted: rgb(255 255 255 / 70%);
+  --built-subtle: rgb(255 255 255 / 45%);
+  --built-accent: #2e9a3c;
+  /* Light travelling along the green line: brighter than the line itself. */
+  --built-beam: #a5f0ae;
+}
+
+.light .built-ui {
+  --built-bg: #f5f7f2;
+  --built-surface: #ffffff;
+  --built-border: rgb(11 21 18 / 8%);
+  --built-border-strong: rgb(11 21 18 / 14%);
+  --built-text: #0b1512;
+  --built-muted: rgb(11 21 18 / 68%);
+  --built-subtle: rgb(11 21 18 / 45%);
+  --built-accent: #005a2c;
+  --built-beam: #4fbf5e;
+}
+
 /* Home hero and navbar colours. Dark is the Figma design. */
 .hero-ui {
   --hero-bg: #0b1512;
@@ -391,6 +417,59 @@
         rgb(var(--hero-veil) / var(--hero-side-end)) 78%,
         rgb(var(--hero-veil) / 0) 100%
       );
+  }
+}
+
+/* Christmas snow (HeroSnow.tsx). The container units let flakes fall the full hero height. */
+.hero-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  color: #fff;
+}
+
+.hero-flake {
+  position: absolute;
+  top: -32px;
+  animation: snow-fall var(--fall) linear var(--delay) infinite;
+}
+
+.hero-flake svg {
+  display: block;
+  animation: snow-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+}
+
+.hero-snow[data-paused="true"] * {
+  animation-play-state: paused;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translateY(calc(100cqh + 64px));
+  }
+}
+
+@keyframes snow-sway {
+  from {
+    transform: translateX(calc(var(--drift) * -1)) rotate(0deg);
+  }
+  to {
+    transform: translateX(var(--drift)) rotate(var(--turn));
+  }
+}
+
+/* Fewer flakes on phones. */
+@media (max-width: 47.99rem) {
+  .hero-flake:nth-of-type(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-snow {
+    display: none;
   }
 }
 

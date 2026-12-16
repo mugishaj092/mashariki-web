@@ -129,12 +129,20 @@ export function Header() {
       onClick={() => setMenu(false)}
       className={`flex shrink-0 items-center ${mobile ? "gap-2.5" : "gap-3"}`}
     >
-      <span
-        className={`grid shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-[0_6px_18px_rgba(0,0,0,.25)] ${
-          mobile ? "h-11 w-11" : "h-12 w-12"
-        }`}
-      >
-        <img src="/brand-logo.png" alt="" className="h-full w-full object-contain" />
+      <span className="relative shrink-0">
+        <span
+          className={`grid shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-[0_6px_18px_rgba(0,0,0,.25)] ${
+            mobile ? "h-11 w-11" : "h-12 w-12"
+          }`}
+        >
+          <img src="/brand-logo.png" alt="" className="h-full w-full object-contain" />
+        </span>
+        {/* Christmas hat, placed as on the hero logo. */}
+        <img
+          src="/christmas/santa-hat.webp"
+          alt=""
+          className="pointer-events-none absolute left-[39%] top-[-21%] w-[88%] max-w-none origin-[11%_100%] -rotate-6 drop-shadow-[0_2px_3px_rgba(0,0,0,.35)]"
+        />
       </span>
       <span
         className={`whitespace-nowrap font-semibold tracking-[-0.2px] ${mobile ? "text-base" : "text-[17px]"}`}

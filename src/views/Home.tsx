@@ -32,7 +32,7 @@ import { Counter } from "@/components/site/Counter";
 import { CtaLink } from "@/components/site/Button";
 import { Gallery } from "@/components/site/Gallery";
 import { ScrollVideo } from "@/components/site/ScrollVideo";
-import { BrandUnion } from "@/components/site/Brand";
+import { HowWeAreBuilt } from "@/components/site/HowWeAreBuilt";
 import { Reveal } from "@/components/site/motion/Reveal";
 import { pick } from "@/lib/brand-pages";
 import { SECTORS, SHOWROOM } from "@/lib/home-content";
@@ -427,9 +427,7 @@ export function Index() {
       <Hero />
 
       {/* HOW THE GROUP IS BUILT: THINDA + THINKO = MASHARIKI LIFE */}
-      <Section className="pb-6">
-        <BrandUnion />
-      </Section>
+      <HowWeAreBuilt />
 
       <Section className="pt-2">
         <SectionHeader

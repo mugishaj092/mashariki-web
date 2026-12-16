@@ -9,6 +9,8 @@ import { cmsClient, type HeroSlideCMS } from "@/lib/cms-db";
 import { DEFAULT_HERO_IMAGES, HERO_SERVICES, resolveHeroSrc, WHATSAPP_URL } from "@/lib/hero";
 import { useI18n } from "@/lib/i18n/i18n";
 import { useMenuOpen } from "@/lib/ui-state";
+import { HeroSantaHat } from "./HeroSantaHat";
+import { HeroSnow } from "./HeroSnow";
 import { WhatsAppIcon } from "./WhatsAppButton";
 
 const IMAGE_MS = 5000;
@@ -182,6 +184,8 @@ export function Hero() {
       )}
 
       <div aria-hidden="true" className="hero-veil absolute inset-0" />
+      <HeroSnow paused={userPaused || menuOpen} />
+      <HeroSantaHat paused={userPaused || menuOpen} />
 
       {/* Mobile: one progress segment per slide */}
       <div aria-hidden="true" className="absolute inset-x-5 top-[108px] flex gap-1.5 lg:hidden">

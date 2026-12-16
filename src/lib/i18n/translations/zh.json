@@ -544,6 +544,75 @@
     }
   },
   "home": {
+    "built": {
+      "label": "我们的构成",
+      "title": "两家公司，合为 Mashariki Life。",
+      "intro": "Thinda 与 Thinko 合并，组成了 Mashariki Life。Thinda 是我们的景观照明公司，Thinko 是我们的绿色能源公司。两者合一，为您提供照明、能源与品质生活的一站式团队。",
+      "merged": "合并",
+      "companies": [
+        {
+          "area": "景观照明",
+          "text": "创立于卢旺达。城市夜景亮化、道路照明、建筑照明及显示屏，从设计到施工。",
+          "tags": "设计 · 供货 · 施工",
+          "link": "项目案例"
+        },
+        {
+          "area": "绿色能源",
+          "text": "成立于卢旺达。为家庭和企业提供太阳能、储能、新能源车辆及充电设备。",
+          "tags": "光伏 · 储能 · 电动车",
+          "link": "绿色能源"
+        }
+      ],
+      "group": {
+        "name": "Mashariki Life",
+        "label": "集团",
+        "text": "集绿色能源、景观照明与品质家居于一体，服务东非。",
+        "services": "绿色能源 · 照明 · 品质家居 · LED 显示屏",
+        "photoAlt": "位于基加利的 Mashariki Life 总部",
+        "link": "关于我们"
+      },
+      "numbersLabel": "数字概览",
+      "numbers": [
+        {
+          "value": "8",
+          "label": "个东非国家服务覆盖"
+        },
+        {
+          "value": "3",
+          "label": "层基加利展厅"
+        },
+        {
+          "value": "4",
+          "label": "项主营服务，一个团队"
+        }
+      ],
+      "process": {
+        "title": "一个团队，全程服务",
+        "subtitle": "从首件产品到长期运营。",
+        "steps": [
+          {
+            "n": "01",
+            "title": "产品销售",
+            "text": "知名品牌授权供货。"
+          },
+          {
+            "n": "02",
+            "title": "方案设计",
+            "text": "根据场地与需求规划系统。"
+          },
+          {
+            "n": "03",
+            "title": "工程施工",
+            "text": "工程师现场施工与安装。"
+          },
+          {
+            "n": "04",
+            "title": "投资与运营",
+            "text": "运维与售后支持。"
+          }
+        ]
+      }
+    },
     "division": "分区",
     "discover": "探索",
     "allProjects": "全部项目",

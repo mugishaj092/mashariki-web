@@ -544,6 +544,75 @@
     "zh": "中文"
   },
   "home": {
+    "built": {
+      "label": "How we are built",
+      "title": "Two companies joined to make Mashariki Life.",
+      "intro": "Thinda and Thinko merged to form Mashariki Life. Thinda is our landscape lighting company. Thinko is our green energy company. Together they give you one team for lighting, energy and better living.",
+      "merged": "merged",
+      "companies": [
+        {
+          "area": "Landscape lighting",
+          "text": "Founded in Rwanda. City night lighting, road lighting, building lighting and display screens, from design to construction.",
+          "tags": "Design · Supply · Build",
+          "link": "Projects"
+        },
+        {
+          "area": "Green energy",
+          "text": "Established in Rwanda. Solar power, energy storage, electric vehicles and charging equipment for homes and businesses.",
+          "tags": "Solar · Storage · EV",
+          "link": "Green energy"
+        }
+      ],
+      "group": {
+        "name": "Mashariki Life",
+        "label": "The group",
+        "text": "One company for green energy, landscape lighting and quality home living in East Africa.",
+        "services": "Green Energy · Lighting · Quality Home · LED Displays",
+        "photoAlt": "Mashariki Life headquarters in Kigali",
+        "link": "About us"
+      },
+      "numbersLabel": "In numbers",
+      "numbers": [
+        {
+          "value": "8",
+          "label": "East African countries served"
+        },
+        {
+          "value": "3",
+          "label": "showroom floors in Kigali"
+        },
+        {
+          "value": "4",
+          "label": "headline services, one team"
+        }
+      ],
+      "process": {
+        "title": "One team, end to end",
+        "subtitle": "From the first product to long-term operation.",
+        "steps": [
+          {
+            "n": "01",
+            "title": "Product sales",
+            "text": "Authorized supply from leading brands."
+          },
+          {
+            "n": "02",
+            "title": "Solution design",
+            "text": "Systems planned for your site and needs."
+          },
+          {
+            "n": "03",
+            "title": "Engineering & construction",
+            "text": "On-site engineers and installation."
+          },
+          {
+            "n": "04",
+            "title": "Investment & operation",
+            "text": "Maintenance and after-sales support."
+          }
+        ]
+      }
+    },
     "division": "Division",
     "discover": "Discover",
     "allProjects": "All projects",
