@@ -14,7 +14,7 @@ import stadiumLed from "@/assets/images/hero/stadium-led.svg";
 
 export type HeroServiceId = "green-energy" | "lighting" | "quality-home" | "led-displays";
 
-export const WHATSAPP_URL = "https://wa.me/250795844021";
+export const WHATSAPP_URL = "https://wa.me/250799900990";
 
 // The CMS stores the short key, not the built URL, so saved slides survive new builds.
 // Order matters: three images per slide, in the order of `hero.slides` in en.json.

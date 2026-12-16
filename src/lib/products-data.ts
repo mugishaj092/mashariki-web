@@ -3,7 +3,7 @@
 import { CATALOG_PRODUCTS } from "@/lib/catalog-products";
 import { THINDA_PRODUCTS } from "@/lib/thinda-products";
 
-export const WHATSAPP_NUMBER = "250795844021";
+export const WHATSAPP_NUMBER = "250799900990";
 
 export type ProcurementMode = "all" | "buy" | "rent";
 

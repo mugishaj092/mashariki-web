@@ -66,7 +66,7 @@ export const ORGANIZATION_LD = {
   url: SITE_URL,
   logo: absoluteUrl("/brand-logo.png"),
   image: absoluteUrl(DEFAULT_IMAGE),
-  telephone: "+250795844021",
+  telephone: "+250799900990",
   email: "thindacoltd@gmail.com",
   address: {
     "@type": "PostalAddress",

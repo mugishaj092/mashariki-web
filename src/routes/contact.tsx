@@ -16,7 +16,7 @@ export const Route = createFileRoute("/contact")({
     seo({
       title: "Contact Mashariki Life — Showroom at KN 89 St, Kigali, Rwanda",
       description:
-        "Visit the Mashariki Life showroom at KN 89 St, No. 19, Muhima, Kigali, or call +250 795 844 021 for solar, lighting and home products.",
+        "Visit the Mashariki Life showroom at KN 89 St, No. 19, Muhima, Kigali, or call +250 799 900 990 for solar, lighting and home products.",
       path: "/contact",
     }),
   component: Contact,
@@ -52,8 +52,8 @@ function Contact() {
       setStatus("error");
       setError(
         isZh
-          ? "抱歉，留言未能发送。请发送邮件至 thindacoltd@gmail.com 或致电 +250 795 844 021。"
-          : "Sorry, your message could not be sent. Please email thindacoltd@gmail.com or call +250 795 844 021.",
+          ? "抱歉，留言未能发送。请发送邮件至 thindacoltd@gmail.com 或致电 +250 799 900 990。"
+          : "Sorry, your message could not be sent. Please email thindacoltd@gmail.com or call +250 799 900 990.",
       );
     }
   }
@@ -140,18 +140,18 @@ function Contact() {
                   <span>thindacoltd@gmail.com</span>
                 </a>
                 <a
-                  href="tel:+250795844021"
+                  href="tel:+250799900990"
                   className="flex items-center gap-2.5 text-muted-foreground hover:text-foreground transition"
                 >
                   <Phone className="h-4 w-4 text-emerald shrink-0" />
-                  <span>+250 795 844 021</span>
+                  <span>+250 799 900 990</span>
                 </a>
                 <a
-                  href="tel:+250788988634"
+                  href="tel:+250799900988"
                   className="flex items-center gap-2.5 text-muted-foreground hover:text-foreground transition"
                 >
                   <Phone className="h-4 w-4 text-emerald shrink-0" />
-                  <span>+250 788 988 634</span>
+                  <span>+250 799 900 988</span>
                 </a>
               </div>
 

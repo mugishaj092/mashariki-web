@@ -4,7 +4,7 @@ import { track } from "@/lib/analytics";
 export function WhatsAppButton() {
   const { language } = useI18n();
   const isZh = language === "zh";
-  const phone = "250795844021";
+  const phone = "250799900990";
   const message = encodeURIComponent(
     isZh
       ? "您好 Mashariki Life，我对贵公司的产品和服务感兴趣。"
