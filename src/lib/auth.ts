@@ -83,7 +83,7 @@ export function useAdminAuth() {
       if (!supabase) {
         return {
           success: false,
-          error: "Admin sign-in is not configured yet. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.",
+          error: "Admin sign-in is not configured yet. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.",
         };
       }
 

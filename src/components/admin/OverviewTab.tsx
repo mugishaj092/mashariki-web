@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Newspaper,
   Briefcase,
@@ -14,7 +16,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import type { CMSData } from "@/lib/cms-db";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 
 interface OverviewTabProps {
   data: CMSData;

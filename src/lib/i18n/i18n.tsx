@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import enTranslations from "./translations/en.json";
 import zhTranslations from "./translations/zh.json";

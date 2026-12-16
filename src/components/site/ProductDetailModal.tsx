@@ -1,7 +1,9 @@
+"use client";
+
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { IMG, type GalleryItem } from "@/lib/images";
 import { ProductImage } from "./ProductImage";
 import { useI18n } from "@/lib/i18n/i18n";
@@ -125,7 +127,7 @@ export function ProductDetailModal({
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/contact"
+              href="/contact"
               onClick={onClose}
               className="inline-flex items-center rounded-full gradient-emerald px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-elegant transition hover:opacity-90"
             >

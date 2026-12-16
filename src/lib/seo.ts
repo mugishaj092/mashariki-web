@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 // Search-engine and link-preview tags shared by the public pages.
 
 export const SITE_URL = "https://masharikilife.com";
@@ -13,40 +15,32 @@ export function seo({
   description,
   path,
   image = DEFAULT_IMAGE,
-  type = "website",
+  website = true,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
-  type?: "website" | "product";
-}) {
+  /** False leaves out og:type, for pages that render their own. */
+  website?: boolean;
+}): Metadata {
   const url = absoluteUrl(path);
   const imageUrl = absoluteUrl(image);
   return {
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: type },
-      { property: "og:url", content: url },
-      { property: "og:image", content: imageUrl },
-      { property: "og:site_name", content: SITE_NAME },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-      { name: "twitter:image", content: imageUrl },
-    ],
-    links: [{ rel: "canonical", href: url }],
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: SITE_NAME,
+      images: [imageUrl],
+      ...(website && { type: "website" }),
+    },
+    twitter: { card: "summary_large_image", title, description, images: [imageUrl] },
   };
 }
-
-/** A schema.org block for the page head. */
-export const jsonLd = (data: Record<string, unknown>) => ({
-  type: "application/ld+json",
-  children: JSON.stringify(data),
-});
 
 /** The company as search engines should understand it: a store in Kigali. */
 export const ORGANIZATION_LD = {

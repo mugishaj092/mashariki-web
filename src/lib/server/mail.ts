@@ -1,14 +1,14 @@
 // Server-only helpers for the /api routes. Secrets are read from the Worker
-// environment (Cloudflare "Variables and Secrets"), never from VITE_* variables.
+// environment (Cloudflare "Variables and Secrets"), never from NEXT_PUBLIC_* variables.
 
 export function serverEnv(name: string): string {
   return (typeof process !== "undefined" ? process.env?.[name] : "") || "";
 }
 
 export const supabaseUrl = () =>
-  serverEnv("SUPABASE_URL") || (import.meta as any).env?.VITE_SUPABASE_URL || "";
+  serverEnv("SUPABASE_URL") || process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 export const supabaseAnonKey = () =>
-  serverEnv("SUPABASE_ANON_KEY") || (import.meta as any).env?.VITE_SUPABASE_ANON_KEY || "";
+  serverEnv("SUPABASE_ANON_KEY") || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 
 const DEFAULT_TO = "thindacoltd@gmail.com";
 const DEFAULT_CC = "info@masharikilife.com";
@@ -117,7 +117,8 @@ export function isSameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (!origin) return true;
   try {
-    return new URL(origin).host === new URL(request.url).host;
+    const host = request.headers.get("host") || new URL(request.url).host;
+    return new URL(origin).host === host;
   } catch {
     return false;
   }

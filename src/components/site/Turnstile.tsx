@@ -1,11 +1,13 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 
-const SITE_KEY: string = (import.meta as any).env?.VITE_TURNSTILE_SITE_KEY || "";
+const SITE_KEY: string = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 const SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 /**
  * Cloudflare Turnstile "are you human" check. Renders nothing until
- * VITE_TURNSTILE_SITE_KEY is set. Place inside a <form>: the widget adds a hidden
+ * NEXT_PUBLIC_TURNSTILE_SITE_KEY is set. Place inside a <form>: the widget adds a hidden
  * `cf-turnstile-response` field, and `onToken` reports the same value.
  */
 export function Turnstile({ onToken }: { onToken?: (token: string) => void }) {

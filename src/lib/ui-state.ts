@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { useRouterState } from "@tanstack/react-router";
+import { usePathname } from "next/navigation";
 
 // Lets the header tell the hero that a menu is open, so the slideshow can pause.
 let menuOpen = false;
@@ -31,7 +33,7 @@ export function useMenuOpen() {
  * Without a limit it stays true while the hero is still on screen.
  */
 export function useOverHero(limit?: number) {
-  const isHome = useRouterState({ select: (state) => state.location.pathname === "/" });
+  const isHome = usePathname() === "/";
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {

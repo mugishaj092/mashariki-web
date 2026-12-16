@@ -1,5 +1,8 @@
+"use client";
+
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import {
   DIVISIONS,
@@ -28,8 +31,6 @@ type Hit = {
   sub?: string;
   to: string;
   group: string;
-  search?: { q: string };
-  params?: { productId: string };
 };
 
 export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -37,7 +38,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
   const isZh = language === "zh";
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const [divisions, setDivisions] = useState(DIVISIONS);
   const [sectors, setSectors] = useState(SOLUTION_SECTORS);
@@ -101,8 +102,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
       hits.push({
         label: isZh ? product.nameZh : product.name,
         sub: isZh ? product.categoryZh : product.category,
-        to: "/products/$productId",
-        params: { productId: product.id },
+        to: `/products/${product.id}`,
         group: isZh ? "产品" : "Products",
       });
     }
@@ -128,8 +128,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
         hits.push({
           label: caption,
           sub: isZh ? zhCategory : g.category,
-          to: "/projects",
-          search: { q: caption },
+          to: `/projects?q=${encodeURIComponent(caption)}`,
           group: isZh ? "项目与图片" : "Projects & Photos",
         });
       }
@@ -220,7 +219,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
             onKeyDown={(e) => {
               if (e.key === "Enter" && query.trim()) {
                 onClose();
-                navigate({ to: "/products", search: { q: query.trim() } });
+                router.push(`/products?q=${encodeURIComponent(query.trim())}`);
               }
             }}
             placeholder={isZh ? "搜索产品，例如：吊灯、太阳能板、浴室柜..." : "Search products, e.g. pendant lamp, solar panel, vanity..."}
@@ -251,7 +250,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
               type="button"
               onClick={() => {
                 onClose();
-                navigate({ to: "/products", search: { q: query.trim() } });
+                router.push(`/products?q=${encodeURIComponent(query.trim())}`);
               }}
               className="mt-2 block w-full rounded-xl bg-secondary/60 px-3 py-2 text-left text-sm font-medium hover:bg-secondary"
             >
@@ -266,9 +265,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
               {hits.map((h, i) => (
                 <Link
                   key={`${group}-${i}`}
-                  to={h.to}
-                  search={h.search as never}
-                  params={h.params as never}
+                  href={h.to}
                   onClick={onClose}
                   className="block rounded-xl px-3 py-2 text-sm hover:bg-secondary/60"
                 >

@@ -1,5 +1,7 @@
+"use client";
+
 import type React from "react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n/i18n";
@@ -194,7 +196,7 @@ export function Footer({ overlapVideo = false }: { overlapVideo?: boolean }) {
               <ul className="mt-4 space-y-3">
                 {c.links.map((l) => (
                   <li key={l.labelKey}>
-                    <Link to={l.to} className="text-sm text-muted-foreground hover:text-foreground">
+                    <Link href={l.to} className="text-sm text-muted-foreground hover:text-foreground">
                       {t(l.labelKey)}
                     </Link>
                   </li>
@@ -241,10 +243,10 @@ export function Footer({ overlapVideo = false }: { overlapVideo?: boolean }) {
             {t("footer.kigali")}
           </p>
           <div className="flex flex-wrap items-center gap-3 text-muted-foreground">
-            <Link to="/privacy-policy" className="text-xs hover:text-foreground transition">
+            <Link href="/privacy-policy" className="text-xs hover:text-foreground transition">
                {t("cookieConsent.privacyPolicy")}
             </Link>
-            <Link to="/cookie-policy" className="text-xs hover:text-foreground transition">
+            <Link href="/cookie-policy" className="text-xs hover:text-foreground transition">
                {t("cookieConsent.cookiePolicy")}
             </Link>
             <button

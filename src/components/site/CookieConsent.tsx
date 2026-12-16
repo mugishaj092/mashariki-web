@@ -1,5 +1,7 @@
+"use client";
+
 import { useState, useEffect } from "react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cookie, ShieldCheck, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n/i18n";
@@ -103,10 +105,10 @@ export function CookieConsent() {
 
                 {/* Policy Links */}
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-muted-foreground">
-                  <Link to="/cookie-policy" className="font-medium text-emerald hover:underline">
+                  <Link href="/cookie-policy" className="font-medium text-emerald hover:underline">
                     {t("cookieConsent.cookiePolicy")} →
                   </Link>
-                  <Link to="/privacy-policy" className="font-medium text-emerald hover:underline">
+                  <Link href="/privacy-policy" className="font-medium text-emerald hover:underline">
                     {t("cookieConsent.privacyPolicy")} →
                   </Link>
                 </div>

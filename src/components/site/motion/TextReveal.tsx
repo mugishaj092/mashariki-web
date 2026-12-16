@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import type { ElementType } from "react";
 import { EASE_OUT } from "@/lib/motion";

@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Equal, Plus } from "lucide-react";
 import { BRAND_LOGOS, UNION, pick } from "@/lib/brand-pages";
@@ -160,7 +162,7 @@ function UnionCard({ brand, current }: { brand: Brand; current?: Brand }) {
       className="h-full"
     >
       <Link
-        to={style.to}
+        href={style.to}
         aria-current={here ? "page" : undefined}
         className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-6 shadow-lg ring-1 ring-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-7"
         style={{ color: style.ink }}

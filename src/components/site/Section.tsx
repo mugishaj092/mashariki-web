@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { EASE_OUT, staggerContainer, staggerItem } from "@/lib/motion";

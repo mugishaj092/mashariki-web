@@ -1,9 +1,9 @@
 // Fetches content from the admin-editable backend API.
-// If VITE_API_URL isn't set, or the request fails for any reason, every
+// If NEXT_PUBLIC_API_URL isn't set, or the request fails for any reason, every
 // function falls back to the hardcoded arrays in content.ts — so the site
 // never breaks just because the backend isn't deployed yet.
 
-const API_URL = (import.meta as any).env?.VITE_API_URL || "";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
 async function safeFetch<T>(path: string, fallback: T): Promise<T> {
   if (!API_URL) return fallback;

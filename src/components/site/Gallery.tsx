@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { GALLERY, IMG, type GalleryItem } from "@/lib/images";
 import { FadeUp } from "./Motion";

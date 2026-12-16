@@ -599,7 +599,7 @@
   --brand-soft: rgb(40 80 72 / 9%);
 }
 
-/* Scroll progress bar under the header; brand pages recolour it. */
+/* Scroll progress bar at the top of the page; brand pages recolour it. */
 .scroll-progress {
   background-image: linear-gradient(90deg, var(--emerald), var(--gold));
 }

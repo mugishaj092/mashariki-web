@@ -1,5 +1,8 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -63,7 +66,9 @@ export function Header() {
   const overHero = useOverHero(8);
   // In light mode the navbar turns light once it has a background of its own.
   const surface = overHero ? "" : "nav-surface";
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const pathname = usePathname();
+  const isActive = (to: string) =>
+    to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
   const [menu, setMenu] = useState(false);
   const [more, setMore] = useState(false);
   const [lang, setLang] = useState(false);
@@ -120,7 +125,7 @@ export function Header() {
 
   const brand = (mobile: boolean) => (
     <Link
-      to="/"
+      href="/"
       onClick={() => setMenu(false)}
       className={`flex shrink-0 items-center ${mobile ? "gap-2.5" : "gap-3"}`}
     >
@@ -212,10 +217,11 @@ export function Header() {
               {PRIMARY_LINKS.map((link) => (
                 <Link
                   key={link.to}
-                  to={link.to}
-                  activeProps={{ className: "bg-hero-fg/[0.08] text-hero-fg" }}
-                  inactiveProps={{ className: "text-hero-fg/[0.82]" }}
-                  className="rounded-full px-3.5 py-[9px] text-sm font-medium leading-[18px] transition hover:bg-hero-fg/[0.08] hover:text-hero-fg"
+                  href={link.to}
+                  aria-current={isActive(link.to) ? "page" : undefined}
+                  className={`rounded-full px-3.5 py-[9px] text-sm font-medium leading-[18px] transition hover:bg-hero-fg/[0.08] hover:text-hero-fg ${
+                    isActive(link.to) ? "bg-hero-fg/[0.08] text-hero-fg" : "text-hero-fg/[0.82]"
+                  }`}
                 >
                   {t(link.key)}
                 </Link>
@@ -242,7 +248,7 @@ export function Header() {
             </nav>
             <div className="flex items-center gap-2.5">
               <Link
-                to="/contact"
+                href="/contact"
                 className={`whitespace-nowrap px-5 py-[11px] text-sm leading-[18px] ${BRAND_PILL}`}
               >
                 {t("navMenu.contactUs")}
@@ -283,7 +289,7 @@ export function Header() {
                 className="absolute rounded-[24px] border border-hero-fg/[0.12] bg-hero-bg/[.86] px-3 pb-3.5 pt-3 shadow-[0_30px_60px_rgba(0,0,0,.5)] backdrop-blur-[32px]"
               >
                 <div className="grid grid-cols-[222px_222px_1fr] gap-3">
-                  <Link to="/companies" className={`${MEGA_CARD} block bg-hero-fg/[0.04] p-3`}>
+                  <Link href="/companies" className={`${MEGA_CARD} block bg-hero-fg/[0.04] p-3`}>
                     <span className="flex h-[124px] flex-col items-start justify-center gap-1.5 rounded-[14px] border border-hero-fg/[0.08] bg-[linear-gradient(135deg,rgba(0,90,44,.35),rgba(0,58,25,.05))] px-3">
                       <Chip color="#2e9e44" label="Thinda" />
                       <Chip color="#f0932b" label="Thinko" className="ml-4" />
@@ -291,9 +297,9 @@ export function Header() {
                     </span>
                     <CardText title={t("nav.companies")} text={t("navMenu.companiesText")} />
                   </Link>
-                  <Link to="/news" className={`${MEGA_CARD} block bg-hero-fg/[0.04] p-3`}>
+                  <Link href="/news" className={`${MEGA_CARD} block bg-hero-fg/[0.04] p-3`}>
                     <span className="relative block h-[124px] overflow-hidden rounded-[14px]">
-                      <img src={newsImage} alt="" className="h-full w-full object-cover" />
+                      <img src={newsImage.src} alt="" className="h-full w-full object-cover" />
                       <span className="absolute inset-0 bg-gradient-to-t from-[rgba(11,21,18,.6)] to-transparent" />
                       <span className="absolute left-2.5 top-2.5 rounded-md bg-[#005a2c] text-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
                         {t("navMenu.newsTag")}
@@ -392,7 +398,7 @@ export function Header() {
               {MOBILE_LINKS.map((link) => (
                 <Link
                   key={link.to}
-                  to={link.to}
+                  href={link.to}
                   onClick={() => setMenu(false)}
                   className="flex items-center justify-between border-b border-hero-fg/10 py-3.5 text-[21px] font-semibold leading-[25px] tracking-[-0.4px]"
                 >
@@ -409,7 +415,7 @@ export function Header() {
               {MOBILE_CARDS.map(({ to, icon: Icon, title, text }) => (
                 <Link
                   key={to}
-                  to={to}
+                  href={to}
                   onClick={() => setMenu(false)}
                   className="rounded-[16px] border border-hero-fg/10 bg-hero-fg/[0.04] p-3.5"
                 >
@@ -426,7 +432,7 @@ export function Header() {
 
             <div className="mt-auto pt-6">
               <Link
-                to="/contact"
+                href="/contact"
                 onClick={() => setMenu(false)}
                 className={`block py-[15px] text-center text-sm leading-4 ${BRAND_PILL}`}
               >
@@ -508,7 +514,7 @@ function ListItem({
 }) {
   return (
     <Link
-      to={to}
+      href={to}
       className={`${MEGA_CARD} flex items-center gap-3.5 bg-hero-fg/[0.03] pl-4 pr-1.5`}
     >
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border border-hero-fg/[0.14]">

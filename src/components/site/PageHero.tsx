@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { EASE_OUT } from "@/lib/motion";

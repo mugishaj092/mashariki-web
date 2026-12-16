@@ -19,18 +19,18 @@ export const WHATSAPP_URL = "https://wa.me/250799900990";
 // The CMS stores the short key, not the built URL, so saved slides survive new builds.
 // Order matters: three images per slide, in the order of `hero.slides` in en.json.
 const BUNDLED: Record<string, string> = {
-  "solar-canopy": solarCanopy,
-  "solar-rooftop-home": solarRooftopHome,
-  "battery-storage": batteryStorage,
-  "led-facade": ledFacade,
-  "solar-street-lights": solarStreetLights,
-  "landscape-garden": landscapeGarden,
-  "living-lighting": livingLighting,
-  "glass-pendants": glassPendants,
-  bathroom,
-  "led-stage": ledStage,
-  "stadium-led": stadiumLed,
-  "led-setup-crew": ledSetupCrew,
+  "solar-canopy": solarCanopy.src,
+  "solar-rooftop-home": solarRooftopHome.src,
+  "battery-storage": batteryStorage.src,
+  "led-facade": ledFacade.src,
+  "solar-street-lights": solarStreetLights.src,
+  "landscape-garden": landscapeGarden.src,
+  "living-lighting": livingLighting.src,
+  "glass-pendants": glassPendants.src,
+  bathroom: bathroom.src,
+  "led-stage": ledStage.src,
+  "stadium-led": stadiumLed.src,
+  "led-setup-crew": ledSetupCrew.src,
 };
 
 export const resolveHeroSrc = (src: string) => BUNDLED[src] ?? src;

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Database, Mail, Save, Check, Send, Building, UploadCloud, X } from "lucide-react";
 import type { CMSData, SiteSettingsCMS } from "@/lib/cms-db";
@@ -171,7 +173,7 @@ export function SettingsTab({ data, onRefresh }: SettingsTabProps) {
                 save in this panel are stored in Supabase and shown to all visitors.
               </>
             ) : (
-              "Not connected. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then rebuild the site."
+              "Not connected. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY, then rebuild the site."
             )}
           </p>
 

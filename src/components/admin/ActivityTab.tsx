@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { BarChart3, Check, Eye, Inbox, Mail, Package, Users } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";

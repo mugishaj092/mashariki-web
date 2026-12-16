@@ -1,5 +1,7 @@
+"use client";
+
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { track } from "@/lib/analytics";
@@ -383,7 +385,7 @@ function CtaTarget({
 }) {
   if (href.startsWith("/")) {
     return (
-      <Link to={href} className={className}>
+      <Link href={href} className={className}>
         {children}
       </Link>
     );

@@ -1,7 +1,9 @@
+"use client";
+
 import { motion, useScroll, useSpring } from "framer-motion";
 import { SCROLL_SPRING } from "@/lib/motion";
 
-/** Thin bar under the header that fills as the visitor scrolls down the page. */
+/** Thin bar along the top edge of the header that fills as the visitor scrolls down the page. */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, SCROLL_SPRING);
@@ -9,7 +11,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="scroll-progress fixed inset-x-0 top-16 z-40 h-[3px] origin-left"
+      className="scroll-progress fixed inset-x-0 top-0 z-[55] h-[3px] origin-left"
     />
   );
 }

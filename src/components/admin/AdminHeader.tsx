@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { useAdminAuth } from "@/lib/auth";
 import { cmsClient } from "@/lib/cms-db";
 import {
@@ -26,7 +28,7 @@ export function AdminHeader({ activeTab, onTabChange, subscriberCount }: AdminHe
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand / Logo */}
         <div className="flex items-center gap-4">
-          <Link to="/admin" className="flex items-center gap-3">
+          <Link href="/admin" className="flex items-center gap-3">
             <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-md shadow-emerald-500/20">
               <Building2 className="h-5 w-5" />
             </div>
@@ -63,7 +65,7 @@ export function AdminHeader({ activeTab, onTabChange, subscriberCount }: AdminHe
         {/* Right side: public site link, user profile, logout */}
         <div className="flex items-center gap-3">
           <Link
-            to="/"
+            href="/"
             target="_blank"
             className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-white transition"
           >

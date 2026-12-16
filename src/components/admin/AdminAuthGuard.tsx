@@ -1,17 +1,20 @@
+"use client";
+
 import { useEffect, type ReactNode } from "react";
-import { useNavigate, Link } from "@tanstack/react-router";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAdminAuth } from "@/lib/auth";
 import { ShieldAlert, ArrowRight, Loader2 } from "lucide-react";
 
 export function AdminAuthGuard({ children }: { children: ReactNode }) {
   const { isAuthenticated, user, isLoading } = useAdminAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      navigate({ to: "/admin/login" });
+      router.push("/admin/login");
     }
-  }, [isLoading, isAuthenticated, navigate]);
+  }, [isLoading, isAuthenticated, router]);
 
   if (isLoading) {
     return (
@@ -42,14 +45,14 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <Link
-              to="/admin/login"
+              href="/admin/login"
               className="inline-flex items-center justify-center gap-2 rounded-xl gradient-emerald px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110"
             >
               <span>Go to Admin Sign In</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/"
+              href="/"
               className="inline-flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-800/40 px-5 py-2.5 text-xs font-medium text-zinc-400 hover:text-white transition"
             >
               Return to Public Site

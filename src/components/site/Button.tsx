@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import type { ReactNode, ButtonHTMLAttributes } from "react";
 
 const base =
@@ -23,7 +25,7 @@ export function CtaLink({
   variant?: Variant;
 }) {
   return (
-    <Link to={to} className={`${base} ${variants[variant]}`}>
+    <Link href={to} className={`${base} ${variants[variant]}`}>
       {children}
     </Link>
   );
