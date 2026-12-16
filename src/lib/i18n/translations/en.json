@@ -621,7 +621,92 @@
     "scrollHint": "Scroll horizontally to view the next image",
     "previousImage": "Previous image",
     "nextImage": "Next image",
-    "thumbnails": "Gallery thumbnails"
+    "thumbnails": "Gallery thumbnails",
+    "greenEnergy": {
+      "label": "Green energy",
+      "title": "Green energy solutions for homes and businesses.",
+      "intro": "Solar PV and energy storage products, with customized design, installation and maintenance.",
+      "allLink": "All green energy solutions",
+      "cards": [
+        {
+          "tag": "For homes",
+          "title": "Home Energy Solutions",
+          "text": "A smart home energy system that cuts household power costs and gives emergency backup power.",
+          "includes": [
+            "Rooftop solar",
+            "Home battery",
+            "Backup power"
+          ],
+          "imageAlt": "House with rooftop solar panels in Kigali"
+        },
+        {
+          "tag": "Products",
+          "title": "Solar Energy Storage Products",
+          "text": "PV panels and energy storage for residential, commercial and industrial use.",
+          "imageAlt": "Wall-mounted home battery and inverter"
+        },
+        {
+          "tag": "For business",
+          "title": "C&I Energy Storage",
+          "text": "Storage for industrial parks, charging hubs and commercial offices.",
+          "imageAlt": "Containerized battery storage units at an industrial site"
+        },
+        {
+          "tag": "Integrated",
+          "title": "Solar + Storage + EV Charging",
+          "text": "PV, storage and smart chargers in one system — up to 40% lower power costs.",
+          "imageAlt": "Solar carport with electric vehicles charging"
+        }
+      ],
+      "includesLabel": "Every system includes",
+      "includes": [
+        "Customized design",
+        "Installation",
+        "Maintenance & after-sales"
+      ],
+      "cta": "Talk to our team"
+    },
+    "sectors": {
+      "label": "What we do",
+      "title": "Three core business sectors.",
+      "intro": "Product sales, solution design, project construction, and investment and operation: a full industry chain for East Africa.",
+      "explore": "Explore",
+      "items": [
+        {
+          "title": "Green Energy",
+          "text": "One-stop green energy: supply, customized design, installation and maintenance of residential, commercial and industrial PV and energy storage, plus new energy vehicles and electric motorcycles.",
+          "offers": [
+            "Solar PV",
+            "Energy storage",
+            "EVs & e-motorcycles",
+            "Installation & maintenance"
+          ],
+          "imageAlt": "Electric car plugged into a home charger"
+        },
+        {
+          "title": "Landscape Lighting",
+          "text": "A full-cycle landscape lighting service: professional design, product supply, construction and after-sales maintenance for urban nightscape, road and architectural lighting.",
+          "offers": [
+            "Urban nightscape",
+            "Road & smart street lights",
+            "Architectural facades",
+            "Display screens"
+          ],
+          "imageAlt": "Garden path with lamps lit at dusk beside a stone wall"
+        },
+        {
+          "title": "Quality Home",
+          "text": "Quality home products: home lamps, decoration materials, bathroom products and household appliances, on a one-stop local procurement platform.",
+          "offers": [
+            "Home lamps",
+            "Decoration materials",
+            "Bathroom products",
+            "Household appliances"
+          ],
+          "imageAlt": "Grey bathroom vanity with a lit round mirror"
+        }
+      ]
+    }
   },
   "cookieConsent": {
     "title": "Cookies & Privacy Consent",

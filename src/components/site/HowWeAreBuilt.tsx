@@ -202,13 +202,10 @@ export function HowWeAreBuilt() {
   return (
     <section
       aria-labelledby="built-title"
-      className="built-ui bg-[var(--built-bg)] px-5 py-20 text-[var(--built-text)] min-[900px]:px-10 min-[900px]:py-28"
+      className="built-ui bg-[var(--built-bg)] px-5 pb-10 pt-20 text-[var(--built-text)] min-[900px]:px-10 min-[900px]:pb-14 min-[900px]:pt-28"
     >
       <div className="mx-auto max-w-[1200px]">
         <div className="flex items-center gap-3.5 text-xs min-[900px]:text-[13px]">
-          <span aria-hidden="true" className="font-hero font-bold text-[var(--built-accent)]">
-            02
-          </span>
           <p className="font-medium text-[var(--built-muted)]">{t("home.built.label")}</p>
           <span aria-hidden="true" className="h-px flex-1 bg-[var(--built-border)]" />
         </div>

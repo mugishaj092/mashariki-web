@@ -5,7 +5,6 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   BatteryCharging,
   Bath,
   Car,
@@ -33,9 +32,11 @@ import { CtaLink } from "@/components/site/Button";
 import { Gallery } from "@/components/site/Gallery";
 import { ScrollVideo } from "@/components/site/ScrollVideo";
 import { HowWeAreBuilt } from "@/components/site/HowWeAreBuilt";
+import { GreenEnergy } from "@/components/site/GreenEnergy";
+import { Sectors } from "@/components/site/Sectors";
 import { Reveal } from "@/components/site/motion/Reveal";
 import { pick } from "@/lib/brand-pages";
-import { SECTORS, SHOWROOM } from "@/lib/home-content";
+import { SHOWROOM } from "@/lib/home-content";
 import { useI18n } from "@/lib/i18n/i18n";
 
 // Division names (as they come back from content.ts / the API) mapped to the
@@ -376,18 +377,6 @@ export function Index() {
     getPartners().then(setPartners);
   }, []);
 
-  const greenEnergyImages = [
-    IMG.solarParkingCanopy,
-    IMG.solarHomeDiagram,
-    IMG.smartCityDiagram,
-    IMG.batteryStorage,
-  ];
-  const greenEnergyCards = greenEnergyImages.map((image, index) => ({
-    title: t(`greenEnergy.cards.${index}.title`),
-    description: t(`greenEnergy.cards.${index}.description`),
-    image,
-  }));
-
   const [lightbox, setLightbox] = useState<LightboxData | null>(null);
 
   const openDivisionLightbox = (name: string, shortDesc: string) => {
@@ -407,21 +396,6 @@ export function Index() {
     });
   };
 
-  const openGreenEnergyLightbox = (index: number) => {
-    const card = greenEnergyCards[index];
-    if (!card) return;
-    const detail = t(`greenEnergy.cards.${index}.detail`);
-    setLightbox({
-      images: [card.image],
-      activeIndex: 0,
-      title: card.title,
-      shortDesc: card.description,
-      detail: detail || card.description,
-      categoryLabel: t("greenEnergy.eyebrow"),
-      actionLink: { to: "/solutions", label: t("cta.exploreSolutions") },
-    });
-  };
-
   return (
     <>
       <Hero />
@@ -429,100 +403,14 @@ export function Index() {
       {/* HOW THE GROUP IS BUILT: THINDA + THINKO = MASHARIKI LIFE */}
       <HowWeAreBuilt />
 
-      <Section className="pt-2">
-        <SectionHeader
-          eyebrow={t("greenEnergy.eyebrow")}
-          title={t("greenEnergy.title")}
-          subtitle={t("greenEnergy.subtitle")}
-        />
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6">
-          {greenEnergyCards.map((card, index) => (
-            <FadeUp key={card.title} delay={index * 0.06}>
-              <button
-                type="button"
-                onClick={() => openGreenEnergyLightbox(index)}
-                className="group w-full text-left overflow-hidden rounded-2xl border border-border/80 bg-card/90 sm:bg-card/70 backdrop-blur-md shadow-lg transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:border-emerald/60 hover:shadow-2xl active:scale-[0.98] cursor-pointer flex flex-col h-full"
-              >
-                <div className="relative h-48 w-full overflow-hidden bg-secondary/50 dark:bg-black/40">
-                  <img
-                    src={card.image}
-                    loading="lazy"
-                    decoding="async"
-                    alt={card.title}
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = IMG.solarParkingCanopy;
-                    }}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md flex items-center gap-1.5 shadow-md">
-                    <span>{t("home.discover")}</span>
-                    <ArrowUpRight className="h-3 w-3 text-emerald" />
-                  </div>
-                </div>
-                <div className="p-5 flex flex-1 flex-col justify-between">
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-foreground group-hover:text-emerald transition-colors">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground line-clamp-3">
-                      {card.description}
-                    </p>
-                  </div>
-                  <div className="mt-4 flex items-center text-xs font-semibold text-emerald">
-                    <span>{t("gallery.viewDetails")} →</span>
-                  </div>
-                </div>
-              </button>
-            </FadeUp>
-          ))}
-        </div>
-      </Section>
+      {/* THREE CORE BUSINESS SECTORS: editorial index */}
+      <Sectors />
 
-      {/* THREE CORE BUSINESS SECTORS */}
-      <Section className="pt-6">
-        <SectionHeader
-          eyebrow={pick(SECTORS.eyebrow, language)}
-          title={pick(SECTORS.title, language)}
-          subtitle={pick(SECTORS.subtitle, language)}
-        />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {SECTORS.items.map((sector, i) => (
-            <Reveal key={sector.to} distance={36} delay={i * 0.1} className="h-full">
-              <Link
-                href={sector.to}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border/80 bg-card transition hover:-translate-y-1 hover:border-emerald hover:shadow-elegant"
-              >
-                <div className="aspect-[16/10] overflow-hidden">
-                  <img
-                    src={sector.image}
-                    alt={pick(sector.name, language)}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="font-mono text-xs text-emerald">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-2 font-display text-2xl font-semibold">
-                    {pick(sector.name, language)}
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">
-                    {pick(sector.text, language)}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald">
-                    {pick(SECTORS.learnMore, language)}
-                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
+      {/* GREEN ENERGY: four solutions as photo cards */}
+      <GreenEnergy />
 
       {/* SHOWROOM */}
-      <Section className="pt-6">
+      <Section className="pb-10 pt-10 sm:pb-14 sm:pt-14">
         <div className="grid gap-10 lg:grid-cols-5 lg:items-start">
           <div className="lg:col-span-2">
             <SectionHeader
@@ -566,7 +454,7 @@ export function Index() {
         </div>
       </Section>
 
-      <Section className="pt-6">
+      <Section className="pt-10 sm:pt-14">
         <div className="space-y-10">
           <div>
             <SectionHeader
