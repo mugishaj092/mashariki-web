@@ -15,10 +15,170 @@
     "visit": "访问"
   },
   "hero": {
-    "brand": "Mashariki Life",
-    "title": "来自东方的新生活",
-    "subtitle": "为卢旺达带来来自东方的温馨、光明与科技新生活。",
-    "description": "中高端绿色能源与品质家居照明一站式解决方案。"
+    "label": "",
+    "pause": "",
+    "play": "",
+    "next": "",
+    "showImage": "",
+    "whatsapp": "",
+    "slides": [
+      {
+        "id": "",
+        "eyebrow": "",
+        "eyebrowMobile": "",
+        "title": "",
+        "subtitle": "",
+        "subtitleMobile": "",
+        "ctaPrimary": {
+          "label": "",
+          "href": ""
+        },
+        "ctaSecondary": {
+          "label": "",
+          "href": ""
+        },
+        "proof": {
+          "title": "",
+          "detail": "",
+          "mobile": ""
+        },
+        "tab": {
+          "name": "",
+          "detail": ""
+        },
+        "images": [
+          {
+            "caption": "",
+            "short": ""
+          },
+          {
+            "caption": "",
+            "short": ""
+          },
+          {
+            "caption": "",
+            "short": ""
+          }
+        ]
+      },
+      {
+        "id": "",
+        "eyebrow": "",
+        "eyebrowMobile": "",
+        "title": "",
+        "subtitle": "",
+        "subtitleMobile": "",
+        "ctaPrimary": {
+          "label": "",
+          "href": ""
+        },
+        "ctaSecondary": {
+          "label": "",
+          "href": ""
+        },
+        "proof": {
+          "title": "",
+          "detail": "",
+          "mobile": ""
+        },
+        "tab": {
+          "name": "",
+          "detail": ""
+        },
+        "images": [
+          {
+            "caption": "",
+            "short": ""
+          },
+          {
+            "caption": "",
+            "short": ""
+          },
+          {
+            "caption": "",
+            "short": ""
+          }
+        ]
+      },
+      {
+        "id": "",
+        "eyebrow": "",
+        "eyebrowMobile": "",
+        "title": "",
+        "subtitle": "",
+        "subtitleMobile": "",
+        "ctaPrimary": {
+          "label": "",
+          "href": ""
+        },
+        "ctaSecondary": {
+          "label": "",
+          "href": ""
+        },
+        "proof": {
+          "title": "",
+          "detail": "",
+          "mobile": ""
+        },
+        "tab": {
+          "name": "",
+          "detail": ""
+        },
+        "images": [
+          {
+            "caption": "",
+            "short": ""
+          },
+          {
+            "caption": "",
+            "short": ""
+          },
+          {
+            "caption": "",
+            "short": ""
+          }
+        ]
+      },
+      {
+        "id": "",
+        "eyebrow": "",
+        "eyebrowMobile": "",
+        "title": "",
+        "subtitle": "",
+        "subtitleMobile": "",
+        "ctaPrimary": {
+          "label": "",
+          "href": ""
+        },
+        "ctaSecondary": {
+          "label": "",
+          "href": ""
+        },
+        "proof": {
+          "title": "",
+          "detail": "",
+          "mobile": ""
+        },
+        "tab": {
+          "name": "",
+          "detail": ""
+        },
+        "images": [
+          {
+            "caption": "",
+            "short": ""
+          },
+          {
+            "caption": "",
+            "short": ""
+          },
+          {
+            "caption": "",
+            "short": ""
+          }
+        ]
+      }
+    ]
   },
   "greenEnergy": {
     "eyebrow": "绿色能源",
@@ -644,5 +804,28 @@
       "smartStreetLamp": "已在市政道路和园区内推广应用，作为智慧城市的基础设施骨干。",
       "ebikeCharging": "专为东非城市中向电动化转型的摩托出租车和外卖配送车队设计。"
     }
+  },
+  "navMenu": {
+    "contactUs": "",
+    "search": "",
+    "language": "",
+    "darkMode": "",
+    "lightMode": "",
+    "openMenu": "",
+    "closeMenu": "",
+    "moreHeading": "",
+    "menuTitle": "",
+    "primary": "",
+    "companiesText": "",
+    "companiesShort": "",
+    "partnersText": "",
+    "partnersShort": "",
+    "newsText": "",
+    "newsShort": "",
+    "newsTag": "",
+    "careersText": "",
+    "careersShort": "",
+    "whatsapp": "",
+    "showroom": ""
   }
 }

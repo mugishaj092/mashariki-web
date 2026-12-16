@@ -15,10 +15,170 @@
     "visit": "Visit"
   },
   "hero": {
-    "brand": "Mashariki Life",
-    "title": "New Life from the East",
-    "subtitle": "Warmth, brightness and technology for modern living in Rwanda.",
-    "description": "One-stop solutions for green energy and quality home lighting."
+    "label": "Our services",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "next": "Next",
+    "showImage": "Show image {current} of {total}: {caption}",
+    "whatsapp": "Chat with us on WhatsApp",
+    "slides": [
+      {
+        "id": "green-energy",
+        "eyebrow": "01 — Green Energy",
+        "eyebrowMobile": "01 / 04 · Green Energy",
+        "title": "Solar. Storage.\nBackup power.",
+        "subtitle": "Solar, storage and EV charging working as one system, for homes and businesses across East Africa.",
+        "subtitleMobile": "Solar, storage and EV charging working as one system.",
+        "ctaPrimary": {
+          "label": "Talk to our team",
+          "href": "/contact"
+        },
+        "ctaSecondary": {
+          "label": "WhatsApp us",
+          "href": "https://wa.me/250795844021"
+        },
+        "proof": {
+          "title": "Up to 40% lower power costs",
+          "detail": "with solar + storage + EV charging working together",
+          "mobile": "Up to 40% lower power costs"
+        },
+        "tab": {
+          "name": "Green Energy",
+          "detail": "Solar · Storage · Backup power"
+        },
+        "images": [
+          {
+            "caption": "Solar carports",
+            "short": "Carports"
+          },
+          {
+            "caption": "Rooftop solar",
+            "short": "Rooftop"
+          },
+          {
+            "caption": "Battery storage",
+            "short": "Storage"
+          }
+        ]
+      },
+      {
+        "id": "lighting",
+        "eyebrow": "02 — Landscape Lighting",
+        "eyebrowMobile": "02 / 04 · Landscape Lighting",
+        "title": "Street. Landscape.\nArchitectural.",
+        "subtitle": "Lighting design, fixture supply and installation for roads, public spaces and building facades.",
+        "subtitleMobile": "Lighting design, supply and installation for roads, public spaces and facades.",
+        "ctaPrimary": {
+          "label": "Explore solutions",
+          "href": "/solutions"
+        },
+        "ctaSecondary": {
+          "label": "Talk to our team",
+          "href": "/contact"
+        },
+        "proof": {
+          "title": "Smart street lights",
+          "detail": "Smart dimming · public Wi-Fi · security monitoring",
+          "mobile": "Smart dimming · Wi-Fi · monitoring"
+        },
+        "tab": {
+          "name": "Lighting",
+          "detail": "Street · Landscape · Architectural"
+        },
+        "images": [
+          {
+            "caption": "Architectural facades",
+            "short": "Facades"
+          },
+          {
+            "caption": "Solar street lights",
+            "short": "Street lights"
+          },
+          {
+            "caption": "Landscape & gardens",
+            "short": "Gardens"
+          }
+        ]
+      },
+      {
+        "id": "quality-home",
+        "eyebrow": "03 — Quality Home",
+        "eyebrowMobile": "03 / 04 · Quality Home",
+        "title": "Lamps. Bathroom.\nFinishes.",
+        "subtitle": "Warmth, brightness and technology for modern living in Rwanda.",
+        "subtitleMobile": "Warmth, brightness and technology for modern living in Rwanda.",
+        "ctaPrimary": {
+          "label": "Visit our showroom",
+          "href": "https://maps.app.goo.gl/ui2Ue5inixXUDiXMA"
+        },
+        "ctaSecondary": {
+          "label": "Browse products",
+          "href": "/products"
+        },
+        "proof": {
+          "title": "Three showroom floors",
+          "detail": "KN 89 St, No. 19, Muhima, Kigali",
+          "mobile": "Three showroom floors in Kigali"
+        },
+        "tab": {
+          "name": "Quality Home",
+          "detail": "Lamps · Bathroom · Finishes"
+        },
+        "images": [
+          {
+            "caption": "Home lamps",
+            "short": "Lamps"
+          },
+          {
+            "caption": "Glass pendants",
+            "short": "Pendants"
+          },
+          {
+            "caption": "Bathroom",
+            "short": "Bathroom"
+          }
+        ]
+      },
+      {
+        "id": "led-displays",
+        "eyebrow": "04 — LED Displays & Events",
+        "eyebrowMobile": "04 / 04 · LED Displays",
+        "title": "Built for events.\nReady to perform.",
+        "subtitle": "Indoor and outdoor LED screens and stage lighting, to buy or rent for concerts, churches and conferences.",
+        "subtitleMobile": "Indoor and outdoor LED screens and stage lighting, to buy or rent.",
+        "ctaPrimary": {
+          "label": "Ask about rentals",
+          "href": "https://wa.me/250795844021?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20LED%20screen%20rental"
+        },
+        "ctaSecondary": {
+          "label": "Browse products",
+          "href": "/products"
+        },
+        "proof": {
+          "title": "Buy or rent",
+          "detail": "On-site engineers · custom packages",
+          "mobile": "On-site engineers · custom packages"
+        },
+        "tab": {
+          "name": "LED Displays",
+          "detail": "Indoor · Outdoor · Event rental"
+        },
+        "images": [
+          {
+            "caption": "Stage LED screens",
+            "short": "Stage"
+          },
+          {
+            "caption": "Stadium & outdoor",
+            "short": "Stadium"
+          },
+          {
+            "caption": "Event setup & rental",
+            "short": "Setup"
+          }
+        ]
+      }
+    ]
   },
   "greenEnergy": {
     "eyebrow": "Green Energy",
@@ -597,5 +757,28 @@
       "smartStreetLamp": "Configured for commercial, infrastructure and public-space projects across East Africa.",
       "ebikeCharging": "Configured for commercial, infrastructure and public-space projects across East Africa."
     }
+  },
+  "navMenu": {
+    "contactUs": "Contact us",
+    "search": "Search",
+    "language": "Language",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "moreHeading": "More",
+    "menuTitle": "Site menu",
+    "primary": "Main",
+    "companiesText": "Thinda, Thinko & Groove.",
+    "companiesShort": "Thinda, Thinko & Groove",
+    "partnersText": "Authorized brands we carry.",
+    "partnersShort": "Authorized brands",
+    "newsText": "Projects and updates.",
+    "newsShort": "Projects and updates",
+    "newsTag": "Projects",
+    "careersText": "Work with us in Kigali.",
+    "careersShort": "Work with us in Kigali",
+    "whatsapp": "WhatsApp +250 795 844 021",
+    "showroom": "Visit our showroom"
   }
 }

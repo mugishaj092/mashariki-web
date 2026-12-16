@@ -1,3 +1,4 @@
+import { DEFAULT_HERO_IMAGES, type HeroServiceId } from "./hero";
 import { NEWS, JOBS } from "./content";
 import { IMG } from "./images";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -71,6 +72,10 @@ export interface HeroSlideCMS {
   subtitle: string;
   order: number;
   active: boolean;
+  /** Hero slide (service) this image belongs to. `title` is its caption. */
+  service?: HeroServiceId;
+  /** Short caption used on phones. */
+  short?: string;
 }
 
 export interface SubscriberItem {
@@ -108,44 +113,20 @@ export interface CMSData {
   email_logs: EmailLogItem[];
 }
 
-export const INITIAL_HERO_SLIDES: HeroSlideCMS[] = [
-  {
-    id: "slide-1",
-    src: "/images/hq-building.jpg",
-    alt: "Mashariki Life Headquarters and Infrastructure",
-    title: "Powering East Africa With Intelligent Infrastructure",
-    subtitle: "Turnkey LED screen displays, smart municipal lighting, and utility-scale solar.",
-    order: 0,
-    active: true,
-  },
-  {
-    id: "slide-2",
-    src: "/images/city-led-aerial.jpg",
-    alt: "Kigali City LED lighting and infrastructure",
-    title: "Broadcast-Grade LED Screens & Event Lighting",
-    subtitle: "Flexible procurement & rental across Rwanda and the Great Lakes region.",
-    order: 1,
-    active: true,
-  },
-  {
-    id: "slide-3",
-    src: "/images/concert-stage.jpg",
-    alt: "Concert stage and event production",
-    title: "Clean Energy Storage & Commercial Solar",
-    subtitle: "Advanced LiFePO4 batteries, hybrid inverters, and high-efficiency PV arrays.",
-    order: 2,
-    active: true,
-  },
-  {
-    id: "slide-4",
-    src: "/images/solar-parking-canopy.jpg",
-    alt: "Solar energy canopy and storage infrastructure",
-    title: "Sustainable Urban Architecture",
-    subtitle: "Bespoke vanity engineering, smart mirrors, and green municipal installations.",
-    order: 3,
-    active: true,
-  },
-];
+export const INITIAL_HERO_SLIDES: HeroSlideCMS[] = DEFAULT_HERO_IMAGES.map((image, order) => ({
+  ...image,
+  id: `hero-${image.src}`,
+  alt: image.title,
+  subtitle: "",
+  order,
+  active: true,
+}));
+
+/** Slides saved before the 4 × 3 hero have no service; replace them with the defaults. */
+function withCurrentHeroModel(slides: HeroSlideCMS[] | undefined): HeroSlideCMS[] {
+  const current = (slides ?? []).filter((slide) => slide.service);
+  return current.length > 0 ? current : INITIAL_HERO_SLIDES;
+}
 
 export function getInitialNews(): NewsItem[] {
   return NEWS.map((n, i) => ({
@@ -202,13 +183,14 @@ export function getInitialCareers(): JobItem[] {
           Sales: "市场与销售部",
         } as Record<string, string>
       )[(j as { department?: string }).department ?? j.team] ??
-      ((j as { department?: string }).department ?? j.team),
+      (j as { department?: string }).department ??
+      j.team,
     location: j.location,
     locationZh: j.location === "Kigali, Rwanda" ? "卢旺达 · 基加利" : j.location,
     type: j.type,
     experience: "3+ years relevant engineering or management experience",
-    description: ((j as { description?: string }).description ?? ""),
-    descriptionZh: ((j as { description?: string }).description ?? ""),
+    description: (j as { description?: string }).description ?? "",
+    descriptionZh: (j as { description?: string }).description ?? "",
     responsibilities: [
       "Lead technical design and specification compliance for major East African infrastructure projects.",
       "Collaborate cross-functionally with factory partners, logistics teams, and field technicians.",
@@ -235,10 +217,7 @@ export function getInitialProducts(): ProductItemCMS[] {
       categoryKey: "led-screens",
       modes: ["buy", "rent"],
       image: "/images/concert-stage.jpg",
-      gallery: [
-        "/images/concert-stage.jpg",
-        "/images/IMG_1779.PNG",
-      ],
+      gallery: ["/images/concert-stage.jpg", "/images/IMG_1779.PNG"],
       tagline: "Die-cast magnesium cabinet with 3840Hz ultra-smooth refresh rate",
       taglineZh: "压铸镁合金轻量箱体，3840Hz超高刷新率与无缝弧形拼接",
       description:
@@ -499,15 +478,73 @@ function reportSyncError(label: string, reason: unknown): void {
 // Columns of each Supabase table. Only these fields are sent, so an extra or
 // outdated field in content saved in the browser cannot make an upload fail.
 const TABLE_COLUMNS = {
-  cms_news: ["id", "slug", "title", "titleZh", "category", "categoryZh", "date", "author", "excerpt", "excerptZh", "content", "contentZh", "image", "published", "createdAt"],
-  cms_careers: ["id", "slug", "title", "titleZh", "department", "departmentZh", "location", "locationZh", "type", "experience", "description", "descriptionZh", "responsibilities", "requirements", "published", "createdAt"],
-  cms_products: ["id", "name", "nameZh", "category", "categoryZh", "categoryKey", "modes", "image", "gallery", "tagline", "taglineZh", "description", "descriptionZh", "badge", "badgeZh", "specs", "features", "featuresZh", "published", "createdAt"],
+  cms_news: [
+    "id",
+    "slug",
+    "title",
+    "titleZh",
+    "category",
+    "categoryZh",
+    "date",
+    "author",
+    "excerpt",
+    "excerptZh",
+    "content",
+    "contentZh",
+    "image",
+    "published",
+    "createdAt",
+  ],
+  cms_careers: [
+    "id",
+    "slug",
+    "title",
+    "titleZh",
+    "department",
+    "departmentZh",
+    "location",
+    "locationZh",
+    "type",
+    "experience",
+    "description",
+    "descriptionZh",
+    "responsibilities",
+    "requirements",
+    "published",
+    "createdAt",
+  ],
+  cms_products: [
+    "id",
+    "name",
+    "nameZh",
+    "category",
+    "categoryZh",
+    "categoryKey",
+    "modes",
+    "image",
+    "gallery",
+    "tagline",
+    "taglineZh",
+    "description",
+    "descriptionZh",
+    "badge",
+    "badgeZh",
+    "specs",
+    "features",
+    "featuresZh",
+    "published",
+    "createdAt",
+  ],
 } as const;
 
-function forTable<T extends object>(table: keyof typeof TABLE_COLUMNS, row: T): Record<string, unknown> {
+function forTable<T extends object>(
+  table: keyof typeof TABLE_COLUMNS,
+  row: T,
+): Record<string, unknown> {
   const source = row as Record<string, unknown>;
   const out: Record<string, unknown> = {};
-  for (const column of TABLE_COLUMNS[table]) if (source[column] !== undefined) out[column] = source[column];
+  for (const column of TABLE_COLUMNS[table])
+    if (source[column] !== undefined) out[column] = source[column];
   return out;
 }
 
@@ -543,9 +580,7 @@ export function loadCMSData(): CMSData {
       if (!parsed.careers) parsed.careers = getInitialCareers();
       if (!parsed.products) parsed.products = getInitialProducts();
       if (!parsed.settings) parsed.settings = { hero_slides: INITIAL_HERO_SLIDES };
-      if (!parsed.settings.hero_slides || parsed.settings.hero_slides.length === 0) {
-        parsed.settings.hero_slides = INITIAL_HERO_SLIDES;
-      }
+      parsed.settings.hero_slides = withCurrentHeroModel(parsed.settings.hero_slides);
       if (!parsed.subscribers) parsed.subscribers = getInitialSubscribers();
       if (!parsed.email_logs) parsed.email_logs = [];
       memoryCache = parsed;
@@ -620,10 +655,16 @@ export const cmsClient = {
     if (!client) return { ok: false, error: "Supabase is not configured." };
     const current = loadCMSData();
     const results = await Promise.all([
-      current.news.length ? client.from("cms_news").upsert(current.news.map((n) => forTable("cms_news", n))) : { error: null },
-      current.careers.length ? client.from("cms_careers").upsert(current.careers.map((c) => forTable("cms_careers", c))) : { error: null },
+      current.news.length
+        ? client.from("cms_news").upsert(current.news.map((n) => forTable("cms_news", n)))
+        : { error: null },
+      current.careers.length
+        ? client.from("cms_careers").upsert(current.careers.map((c) => forTable("cms_careers", c)))
+        : { error: null },
       current.products.length
-        ? client.from("cms_products").upsert(current.products.map((p) => forTable("cms_products", p)))
+        ? client
+            .from("cms_products")
+            .upsert(current.products.map((p) => forTable("cms_products", p)))
         : { error: null },
       client
         .from("cms_settings")
@@ -726,7 +767,10 @@ export const cmsClient = {
     if (!client) reportSyncError("career save", "Supabase is not connected in this browser.");
     if (client) {
       try {
-        warnOnError("career save", await client.from("cms_careers").upsert(forTable("cms_careers", item)));
+        warnOnError(
+          "career save",
+          await client.from("cms_careers").upsert(forTable("cms_careers", item)),
+        );
       } catch (e) {
         reportSyncError("career upsert", e);
       }
@@ -786,7 +830,10 @@ export const cmsClient = {
     if (!client) reportSyncError("product save", "Supabase is not connected in this browser.");
     if (client) {
       try {
-        warnOnError("product save", await client.from("cms_products").upsert(forTable("cms_products", item)));
+        warnOnError(
+          "product save",
+          await client.from("cms_products").upsert(forTable("cms_products", item)),
+        );
       } catch (e) {
         reportSyncError("product upsert", e);
       }
@@ -853,10 +900,7 @@ export const cmsClient = {
 
   async getHeroSlides(): Promise<HeroSlideCMS[]> {
     const settings = await this.getSettings();
-    if (settings.hero_slides && settings.hero_slides.length > 0) {
-      return [...settings.hero_slides].sort((a, b) => a.order - b.order);
-    }
-    return INITIAL_HERO_SLIDES;
+    return [...withCurrentHeroModel(settings.hero_slides)].sort((a, b) => a.order - b.order);
   },
 
   async saveHeroSlides(slides: HeroSlideCMS[]): Promise<HeroSlideCMS[]> {

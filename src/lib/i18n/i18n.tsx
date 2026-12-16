@@ -53,7 +53,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   };
 
   const t = (key: string): string => {
-    return getNestedValue(translations[language] as Record<string, unknown>, key);
+    const value = getNestedValue(translations[language], key);
+    // Strings the team has not translated yet (missing or empty) fall back to English.
+    return value && value !== key ? value : getNestedValue(translations.en, key);
   };
 
   return (

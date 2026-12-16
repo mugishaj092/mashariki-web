@@ -14,8 +14,6 @@ import {
   Lightbulb,
   MapPin,
   MonitorPlay,
-  Pause,
-  Play,
   RadioTower,
   Sun,
   Wrench,
@@ -25,7 +23,7 @@ import {
 import { IMG, GALLERY } from "@/lib/images";
 import { DIVISIONS, PARTNERS } from "@/lib/content";
 import { getDivisions, getPartners } from "@/lib/api";
-import { cmsClient } from "@/lib/cms-db";
+import { Hero } from "@/components/site/Hero";
 import { FadeUp } from "@/components/site/Motion";
 import { Section, SectionHeader } from "@/components/site/Section";
 import { Counter } from "@/components/site/Counter";
@@ -127,21 +125,6 @@ type LightboxData = {
   specs?: { label: string; value: string }[];
   showroomCta?: string;
 };
-
-const HERO_SLIDES = [
-  { src: IMG.hqBuilding, alt: "Mashariki Life Headquarters and Infrastructure" },
-  { src: IMG.cityLedAerial, alt: "Architectural LED Media Facade" },
-  { src: IMG.cityNightAerial, alt: "Illuminated Smart City Night Master Plan" },
-  { src: IMG.batteryStorage, alt: "Utility Scale Battery Energy Storage" },
-  { src: IMG.solarParkingCanopy, alt: "Solar Parking Canopy and EV Charging" },
-  { src: IMG.concertStage, alt: "Concert Stage and Professional Rigging" },
-  { src: IMG.stadiumAerial, alt: "Sports Stadium High-Mast Illumination" },
-  { src: IMG.urbanNightWaterfront, alt: "Urban Waterfront Night Illumination" },
-  { src: IMG.landscapePlaza, alt: "Contemporary Plaza Landscape Lighting" },
-  { src: "/images/vanity_cabinet_grey.jpg", alt: "Quality Home Sintered Stone Vanities" },
-  { src: "/images/pendant_lamps_pe.jpg", alt: "Designer Architectural Pendant Luminaires" },
-  { src: "/images/table_floor_lamps.jpg", alt: "Contemporary Living Room & Floor Lamps" },
-];
 
 function DivisionLightbox({
   data,
@@ -400,45 +383,11 @@ function Index() {
   const { t, language } = useI18n();
   const [divisions, setDivisions] = useState(DIVISIONS);
   const [partners, setPartners] = useState(PARTNERS);
-  const [heroSlides, setHeroSlides] = useState<{ src: string; alt: string }[]>(HERO_SLIDES);
-  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
-  // Slides that have been shown (or are next) keep their image; the rest are not downloaded yet.
-  const loadedSlides = useRef(new Set<number>());
-  loadedSlides.current.add(activeHeroSlide);
-  loadedSlides.current.add((activeHeroSlide + 1) % heroSlides.length);
-
   useEffect(() => {
     getDivisions().then(setDivisions);
     getPartners().then(setPartners);
-
-    // Fetch dynamic hero slides from CMS
-    cmsClient.getHeroSlides().then((slides) => {
-      const active = slides.filter((s) => s.active);
-      if (active.length > 0) {
-        setHeroSlides(active.map((s) => ({ src: s.src, alt: s.alt || s.title })));
-      }
-    });
-
-    const handleCmsUpdate = () => {
-      cmsClient.getHeroSlides().then((slides) => {
-        const active = slides.filter((s) => s.active);
-        if (active.length > 0) {
-          setHeroSlides(active.map((s) => ({ src: s.src, alt: s.alt || s.title })));
-        }
-      });
-    };
-    window.addEventListener("mashariki_cms_change", handleCmsUpdate);
-    return () => window.removeEventListener("mashariki_cms_change", handleCmsUpdate);
   }, []);
 
-  useEffect(() => {
-    if (heroPaused || heroSlides.length < 2) return;
-    const timer = window.setInterval(() => {
-      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [heroPaused, heroSlides.length]);
   const greenEnergyImages = [
     IMG.solarParkingCanopy,
     IMG.solarHomeDiagram,
@@ -487,141 +436,7 @@ function Index() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative isolate min-h-[90vh] sm:min-h-screen overflow-hidden bg-black flex items-center justify-center">
-        {/* HERO BACKGROUND IMAGES WITH SMOOTH CINEMATIC CROSSFADE */}
-        <div className="absolute inset-0 z-0">
-          {heroSlides.map((slide, index) => (
-            <div
-              key={slide.src}
-              className={`absolute inset-0 transition-all duration-1000 ease-out ${
-                index === activeHeroSlide
-                  ? "opacity-100 scale-100"
-                  : "opacity-0 scale-105 pointer-events-none"
-              }`}
-            >
-              {loadedSlides.current.has(index) && (
-                <img
-                  src={slide.src}
-                  alt={index === activeHeroSlide ? slide.alt : ""}
-                  aria-hidden={index !== activeHeroSlide}
-                  fetchPriority={index === 0 ? "high" : "low"}
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover object-center"
-                />
-              )}
-
-              {/* Luminous darkening gradient: protects text contrast while keeping photo colors brilliant */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/35" />
-            </div>
-          ))}
-        </div>
-
-        {/* FLOATING LEFT & RIGHT ARROWS */}
-        <button
-          type="button"
-          onClick={() =>
-            setActiveHeroSlide((activeHeroSlide - 1 + heroSlides.length) % heroSlides.length)
-          }
-          aria-label="Previous slide"
-          className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 hidden h-9 w-9 sm:grid sm:h-12 sm:w-12 place-items-center rounded-full border border-white/20 bg-black/45 text-white shadow-xl backdrop-blur-md transition hover:bg-black/80 hover:scale-105 active:scale-95"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveHeroSlide((activeHeroSlide + 1) % heroSlides.length)}
-          aria-label="Next slide"
-          className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 hidden h-9 w-9 sm:grid sm:h-12 sm:w-12 place-items-center rounded-full border border-white/20 bg-black/45 text-white shadow-xl backdrop-blur-md transition hover:bg-black/80 hover:scale-105 active:scale-95"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-
-        {/* HERO CONTENT */}
-        <div className="relative z-10 mx-auto flex min-h-[90vh] sm:min-h-screen max-w-5xl flex-col items-center justify-center px-4 pt-20 pb-24 text-center sm:px-6 lg:px-8">
-          <FadeUp>
-            {/* Brand Eyebrow Badge */}
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-black/50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.3em] text-emerald-300 backdrop-blur-md shadow-lg">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              {t("hero.brand")}
-            </div>
-
-            {/* Main Title */}
-            <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.9)] leading-[1.08]">
-              {t("hero.title")}
-            </h1>
-
-            {/* Subtitle */}
-            <p className="mx-auto mt-4 max-w-2xl text-base sm:text-xl md:text-2xl font-medium text-white/95 [text-shadow:0_2px_12px_rgba(0,0,0,0.9)] leading-relaxed">
-              {t("hero.subtitle")}
-            </p>
-
-            {/* Description */}
-            <p className="mx-auto mt-3 max-w-xl text-xs sm:text-base text-zinc-200/90 [text-shadow:0_2px_8px_rgba(0,0,0,0.9)] line-clamp-3 sm:line-clamp-none">
-              {t("hero.description")}
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                to="/solutions"
-                className="inline-flex items-center justify-center rounded-full gradient-emerald px-6 py-3 text-xs sm:text-sm font-semibold text-primary-foreground shadow-elegant hover:scale-105 active:scale-95 transition"
-              >
-                {t("cta.exploreSolutions")}
-              </Link>
-              <Link
-                to="/products"
-                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-black/40 px-6 py-3 text-xs sm:text-sm font-semibold text-white backdrop-blur-md hover:bg-white/20 active:scale-95 transition shadow-lg"
-              >
-                {t("nav.products")}
-              </Link>
-            </div>
-          </FadeUp>
-        </div>
-
-        {/* BOTTOM SLIDER INDICATOR BAR */}
-        <div className="absolute bottom-6 left-4 z-20 flex items-center sm:left-1/2 sm:-translate-x-1/2 gap-2 rounded-full border border-white/20 bg-black/60 px-3.5 py-1.5 backdrop-blur-md shadow-2xl">
-          {/* Pause / Play */}
-          <button
-            type="button"
-            onClick={() => setHeroPaused(!heroPaused)}
-            aria-label={heroPaused ? "Resume slideshow" : "Pause slideshow"}
-            className="grid h-6 w-6 place-items-center rounded-full text-white/80 transition hover:bg-white/20 hover:text-white"
-          >
-            {heroPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-          </button>
-
-          <span className="h-3 w-px bg-white/20" />
-
-          {/* Dots */}
-          <div className="flex items-center gap-1.5">
-            {heroSlides.map((slide, index) => (
-              <button
-                key={slide.src}
-                type="button"
-                onClick={() => setActiveHeroSlide(index)}
-                aria-label={`Go to slide ${index + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  index === activeHeroSlide
-                    ? "w-6 bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
-                    : "w-1.5 bg-white/40 hover:bg-white/80"
-                }`}
-              />
-            ))}
-          </div>
-
-          <span className="h-3 w-px bg-white/20" />
-
-          {/* Slide counter */}
-          <span className="text-[11px] font-mono font-medium text-emerald-300">
-            {activeHeroSlide + 1} / {heroSlides.length}
-          </span>
-        </div>
-
-        {/* Scroll cue */}
-        <div aria-hidden="true" className="hero-scroll-cue hidden sm:block" />
-      </section>
+      <Hero />
 
       {/* HOW THE GROUP IS BUILT: THINDA + THINKO = MASHARIKI LIFE */}
       <Section className="pb-6">
@@ -794,8 +609,8 @@ function Index() {
                         <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-secondary/50 dark:bg-black/40">
                           <img
                             src={images[0]}
-                    loading="lazy"
-                    decoding="async"
+                            loading="lazy"
+                            decoding="async"
                             alt={name}
                             onError={(e) => {
                               (e.currentTarget as HTMLImageElement).src = IMG.hqBuilding;

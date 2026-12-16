@@ -23,6 +23,7 @@ import { PageLoadingBar } from "@/components/site/PageLoadingBar";
 import { PageTransition } from "@/components/site/Motion";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { I18nProvider } from "@/lib/i18n/i18n";
+import { useOverHero } from "@/lib/ui-state";
 import { track } from "@/lib/analytics";
 
 function NotFoundComponent() {
@@ -119,7 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap",
       },
     ],
   }),
@@ -147,6 +148,8 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isAdminRoute = pathname.startsWith("/admin");
+  // The home hero has its own WhatsApp button.
+  const overHero = useOverHero();
 
   useEffect(() => {
     const stored = typeof window !== "undefined" ? localStorage.getItem("ml-theme") : null;
@@ -178,14 +181,14 @@ function RootComponent() {
             Skip to content
           </a>
           <Header />
-          <ScrollProgress />
+          {!overHero && <ScrollProgress />}
           <main id="main-content" className="min-h-screen pt-16" tabIndex={-1}>
             <PageTransition key={pathname}>
               <Outlet />
             </PageTransition>
           </main>
           <Footer overlapVideo={pathname === "/"} />
-          <WhatsAppButton />
+          {!overHero && <WhatsAppButton />}
           <CookieConsent />
         </I18nProvider>
       </MotionConfig>

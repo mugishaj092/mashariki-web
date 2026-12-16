@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import type { HeroSlideCMS, CMSData } from "@/lib/cms-db";
 import { cmsClient } from "@/lib/cms-db";
-import { IMG } from "@/lib/images";
+import { HERO_SERVICES, resolveHeroSrc, type HeroServiceId } from "@/lib/hero";
 
 interface HeroManagerTabProps {
   data: CMSData;
@@ -65,6 +65,8 @@ export function HeroManagerTab({ data, onRefresh }: HeroManagerTabProps) {
     src: "",
     alt: "",
     active: true,
+    service: "green-energy",
+    short: "",
   });
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -131,10 +133,12 @@ export function HeroManagerTab({ data, onRefresh }: HeroManagerTabProps) {
         id: `slide-${Date.now()}`,
         src: formData.src || "",
         alt: formData.alt || "Hero background",
-        title: formData.title || "Powering East Africa",
-        subtitle: formData.subtitle || "Turnkey engineering solutions across Rwanda",
+        title: formData.title || "",
+        subtitle: "",
         order: slides.length,
         active: formData.active !== false,
+        service: formData.service ?? "green-energy",
+        short: formData.short || "",
       };
       updated = [...slides, newSlide];
     }
@@ -145,7 +149,15 @@ export function HeroManagerTab({ data, onRefresh }: HeroManagerTabProps) {
 
     setEditingSlide(null);
     setIsAddingNew(false);
-    setFormData({ title: "", subtitle: "", src: "", alt: "", active: true });
+    setFormData({
+      title: "",
+      subtitle: "",
+      src: "",
+      alt: "",
+      active: true,
+      service: "green-energy",
+      short: "",
+    });
     setSaveSuccess(true);
     setTimeout(() => setSaveSuccess(false), 3000);
   };
@@ -165,6 +177,8 @@ export function HeroManagerTab({ data, onRefresh }: HeroManagerTabProps) {
       src: PRESET_IMAGES[0].url,
       alt: "",
       active: true,
+      service: "green-energy",
+      short: "",
     });
   };
 
@@ -215,7 +229,7 @@ export function HeroManagerTab({ data, onRefresh }: HeroManagerTabProps) {
           <div className="relative aspect-[21/9] min-h-[300px] w-full overflow-hidden bg-black flex items-center justify-center">
             {/* Background image */}
             <img
-              src={currentPreviewSlide.src}
+              src={resolveHeroSrc(currentPreviewSlide.src)}
               alt={currentPreviewSlide.alt}
               className="absolute inset-0 h-full w-full object-cover opacity-60"
             />
@@ -225,14 +239,11 @@ export function HeroManagerTab({ data, onRefresh }: HeroManagerTabProps) {
             {/* Simulated Hero Text */}
             <div className="relative z-10 max-w-3xl px-6 text-center">
               <span className="inline-block rounded-full bg-emerald-500/20 border border-emerald-500/30 px-3 py-1 text-[10px] font-semibold text-emerald-300 uppercase tracking-widest mb-2">
-                Mashariki Life Group
+                {HERO_SERVICES.find((s) => s.id === currentPreviewSlide.service)?.label}
               </span>
               <h1 className="font-display text-lg sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-tight">
                 {currentPreviewSlide.title}
               </h1>
-              <p className="mt-2 text-xs sm:text-sm text-zinc-300 line-clamp-2 max-w-xl mx-auto">
-                {currentPreviewSlide.subtitle}
-              </p>
             </div>
 
             {/* Navigation arrows */}
@@ -289,30 +300,48 @@ export function HeroManagerTab({ data, onRefresh }: HeroManagerTabProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
                 <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                  Slide Headline Title
+                  Image Caption
                 </label>
                 <input
                   type="text"
                   required
                   value={formData.title || ""}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  placeholder="e.g. Powering East Africa With Intelligent Infrastructure"
+                  placeholder="e.g. Solar carports"
                   className="w-full rounded-xl border border-zinc-700 bg-zinc-950/60 px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                  Sub-headline / Tagline
+                  Short Caption (phones)
                 </label>
                 <input
                   type="text"
-                  required
-                  value={formData.subtitle || ""}
-                  onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
-                  placeholder="e.g. Turnkey LED screen displays, smart lighting, and utility-scale solar."
+                  value={formData.short || ""}
+                  onChange={(e) => setFormData({ ...formData, short: e.target.value })}
+                  placeholder="e.g. Carports"
                   className="w-full rounded-xl border border-zinc-700 bg-zinc-950/60 px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-emerald-500"
                 />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                  Hero Slide (service)
+                </label>
+                <select
+                  value={formData.service ?? "green-energy"}
+                  onChange={(e) =>
+                    setFormData({ ...formData, service: e.target.value as HeroServiceId })
+                  }
+                  className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-xs text-white outline-none focus:border-emerald-500"
+                >
+                  {HERO_SERVICES.map((service) => (
+                    <option key={service.id} value={service.id}>
+                      {service.label}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
@@ -369,7 +398,11 @@ export function HeroManagerTab({ data, onRefresh }: HeroManagerTabProps) {
               {/* Image Preview Box */}
               {formData.src && (
                 <div className="mt-4 relative aspect-[21/9] max-h-48 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
-                  <img src={formData.src} alt="Preview" className="h-full w-full object-cover" />
+                  <img
+                    src={resolveHeroSrc(formData.src)}
+                    alt="Preview"
+                    className="h-full w-full object-cover"
+                  />
                   <div className="absolute inset-0 bg-black/30 p-3 flex items-end">
                     <span className="text-[10px] text-white/80">Selected background preview</span>
                   </div>
@@ -428,7 +461,11 @@ export function HeroManagerTab({ data, onRefresh }: HeroManagerTabProps) {
               {/* Left: Thumbnail & Content */}
               <div className="flex items-center gap-4 min-w-0">
                 <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
-                  <img src={slide.src} alt={slide.alt} className="h-full w-full object-cover" />
+                  <img
+                    src={resolveHeroSrc(slide.src)}
+                    alt={slide.alt}
+                    className="h-full w-full object-cover"
+                  />
                   <span className="absolute bottom-1 right-1 rounded bg-black/70 px-1 text-[9px] font-mono text-zinc-300">
                     #{index + 1}
                   </span>
@@ -445,7 +482,9 @@ export function HeroManagerTab({ data, onRefresh }: HeroManagerTabProps) {
                       {slide.title}
                     </h4>
                   </div>
-                  <p className="text-xs text-zinc-400 line-clamp-1 max-w-lg">{slide.subtitle}</p>
+                  <p className="text-xs text-zinc-400 line-clamp-1 max-w-lg">
+                    {HERO_SERVICES.find((service) => service.id === slide.service)?.label}
+                  </p>
                   <span className="text-[10px] text-zinc-400 mt-1 block truncate max-w-sm">
                     {slide.src}
                   </span>

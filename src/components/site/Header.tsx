@@ -1,407 +1,523 @@
-import { Link } from "@tanstack/react-router";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Search, X, Globe, ChevronDown } from "lucide-react";
-import { ThemeToggle } from "./ThemeToggle";
+import {
+  ArrowRight,
+  Briefcase,
+  Building2,
+  ChevronDown,
+  ChevronUp,
+  Globe,
+  Link2,
+  MessageCircle,
+  Moon,
+  Newspaper,
+  Search,
+  Sun,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import newsImage from "@/assets/images/hero/led-facade.svg";
+import { track } from "@/lib/analytics";
+import { WHATSAPP_URL } from "@/lib/hero";
+import { SHOWROOM } from "@/lib/home-content";
+import { useI18n, type Language } from "@/lib/i18n/i18n";
+import { setMenuOpen, useOverHero, useTheme } from "@/lib/ui-state";
 import { SearchOverlay } from "./SearchOverlay";
-import { useI18n } from "@/lib/i18n/i18n";
+
+const PRIMARY_LINKS = [
+  { to: "/solutions", key: "nav.solutions" },
+  { to: "/projects", key: "nav.projects" },
+  { to: "/products", key: "nav.products" },
+  { to: "/about", key: "nav.about" },
+] as const;
+
+const MOBILE_LINKS = [...PRIMARY_LINKS, { to: "/contact", key: "nav.contact" }] as const;
+
+const MOBILE_CARDS = [
+  { to: "/companies", icon: Building2, title: "nav.companies", text: "navMenu.companiesShort" },
+  { to: "/partners", icon: Link2, title: "nav.partners", text: "navMenu.partnersShort" },
+  { to: "/news", icon: Newspaper, title: "nav.news", text: "navMenu.newsShort" },
+  { to: "/careers", icon: Briefcase, title: "nav.careers", text: "navMenu.careersShort" },
+] as const;
+
+const LANGUAGES: { code: Language; name: string }[] = [
+  { code: "en", name: "English" },
+  { code: "zh", name: "中文" },
+];
+
+const PANEL_WIDTH = 752;
+const GLASS = "border border-hero-fg/[0.12] bg-hero-bg/45 backdrop-blur-xl";
+const ROUND_BRAND =
+  "grid place-items-center rounded-full border border-white/[0.22] bg-[linear-gradient(135deg,#005a2c,#003a19)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_6px_16px_rgba(0,90,44,.55)]";
+const BRAND_PILL =
+  "rounded-full border border-white/[0.16] bg-[linear-gradient(90deg,#005a2c,#003a19)] text-white font-semibold transition hover:brightness-110 active:scale-[.97]";
+const ICON_BUTTON = "grid h-9 w-9 place-items-center rounded-full transition hover:bg-hero-fg/10";
+const MEGA_CARD = "rounded-[18px] border border-hero-fg/[0.09] transition hover:bg-hero-fg/[0.08]";
 
 export function Header() {
   const { language, setLanguage, t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const [langOpen, setLangOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const { isLight, toggle: toggleTheme } = useTheme();
+  // Transparent only at the very top, so hero text never scrolls behind the logo.
+  const overHero = useOverHero(8);
+  // In light mode the navbar turns light once it has a background of its own.
+  const surface = overHero ? "" : "nav-surface";
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const [menu, setMenu] = useState(false);
+  const [more, setMore] = useState(false);
+  const [lang, setLang] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
+  const [panelLeft, setPanelLeft] = useState(0);
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    setMenu(false);
+    setMore(false);
+    setLang(false);
+  }, [pathname]);
 
-  // Auto-close menu when clicking outside or pressing Escape
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-        setMoreOpen(false);
-        setLangOpen(false);
-      }
+    setMenuOpen(menu || more || lang || searchOpen);
+  }, [menu, more, lang, searchOpen]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMore(false);
+      setLang(false);
     };
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        setMoreOpen(false);
-        setLangOpen(false);
-      }
+    const onPointer = (e: PointerEvent) => {
+      if (!(e.target as Element).closest("[data-language-menu]")) setLang(false);
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
+    // Each menu belongs to one layout only.
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const onLayout = () => {
+      setMenu(false);
+      setMore(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    desktop.addEventListener("change", onLayout);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+      desktop.removeEventListener("change", onLayout);
     };
   }, []);
 
-  const languages = [
-    { code: "en", label: "EN", name: "English" },
-    { code: "zh", label: "中文", name: "Chinese" },
-  ];
-
-  const handleLanguageChange = (lang: string) => {
-    setLanguage(lang as "en" | "zh");
-    setLangOpen(false);
-    setOpen(false);
+  // Centre the panel under "More" without leaving the container.
+  const toggleMore = () => {
+    const button = moreRef.current?.getBoundingClientRect();
+    const row = rowRef.current?.getBoundingClientRect();
+    if (button && row) {
+      const centre = button.left + button.width / 2 - row.left;
+      setPanelLeft(Math.min(Math.max(centre - PANEL_WIDTH / 2, 0), row.width - PANEL_WIDTH));
+    }
+    setMore((value) => !value);
   };
+
+  const brand = (mobile: boolean) => (
+    <Link
+      to="/"
+      onClick={() => setMenu(false)}
+      className={`flex shrink-0 items-center ${mobile ? "gap-2.5" : "gap-3"}`}
+    >
+      <span
+        className={`grid shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-[0_6px_18px_rgba(0,0,0,.25)] ${
+          mobile ? "h-11 w-11" : "h-12 w-12"
+        }`}
+      >
+        <img src="/brand-logo.png" alt="" className="h-full w-full object-contain" />
+      </span>
+      <span
+        className={`whitespace-nowrap font-semibold tracking-[-0.2px] ${mobile ? "text-base" : "text-[17px]"}`}
+      >
+        Mashariki <span className="text-[#f0932b]">Life</span>
+      </span>
+    </Link>
+  );
+
+  const languageMenu = (
+    <div data-language-menu className="relative">
+      <button
+        type="button"
+        onClick={() => setLang((value) => !value)}
+        aria-label={t("navMenu.language")}
+        aria-expanded={lang}
+        className="flex h-9 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold transition hover:bg-hero-fg/10"
+      >
+        <Globe className="hidden h-3.5 w-3.5 xl:block" />
+        {language === "zh" ? "中文" : "EN"}
+        <ChevronDown className="h-3 w-3 opacity-70" />
+      </button>
+      {lang && (
+        <div className="absolute right-0 top-full mt-2 w-32 rounded-2xl border border-hero-fg/[0.12] bg-hero-bg/95 p-1.5 backdrop-blur-xl">
+          {LANGUAGES.map((item) => (
+            <button
+              key={item.code}
+              type="button"
+              onClick={() => {
+                setLanguage(item.code);
+                setLang(false);
+              }}
+              aria-current={language === item.code}
+              className={`block w-full rounded-xl px-3 py-2 text-left text-xs font-medium hover:bg-hero-fg/10 ${
+                language === item.code ? "bg-hero-fg/10" : "text-hero-fg/80"
+              }`}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  const themeLabel = isLight ? t("navMenu.darkMode") : t("navMenu.lightMode");
+  const ThemeIcon = isLight ? Moon : Sun;
 
   return (
     <>
-      <header
-        ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled || open ? "glass shadow-[0_10px_30px_-20px_rgba(0,0,0,0.35)]" : "bg-transparent"
-        }`}
-      >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 min-[380px]:px-4 sm:px-6 lg:px-8">
-          <Link to="/" onClick={() => setOpen(false)} className="group flex min-w-0 items-center gap-2.5">
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full shadow-elegant transition-transform duration-300 group-hover:scale-105">
-              <img
-                src="/brand-logo.png"
-                alt="Mashariki Life Logo"
-                className="h-full w-full object-contain"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = "/logo.png";
-                }}
-              />
-            </span>
-            {/* On the narrowest phones only the round logo (which already shows the name) is shown. */}
-            <span className="hidden truncate font-display text-sm font-semibold tracking-tight min-[380px]:inline min-[420px]:text-base">
-              Mashariki<span className="text-gradient-gold"> Life</span>
-            </span>
-          </Link>
+      <header className={`hero-ui ${surface} fixed inset-x-0 top-0 z-50 text-hero-fg`}>
+        {more && (
+          <div
+            aria-hidden="true"
+            onClick={() => setMore(false)}
+            className="fixed inset-0 hidden bg-[rgba(11,21,18,.5)] xl:block"
+          />
+        )}
+        {/* Solid bar once the hero is gone. Kept separate so it cannot clip the scrim. */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 bg-hero-bg/20 backdrop-blur-[6px] transition-opacity duration-300 ${
+            overHero ? "opacity-0" : "opacity-100"
+          }`}
+        />
 
-          <nav className="hidden xl:flex items-center gap-1">
-            <Link
-              to="/"
-              activeOptions={{ exact: true }}
-              activeProps={{ className: "text-foreground" }}
-              inactiveProps={{ className: "text-foreground/60 hover:text-foreground" }}
-              className="rounded-full px-3 py-2 text-sm font-medium transition"
+        {/* Desktop */}
+        <div
+          ref={rowRef}
+          className={`relative mx-auto hidden w-[min(1200px,100%-48px)] xl:block ${
+            overHero ? "pt-4" : ""
+          }`}
+        >
+          <div className={`flex items-center justify-between ${overHero ? "h-[72px]" : "h-16"}`}>
+            {brand(false)}
+            <nav
+              aria-label={t("navMenu.primary")}
+              className={`flex items-center gap-0.5 whitespace-nowrap rounded-full px-1.5 py-[5px] ${GLASS}`}
             >
-              {t("nav.home")}
-            </Link>
-            <Link
-              to="/about"
-              activeProps={{ className: "text-foreground" }}
-              inactiveProps={{ className: "text-foreground/60 hover:text-foreground" }}
-              className="rounded-full px-3 py-2 text-sm font-medium transition"
-            >
-              {t("nav.about")}
-            </Link>
-            <Link
-              to="/solutions"
-              activeProps={{ className: "text-foreground" }}
-              inactiveProps={{ className: "text-foreground/60 hover:text-foreground" }}
-              className="rounded-full px-3 py-2 text-sm font-medium transition"
-            >
-              {t("nav.solutions")}
-            </Link>
-            <Link
-              to="/projects"
-              activeProps={{ className: "text-foreground" }}
-              inactiveProps={{ className: "text-foreground/60 hover:text-foreground" }}
-              className="rounded-full px-3 py-2 text-sm font-medium transition"
-            >
-              {t("nav.projects")}
-            </Link>
-            <Link
-              to="/products"
-              activeProps={{ className: "text-foreground" }}
-              inactiveProps={{ className: "text-foreground/60 hover:text-foreground" }}
-              className="rounded-full px-3 py-2 text-sm font-medium transition"
-            >
-              {t("nav.products")}
-            </Link>
-            <Link
-              to="/contact"
-              activeProps={{ className: "text-foreground" }}
-              inactiveProps={{ className: "text-foreground/60 hover:text-foreground" }}
-              className="rounded-full px-3 py-2 text-sm font-medium transition"
-            >
-              {t("nav.contact")}
-            </Link>
-            <div className="relative">
+              {PRIMARY_LINKS.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  activeProps={{ className: "bg-hero-fg/[0.08] text-hero-fg" }}
+                  inactiveProps={{ className: "text-hero-fg/[0.82]" }}
+                  className="rounded-full px-3.5 py-[9px] text-sm font-medium leading-[18px] transition hover:bg-hero-fg/[0.08] hover:text-hero-fg"
+                >
+                  {t(link.key)}
+                </Link>
+              ))}
               <button
+                ref={moreRef}
                 type="button"
-                onClick={() => setMoreOpen((value) => !value)}
-                aria-expanded={moreOpen}
-                aria-haspopup="menu"
-                className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-foreground/60 transition hover:text-foreground"
+                onClick={toggleMore}
+                aria-expanded={more}
+                aria-controls="more-menu"
+                className={`flex items-center gap-1.5 rounded-full border-[1.5px] px-3.5 py-[7.5px] text-sm font-medium leading-[18px] transition ${
+                  more
+                    ? "border-hero-fg/85 bg-hero-fg/[0.08] text-hero-fg"
+                    : "border-transparent text-hero-fg/[0.82] hover:bg-hero-fg/[0.08] hover:text-hero-fg"
+                }`}
               >
                 {t("nav.more")}
-                <ChevronDown className={`h-4 w-4 transition ${moreOpen ? "rotate-180" : ""}`} />
-              </button>
-              <AnimatePresence>
-                {moreOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -6, scale: 0.97 }}
-                    transition={{ duration: 0.18, ease: "easeOut" }}
-                    className="absolute right-0 mt-2 w-44 origin-top-right rounded-2xl border border-border/60 bg-background/95 p-2 shadow-elegant backdrop-blur"
-                    role="menu"
-                  >
-                    <Link
-                      to="/companies"
-                      onClick={() => setMoreOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5"
-                    >
-                      {t("nav.companies")}
-                    </Link>
-                    <Link
-                      to="/partners"
-                      onClick={() => setMoreOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5"
-                    >
-                      {t("nav.partners")}
-                    </Link>
-                    <Link
-                      to="/news"
-                      onClick={() => setMoreOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5"
-                    >
-                      {t("nav.news")}
-                    </Link>
-                    <Link
-                      to="/careers"
-                      onClick={() => setMoreOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5"
-                    >
-                      {t("nav.careers")}
-                    </Link>
-                  </motion.div>
+                {more ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
                 )}
-              </AnimatePresence>
-            </div>
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-1 min-[380px]:gap-1.5 sm:gap-2">
-            <button
-              aria-label="Search"
-              onClick={() => setSearchOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/60 text-foreground/80 hover:text-foreground transition hover:border-foreground/30"
-            >
-              <Search className="h-4 w-4" />
-            </button>
-
-            {/* Language dropdown button - visible on ALL screen sizes including mobile */}
-            <div className="relative inline-flex">
-              <button
-                type="button"
-                onClick={() => setLangOpen((v) => !v)}
-                aria-label="Select Language"
-                aria-expanded={langOpen}
-                aria-haspopup="menu"
-                className="inline-flex h-9 items-center justify-center gap-1 rounded-full border border-border/60 px-2.5 sm:px-3 text-xs font-medium text-foreground/80 hover:text-foreground transition hover:border-foreground/30"
+              </button>
+            </nav>
+            <div className="flex items-center gap-2.5">
+              <Link
+                to="/contact"
+                className={`whitespace-nowrap px-5 py-[11px] text-sm leading-[18px] ${BRAND_PILL}`}
               >
-                <Globe className="h-3.5 w-3.5 text-emerald" />
-                <span className="font-semibold">{language.toUpperCase()}</span>
-                <ChevronDown
-                  className={`h-3 w-3 text-muted-foreground transition-transform duration-200 ${
-                    langOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              <AnimatePresence>
-                {langOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -6, scale: 0.97 }}
-                    transition={{ duration: 0.18, ease: "easeOut" }}
-                    className="absolute right-0 top-full mt-2 w-36 origin-top-right rounded-2xl border border-border/60 bg-background/98 p-1.5 shadow-elegant backdrop-blur z-50"
-                    role="menu"
-                  >
-                    {languages.map((lang) => (
-                      <button
-                        key={lang.code}
-                        type="button"
-                        onClick={() => handleLanguageChange(lang.code)}
-                        className={`flex items-center justify-between w-full rounded-xl px-3 py-2 text-xs font-medium transition ${
-                          language === lang.code
-                            ? "text-foreground bg-foreground/10 font-bold"
-                            : "text-foreground/80 hover:bg-foreground/5"
-                        }`}
-                      >
-                        <span>{lang.name}</span>
-                        <span className="text-[10px] text-muted-foreground uppercase">
-                          {lang.label}
-                        </span>
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                {t("navMenu.contactUs")}
+              </Link>
+              <div className={`flex items-center gap-0.5 rounded-full p-1 ${GLASS}`}>
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  aria-label={t("navMenu.search")}
+                  className={ICON_BUTTON}
+                >
+                  <Search className="h-4 w-4" />
+                </button>
+                <span aria-hidden="true" className="h-[18px] w-px bg-hero-fg/[0.12]" />
+                {languageMenu}
+                <span aria-hidden="true" className="h-[18px] w-px bg-hero-fg/[0.12]" />
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={themeLabel}
+                  className={ICON_BUTTON}
+                >
+                  <ThemeIcon className="h-4 w-4" />
+                </button>
+              </div>
             </div>
+          </div>
 
-            <ThemeToggle />
+          <AnimatePresence>
+            {more && (
+              <motion.div
+                id="more-menu"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                style={{ left: panelLeft, top: overHero ? 98 : 66, width: PANEL_WIDTH }}
+                className="absolute rounded-[24px] border border-hero-fg/[0.12] bg-hero-bg/[.86] px-3 pb-3.5 pt-3 shadow-[0_30px_60px_rgba(0,0,0,.5)] backdrop-blur-[32px]"
+              >
+                <div className="grid grid-cols-[222px_222px_1fr] gap-3">
+                  <Link to="/companies" className={`${MEGA_CARD} block bg-hero-fg/[0.04] p-3`}>
+                    <span className="flex h-[124px] flex-col items-start justify-center gap-1.5 rounded-[14px] border border-hero-fg/[0.08] bg-[linear-gradient(135deg,rgba(0,90,44,.35),rgba(0,58,25,.05))] px-3">
+                      <Chip color="#2e9e44" label="Thinda" />
+                      <Chip color="#f0932b" label="Thinko" className="ml-4" />
+                      <Chip color="#f4c430" label="Mashariki Groove" className="ml-8" />
+                    </span>
+                    <CardText title={t("nav.companies")} text={t("navMenu.companiesText")} />
+                  </Link>
+                  <Link to="/news" className={`${MEGA_CARD} block bg-hero-fg/[0.04] p-3`}>
+                    <span className="relative block h-[124px] overflow-hidden rounded-[14px]">
+                      <img src={newsImage} alt="" className="h-full w-full object-cover" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-[rgba(11,21,18,.6)] to-transparent" />
+                      <span className="absolute left-2.5 top-2.5 rounded-md bg-[#005a2c] text-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
+                        {t("navMenu.newsTag")}
+                      </span>
+                    </span>
+                    <CardText title={t("nav.news")} text={t("navMenu.newsText")} />
+                  </Link>
+                  <div className="grid grid-rows-2 gap-3">
+                    <ListItem
+                      to="/partners"
+                      icon={Link2}
+                      title={t("nav.partners")}
+                      text={t("navMenu.partnersText")}
+                    />
+                    <ListItem
+                      to="/careers"
+                      icon={Briefcase}
+                      title={t("nav.careers")}
+                      text={t("navMenu.careersText")}
+                    />
+                  </div>
+                </div>
+                <div className="mt-3 flex items-center justify-between border-t border-hero-fg/10 px-2 pt-3 text-[13px] font-medium">
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track("whatsapp_click", "more menu")}
+                    className="flex items-center gap-2 hover:underline"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-[#25d366]" />
+                    {t("navMenu.whatsapp")}
+                  </a>
+                  <a
+                    href={SHOWROOM.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 font-semibold hover:underline"
+                  >
+                    {t("navMenu.showroom")}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
-            {/* Mobile Hamburger Menu button */}
+        {/* Phones and tablets */}
+        <div
+          className={`relative flex items-center justify-between gap-2 px-5 xl:hidden ${
+            overHero ? "mt-11 h-[60px]" : "h-16"
+          }`}
+        >
+          {brand(true)}
+          <div className={`flex items-center gap-1 rounded-full p-1 ${GLASS}`}>
+            {languageMenu}
             <button
-              aria-label="Toggle navigation menu"
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
-              className={`xl:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/60 transition ${
-                open
-                  ? "bg-foreground/10 text-foreground"
-                  : "text-foreground/80 hover:text-foreground"
-              }`}
+              type="button"
+              onClick={() => setMenu(true)}
+              aria-label={t("navMenu.openMenu")}
+              aria-expanded={menu}
+              className={`h-10 w-10 ${ROUND_BRAND}`}
             >
-              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4 7h16M10 12h10M7 17h13"
+                  stroke="#fff"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
             </button>
           </div>
         </div>
-
-        {/* Mobile menu dropdown */}
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.24, ease: "easeOut" }}
-              className="overflow-hidden xl:hidden glass border-t border-border/40 shadow-2xl"
-            >
-              <div className="mx-auto max-w-7xl px-4 py-4 space-y-3">
-                {/* Language Switcher Row in Mobile Menu */}
-                <div className="flex items-center justify-between rounded-xl border border-border/60 bg-secondary/30 p-1.5 text-xs">
-                  <div className="flex items-center gap-1.5 px-2 text-muted-foreground font-medium">
-                    <Globe className="h-3.5 w-3.5 text-emerald" />
-                    <span>{language === "zh" ? "界面语言" : "Language"}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => handleLanguageChange("en")}
-                      className={`rounded-lg px-3 py-1 font-semibold transition ${
-                        language === "en"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      English
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleLanguageChange("zh")}
-                      className={`rounded-lg px-3 py-1 font-semibold transition ${
-                        language === "zh"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      中文
-                    </button>
-                  </div>
-                </div>
-
-                {/* Primary navigation grid */}
-                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                  <Link
-                    to="/"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5 transition"
-                  >
-                    {t("nav.home")}
-                  </Link>
-                  <Link
-                    to="/about"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5 transition"
-                  >
-                    {t("nav.about")}
-                  </Link>
-                  <Link
-                    to="/solutions"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5 transition"
-                  >
-                    {t("nav.solutions")}
-                  </Link>
-                  <Link
-                    to="/projects"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5 transition"
-                  >
-                    {t("nav.projects")}
-                  </Link>
-                  <Link
-                    to="/products"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5 transition"
-                  >
-                    {t("nav.products")}
-                  </Link>
-                  <Link
-                    to="/contact"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5 transition"
-                  >
-                    {t("nav.contact")}
-                  </Link>
-                  <Link
-                    to="/companies"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5 transition"
-                  >
-                    {t("nav.companies")}
-                  </Link>
-                  <Link
-                    to="/partners"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5 transition"
-                  >
-                    {t("nav.partners")}
-                  </Link>
-                  <Link
-                    to="/news"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5 transition"
-                  >
-                    {t("nav.news")}
-                  </Link>
-                  <Link
-                    to="/careers"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5 transition"
-                  >
-                    {t("nav.careers")}
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       </header>
 
-      {/* Backdrop overlay when mobile menu is open - tapping anywhere dismisses the menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setOpen(false)}
-            aria-hidden="true"
-            className="fixed inset-0 top-16 z-40 bg-black/60 backdrop-blur-sm xl:hidden"
-          />
-        )}
-      </AnimatePresence>
+      <Dialog.Root open={menu} onOpenChange={setMenu}>
+        <Dialog.Portal>
+          <Dialog.Content
+            aria-describedby={undefined}
+            className={`hero-ui ${surface} fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-hero-bg/[.94] px-5 pb-[34px] pt-11 text-hero-fg backdrop-blur-[30px] duration-[220ms] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:slide-out-to-top-3 data-[state=open]:slide-in-from-top-3`}
+          >
+            <Dialog.Title className="sr-only">{t("navMenu.menuTitle")}</Dialog.Title>
+            <div className="flex items-center justify-between">
+              {brand(true)}
+              <Dialog.Close
+                aria-label={t("navMenu.closeMenu")}
+                className={`h-11 w-11 ${ROUND_BRAND}`}
+              >
+                <X className="h-5 w-5" />
+              </Dialog.Close>
+            </div>
+
+            <nav aria-label={t("navMenu.primary")} className="mt-6">
+              {MOBILE_LINKS.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setMenu(false)}
+                  className="flex items-center justify-between border-b border-hero-fg/10 py-3.5 text-[21px] font-semibold leading-[25px] tracking-[-0.4px]"
+                >
+                  {t(link.key)}
+                  <ArrowRight className="h-4 w-4 shrink-0 opacity-50" />
+                </Link>
+              ))}
+            </nav>
+
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[2px] text-hero-fg/50">
+              {t("navMenu.moreHeading")}
+            </p>
+            <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+              {MOBILE_CARDS.map(({ to, icon: Icon, title, text }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  onClick={() => setMenu(false)}
+                  className="rounded-[16px] border border-hero-fg/10 bg-hero-fg/[0.04] p-3.5"
+                >
+                  <span className="grid h-[34px] w-[34px] place-items-center rounded-[12px] border border-hero-fg/[0.14]">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="mt-2.5 block text-[15px] font-semibold leading-[18px]">
+                    {t(title)}
+                  </span>
+                  <span className="block text-xs text-hero-fg/55">{t(text)}</span>
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-auto pt-6">
+              <Link
+                to="/contact"
+                onClick={() => setMenu(false)}
+                className={`block py-[15px] text-center text-sm leading-4 ${BRAND_PILL}`}
+              >
+                {t("navMenu.contactUs")}
+              </Link>
+              <div className="mt-4 flex items-center justify-center gap-6 text-[13px] text-hero-fg/80">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenu(false);
+                    setSearchOpen(true);
+                  }}
+                  className="flex items-center gap-2"
+                >
+                  <Search className="h-4 w-4" />
+                  {t("navMenu.search")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLanguage(language === "en" ? "zh" : "en")}
+                  className="flex items-center gap-2"
+                >
+                  <Globe className="h-4 w-4" />
+                  EN / 中文
+                </button>
+                <button type="button" onClick={toggleTheme} className="flex items-center gap-2">
+                  <ThemeIcon className="h-4 w-4" />
+                  {themeLabel}
+                </button>
+              </div>
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
+  );
+}
+
+function Chip({
+  color,
+  label,
+  className = "",
+}: {
+  color: string;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`flex items-center gap-2 whitespace-nowrap rounded-[10px] border border-hero-fg/10 bg-hero-bg px-2.5 py-1.5 text-xs font-medium ${className}`}
+    >
+      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
+      {label}
+    </span>
+  );
+}
+
+function CardText({ title, text }: { title: string; text: string }) {
+  return (
+    <>
+      <span className="mt-3.5 block text-base font-semibold leading-5">{title}</span>
+      <span className="mb-1 mt-1 block text-[13px] leading-4 text-hero-fg/60">{text}</span>
+    </>
+  );
+}
+
+function ListItem({
+  to,
+  icon: Icon,
+  title,
+  text,
+}: {
+  to: "/partners" | "/careers";
+  icon: LucideIcon;
+  title: string;
+  text: string;
+}) {
+  return (
+    <Link
+      to={to}
+      className={`${MEGA_CARD} flex items-center gap-3.5 bg-hero-fg/[0.03] pl-4 pr-1.5`}
+    >
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border border-hero-fg/[0.14]">
+        <Icon className="h-[18px] w-[18px]" />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-base font-semibold leading-5">{title}</span>
+        <span className="mt-0.5 block text-[13px] leading-4 text-hero-fg/60">{text}</span>
+      </span>
+    </Link>
   );
 }

@@ -56,8 +56,11 @@
   --color-gold-foreground: var(--gold-foreground);
   --color-emerald: var(--emerald);
   --color-emerald-deep: var(--emerald-deep);
+  --color-hero-bg: var(--hero-bg);
+  --color-hero-fg: var(--hero-fg);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-hero: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -330,6 +333,70 @@
   .whatsapp-ring {
     animation: none;
   }
+}
+
+/* Home hero and navbar colours. Dark is the Figma design. */
+.hero-ui {
+  --hero-bg: #0b1512;
+  --hero-fg: #ffffff;
+  --hero-veil: 11 21 18;
+  /* Strength of the left-to-right wash behind the desktop text. */
+  /* Wash behind the phone navbar. */
+  --hero-top: 0.65;
+  --hero-side-start: 0.9;
+  --hero-side-mid: 0.62;
+  --hero-side-end: 0.1;
+}
+
+/* Light stays close to dark, with a thinner wash so the photos read brighter. */
+.light .hero-ui {
+  --hero-bg: #12241e;
+  --hero-top: 0.56;
+  --hero-side-start: 0.76;
+  --hero-side-mid: 0.44;
+  --hero-side-end: 0;
+}
+
+/* Navbar with a background (scrolled or inner page) in light mode. */
+.light .hero-ui.nav-surface {
+  --hero-bg: #f8faf9;
+  --hero-fg: #0b1512;
+}
+
+.hero-veil {
+  background-image: linear-gradient(
+    to bottom,
+    rgb(var(--hero-veil) / var(--hero-top)) 0%,
+    rgb(var(--hero-veil) / calc(var(--hero-top) - 0.55)) 16%,
+    rgb(var(--hero-veil) / 0.3) 38%,
+    rgb(var(--hero-veil) / 0.9) 58%,
+    rgb(var(--hero-veil) / 0.98) 100%
+  );
+}
+
+@media (min-width: 64rem) {
+  .hero-veil {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgb(var(--hero-veil) / 0.6) 0%,
+        rgb(var(--hero-veil) / 0) 14%,
+        rgb(var(--hero-veil) / 0) 58%,
+        rgb(var(--hero-veil) / 0.96) 100%
+      ),
+      linear-gradient(
+        to right,
+        rgb(var(--hero-veil) / var(--hero-side-start)) 0%,
+        rgb(var(--hero-veil) / var(--hero-side-mid)) 42%,
+        rgb(var(--hero-veil) / var(--hero-side-end)) 78%,
+        rgb(var(--hero-veil) / 0) 100%
+      );
+  }
+}
+
+.hero-ui :focus-visible {
+  outline: 2px solid var(--hero-fg);
+  outline-offset: 2px;
 }
 
 .skip-link {
