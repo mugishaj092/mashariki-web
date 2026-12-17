@@ -19,7 +19,6 @@ import { useOverHero } from "@/lib/ui-state";
 /** Everything around a public page: navigation, footer and site-wide widgets. */
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  // The home hero has its own WhatsApp button.
   const overHero = useOverHero();
 
   useEffect(() => {
@@ -41,7 +40,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <PageTransition key={pathname}>{children}</PageTransition>
           </main>
           <Footer overlapVideo={pathname === "/"} />
-          {!overHero && <WhatsAppButton />}
+          {/* The home hero and the contact page have their own WhatsApp buttons. */}
+          {!overHero && pathname !== "/contact" && <WhatsAppButton />}
           <CookieConsent />
         </I18nProvider>
       </MotionConfig>
