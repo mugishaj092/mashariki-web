@@ -1,6 +1,9 @@
 // Contact details shown on the contact page (Figma "Contact page").
 export const WHATSAPP = { label: "+250 799 900 990", href: "https://wa.me/250799900990" };
-export const PHONE = { label: "+250 799 900 990", href: "tel:+250799900990" };
+export const PHONES = [
+  { label: "+250 799 900 990", href: "tel:+250799900990" },
+  { label: "+250 799 900 988", href: "tel:+250799900988" },
+];
 export const EMAIL = { label: "thindacoltd@gmail.com", href: "mailto:thindacoltd@gmail.com" };
 
 // Coordinates of the showroom's Google Maps listing.

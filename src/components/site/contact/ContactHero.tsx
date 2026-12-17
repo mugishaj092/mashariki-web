@@ -3,13 +3,17 @@
 import { ArrowDown, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { useI18n } from "@/lib/i18n/i18n";
-import { BRAND_GRADIENT, DIRECTIONS_URL, EMAIL, PHONE, WHATSAPP } from "./links";
+import { BRAND_GRADIENT, DIRECTIONS_URL, EMAIL, PHONES, WHATSAPP } from "./links";
 
 const CHANNELS = [
   { key: "whatsapp", icon: MessageCircle, ...WHATSAPP },
-  { key: "call", icon: Phone, ...PHONE },
+  { key: "call", icon: Phone, ...PHONES[0] },
   { key: "email", icon: Mail, ...EMAIL },
 ] as const;
+
+const ROW = "flex items-center gap-3.5 py-3.5 lg:gap-3 lg:py-0 lg:pr-4 xl:gap-4 xl:pr-6";
+const VALUE =
+  "mt-0.5 block truncate font-hero text-base font-bold tracking-[-0.01em] lg:text-[15px] xl:text-lg";
 
 const BUTTON =
   "flex h-[52px] items-center justify-center gap-2.5 rounded-full pl-6 pr-[22px] text-[15px] font-semibold transition active:scale-[.98]";
@@ -116,43 +120,68 @@ export function ContactHero() {
 
         {/* Contact channels: rows on phones, one glass bar on desktop */}
         <ul className="mt-3 border-b border-[var(--c-border-strong)] lg:absolute lg:inset-x-0 lg:top-[620px] lg:mt-0 lg:flex lg:h-24 lg:items-center lg:rounded-3xl lg:border lg:border-white/10 lg:bg-[#0b1512]/55 lg:px-6 lg:shadow-[0_20px_40px_-10px_rgba(11,21,18,.35)] lg:backdrop-blur-[28px] lg:light:border-[#0b1512]/[.07] lg:light:bg-white/[.72] lg:light:shadow-[0_20px_40px_-10px_rgba(11,21,18,.08)]">
-          {CHANNELS.map(({ key, icon: Icon, label, href }) => (
-            <li
-              key={key}
-              className="min-w-0 border-t border-[var(--c-border-strong)] lg:flex-1 lg:border-l lg:border-t-0 lg:pl-5 lg:first:border-l-0 lg:first:pl-0 xl:pl-8 xl:first:pl-0"
-            >
-              <a
-                href={href}
-                {...(key === "whatsapp" ? external : {})}
-                onClick={
-                  key === "whatsapp" ? () => track("whatsapp_click", "contact bar") : undefined
-                }
-                className="group flex items-center gap-3.5 py-3.5 lg:gap-3 lg:py-0 lg:pr-4 xl:gap-4 xl:pr-6"
+          {CHANNELS.map(({ key, icon: Icon, label, href }) => {
+            const icon = (
+              <span
+                className={`grid h-10 w-10 shrink-0 place-items-center rounded-[12px] lg:h-11 lg:w-11 ${
+                  key === "whatsapp"
+                    ? "bg-[#25d366] text-[#0b1512]"
+                    : "border border-[var(--c-text)]/20"
+                }`}
               >
-                <span
-                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-[12px] lg:h-11 lg:w-11 ${
-                    key === "whatsapp"
-                      ? "bg-[#25d366] text-[#0b1512]"
-                      : "border border-[var(--c-text)]/20"
-                  }`}
-                >
-                  <Icon aria-hidden="true" className="h-[17px] w-[17px] lg:h-[18px] lg:w-[18px]" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-medium opacity-55">
-                    {t(`contact.channels.${key}`)}
-                  </span>
-                  <span className="mt-0.5 block truncate font-hero text-base font-bold tracking-[-0.01em] lg:text-[15px] xl:text-lg">
-                    {label}
-                  </span>
-                </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="h-[15px] w-[15px] shrink-0 opacity-60 transition group-hover:opacity-100 lg:hidden xl:block xl:h-4 xl:w-4"
-                />
-              </a>
-            </li>
-          ))}
+                <Icon aria-hidden="true" className="h-[17px] w-[17px] lg:h-[18px] lg:w-[18px]" />
+              </span>
+            );
+            const caption = (
+              <span className="block text-xs font-medium opacity-55">
+                {t(`contact.channels.${key}`)}
+              </span>
+            );
+            return (
+              <li
+                key={key}
+                className="min-w-0 border-t border-[var(--c-border-strong)] lg:flex-1 lg:border-l lg:border-t-0 lg:pl-5 lg:first:border-l-0 lg:first:pl-0 xl:pl-8 xl:first:pl-0"
+              >
+                {key === "call" ? (
+                  // Two numbers, so each one is its own link.
+                  <div className={ROW}>
+                    {icon}
+                    <span className="min-w-0 flex-1">
+                      {caption}
+                      {PHONES.map((phone) => (
+                        <a
+                          key={phone.href}
+                          href={phone.href}
+                          className={`${VALUE} hover:underline`}
+                        >
+                          {phone.label}
+                        </a>
+                      ))}
+                    </span>
+                  </div>
+                ) : (
+                  <a
+                    href={href}
+                    {...(key === "whatsapp" ? external : {})}
+                    onClick={
+                      key === "whatsapp" ? () => track("whatsapp_click", "contact bar") : undefined
+                    }
+                    className={`group ${ROW}`}
+                  >
+                    {icon}
+                    <span className="min-w-0 flex-1">
+                      {caption}
+                      <span className={VALUE}>{label}</span>
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-[15px] w-[15px] shrink-0 opacity-60 transition group-hover:opacity-100 lg:hidden xl:block xl:h-4 xl:w-4"
+                    />
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
