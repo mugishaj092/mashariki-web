@@ -15,166 +15,166 @@
     "visit": "访问"
   },
   "hero": {
-    "label": "",
-    "pause": "",
-    "play": "",
-    "next": "",
-    "showImage": "",
-    "whatsapp": "",
+    "label": "我们的服务",
+    "pause": "暂停轮播",
+    "play": "播放轮播",
+    "next": "下一项",
+    "showImage": "显示第 {current} 张图片，共 {total} 张：{caption}",
+    "whatsapp": "通过 WhatsApp 与我们联系",
     "slides": [
       {
         "id": "",
-        "eyebrow": "",
-        "eyebrowMobile": "",
-        "title": "",
-        "subtitle": "",
-        "subtitleMobile": "",
+        "eyebrow": "01 — 绿色能源",
+        "eyebrowMobile": "01 / 04 · 绿色能源",
+        "title": "太阳能。储能。\n备用电源。",
+        "subtitle": "太阳能、储能与电动车充电整合为一套系统，服务东非的家庭和企业。",
+        "subtitleMobile": "太阳能、储能与电动车充电整合为一套系统。",
         "ctaPrimary": {
-          "label": "",
+          "label": "联系我们的团队",
           "href": ""
         },
         "ctaSecondary": {
-          "label": "",
+          "label": "WhatsApp 咨询",
           "href": ""
         },
         "proof": {
-          "title": "",
-          "detail": "",
-          "mobile": ""
+          "title": "电费最多降低 40%",
+          "detail": "太阳能、储能与电动车充电协同运行",
+          "mobile": "电费最多降低 40%"
         },
         "tab": {
-          "name": "",
-          "detail": ""
+          "name": "绿色能源",
+          "detail": "太阳能 · 储能 · 备用电源"
         },
         "images": [
           {
-            "caption": "",
-            "short": ""
+            "caption": "太阳能车棚",
+            "short": "车棚"
           },
           {
-            "caption": "",
-            "short": ""
+            "caption": "屋顶太阳能",
+            "short": "屋顶"
           },
           {
-            "caption": "",
-            "short": ""
+            "caption": "电池储能",
+            "short": "储能"
           }
         ]
       },
       {
         "id": "",
-        "eyebrow": "",
-        "eyebrowMobile": "",
-        "title": "",
-        "subtitle": "",
-        "subtitleMobile": "",
+        "eyebrow": "02 — 景观照明",
+        "eyebrowMobile": "02 / 04 · 景观照明",
+        "title": "道路。景观。\n建筑。",
+        "subtitle": "为道路、公共空间和建筑外立面提供照明设计、灯具供应与安装。",
+        "subtitleMobile": "道路、公共空间和外立面的照明设计、供应与安装。",
         "ctaPrimary": {
-          "label": "",
+          "label": "查看解决方案",
           "href": ""
         },
         "ctaSecondary": {
-          "label": "",
+          "label": "联系我们的团队",
           "href": ""
         },
         "proof": {
-          "title": "",
-          "detail": "",
-          "mobile": ""
+          "title": "智能路灯",
+          "detail": "智能调光 · 公共 Wi-Fi · 安防监控",
+          "mobile": "智能调光 · Wi-Fi · 监控"
         },
         "tab": {
-          "name": "",
-          "detail": ""
+          "name": "景观照明",
+          "detail": "道路 · 景观 · 建筑"
         },
         "images": [
           {
-            "caption": "",
-            "short": ""
+            "caption": "建筑外立面",
+            "short": "外立面"
           },
           {
-            "caption": "",
-            "short": ""
+            "caption": "太阳能路灯",
+            "short": "路灯"
           },
           {
-            "caption": "",
-            "short": ""
+            "caption": "景观与花园",
+            "short": "花园"
           }
         ]
       },
       {
         "id": "",
-        "eyebrow": "",
-        "eyebrowMobile": "",
-        "title": "",
-        "subtitle": "",
-        "subtitleMobile": "",
+        "eyebrow": "03 — 品质家居",
+        "eyebrowMobile": "03 / 04 · 品质家居",
+        "title": "灯具。卫浴。\n饰面。",
+        "subtitle": "为卢旺达的现代生活带来温暖、明亮与科技。",
+        "subtitleMobile": "为卢旺达的现代生活带来温暖、明亮与科技。",
         "ctaPrimary": {
-          "label": "",
+          "label": "参观展厅",
           "href": ""
         },
         "ctaSecondary": {
-          "label": "",
+          "label": "浏览产品",
           "href": ""
         },
         "proof": {
-          "title": "",
-          "detail": "",
-          "mobile": ""
+          "title": "三层展厅",
+          "detail": "基加利 Muhima，KN 89 St 19 号",
+          "mobile": "基加利三层展厅"
         },
         "tab": {
-          "name": "",
-          "detail": ""
+          "name": "品质家居",
+          "detail": "灯具 · 卫浴 · 饰面"
         },
         "images": [
           {
-            "caption": "",
-            "short": ""
+            "caption": "家居灯具",
+            "short": "灯具"
           },
           {
-            "caption": "",
-            "short": ""
+            "caption": "玻璃吊灯",
+            "short": "吊灯"
           },
           {
-            "caption": "",
-            "short": ""
+            "caption": "卫浴",
+            "short": "卫浴"
           }
         ]
       },
       {
         "id": "",
-        "eyebrow": "",
-        "eyebrowMobile": "",
-        "title": "",
-        "subtitle": "",
-        "subtitleMobile": "",
+        "eyebrow": "04 — LED 显示与活动",
+        "eyebrowMobile": "04 / 04 · LED 显示",
+        "title": "为活动而生。\n随时登场。",
+        "subtitle": "室内外 LED 屏与舞台灯光，可购买或租赁，适用于音乐会、教堂和会议。",
+        "subtitleMobile": "室内外 LED 屏与舞台灯光，可购买或租赁。",
         "ctaPrimary": {
-          "label": "",
+          "label": "咨询租赁",
           "href": ""
         },
         "ctaSecondary": {
-          "label": "",
+          "label": "浏览产品",
           "href": ""
         },
         "proof": {
-          "title": "",
-          "detail": "",
-          "mobile": ""
+          "title": "可购可租",
+          "detail": "现场工程师 · 定制方案",
+          "mobile": "现场工程师 · 定制方案"
         },
         "tab": {
-          "name": "",
-          "detail": ""
+          "name": "LED 显示",
+          "detail": "室内 · 室外 · 活动租赁"
         },
         "images": [
           {
-            "caption": "",
-            "short": ""
+            "caption": "舞台 LED 屏",
+            "short": "舞台"
           },
           {
-            "caption": "",
-            "short": ""
+            "caption": "体育场与户外",
+            "short": "体育场"
           },
           {
-            "caption": "",
-            "short": ""
+            "caption": "活动搭建与租赁",
+            "short": "搭建"
           }
         ]
       }
@@ -1014,26 +1014,26 @@
     }
   },
   "navMenu": {
-    "contactUs": "",
-    "search": "",
-    "language": "",
-    "darkMode": "",
-    "lightMode": "",
-    "openMenu": "",
-    "closeMenu": "",
-    "moreHeading": "",
-    "menuTitle": "",
-    "primary": "",
-    "companiesText": "",
-    "companiesShort": "",
-    "partnersText": "",
-    "partnersShort": "",
-    "newsText": "",
-    "newsShort": "",
-    "newsTag": "",
-    "careersText": "",
-    "careersShort": "",
-    "whatsapp": "",
-    "showroom": ""
+    "contactUs": "联系我们",
+    "search": "搜索",
+    "language": "语言",
+    "darkMode": "深色模式",
+    "lightMode": "浅色模式",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "moreHeading": "更多",
+    "menuTitle": "网站菜单",
+    "primary": "主导航",
+    "companiesText": "Thinda、Thinko 与 Groove。",
+    "companiesShort": "Thinda、Thinko 与 Groove",
+    "partnersText": "我们代理的授权品牌。",
+    "partnersShort": "授权品牌",
+    "newsText": "项目与动态。",
+    "newsShort": "项目与动态",
+    "newsTag": "项目",
+    "careersText": "加入我们的基加利团队。",
+    "careersShort": "加入基加利团队",
+    "whatsapp": "WhatsApp +250 799 900 990",
+    "showroom": "参观展厅"
   }
 }
