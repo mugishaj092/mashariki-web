@@ -781,3 +781,125 @@ body:has(.brand-thinko) .scroll-progress {
     grid-row: 2;
   }
 }
+
+/* Contact page. Light and dark share one layout; only these colours change. */
+.contact-ui {
+  --c-bg: #0b1512;
+  --c-bg-rgb: 11 21 18;
+  --c-surface: #121e1a;
+  --c-surface-2: rgb(255 255 255 / 6%);
+  --c-border: rgb(255 255 255 / 10%);
+  --c-border-strong: rgb(255 255 255 / 18%);
+  --c-text: #ffffff;
+  --c-muted: rgb(255 255 255 / 70%);
+  --c-subtle: rgb(255 255 255 / 45%);
+  --c-accent: #2e9a3c;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
+.light .contact-ui {
+  --c-bg: #f5f7f2;
+  --c-bg-rgb: 244 246 241;
+  --c-surface: #ffffff;
+  --c-surface-2: rgb(11 21 18 / 4%);
+  --c-border: rgb(11 21 18 / 8%);
+  --c-border-strong: rgb(11 21 18 / 14%);
+  --c-text: #0b1512;
+  --c-muted: rgb(11 21 18 / 68%);
+  --c-subtle: rgb(11 21 18 / 45%);
+  --c-accent: #005a2c;
+}
+
+.contact-ui :focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.contact-hero__tint {
+  background: #005a2c;
+  opacity: 0.45;
+  mix-blend-mode: color;
+}
+.light .contact-hero__tint {
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+}
+
+/* Phones: one vertical wash over the photo. */
+.contact-hero__wash {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--c-bg-rgb) / 0.78) 0%,
+    rgb(var(--c-bg-rgb) / 0.66) 30%,
+    rgb(var(--c-bg-rgb) / 0.8) 70%,
+    rgb(var(--c-bg-rgb)) 100%
+  );
+}
+.light .contact-hero__wash {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--c-bg-rgb) / 0.8) 0%,
+    rgb(var(--c-bg-rgb) / 0.72) 30%,
+    rgb(var(--c-bg-rgb) / 0.82) 70%,
+    rgb(var(--c-bg-rgb)) 100%
+  );
+}
+
+/* Desktop: a left-to-right wash behind the text, and fades at top and bottom. */
+@media (min-width: 64rem) {
+  .contact-hero__wash,
+  .light .contact-hero__wash {
+    --top: 0.75;
+    --side-mid: 0.88;
+    --side-far: 0.12;
+    --side-end: 0.05;
+    background:
+      linear-gradient(
+        180deg,
+        rgb(var(--c-bg-rgb) / var(--top)) 0%,
+        rgb(var(--c-bg-rgb) / 0) 17%,
+        rgb(var(--c-bg-rgb) / 0) 70%,
+        rgb(var(--c-bg-rgb) / 0.85) 93%,
+        rgb(var(--c-bg-rgb)) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgb(var(--c-bg-rgb) / 0.97) 0%,
+        rgb(var(--c-bg-rgb) / var(--side-mid)) 38%,
+        rgb(var(--c-bg-rgb) / 0.5) 56%,
+        rgb(var(--c-bg-rgb) / var(--side-far)) 78%,
+        rgb(var(--c-bg-rgb) / var(--side-end)) 100%
+      );
+  }
+  .light .contact-hero__wash {
+    --top: 0.8;
+    --side-mid: 0.9;
+    --side-far: 0.08;
+    --side-end: 0;
+  }
+}
+
+/* Contact map: rings pulsing behind the showroom pin. */
+.contact-pulse {
+  animation: contact-pulse 2.4s ease-out infinite;
+}
+@keyframes contact-pulse {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-pulse {
+    animation: none;
+  }
+}
+
+/* The OpenStreetMap embed has no dark style of its own. */
+.dark .contact-map {
+  filter: invert(0.9) hue-rotate(180deg);
+}

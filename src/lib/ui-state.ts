@@ -29,11 +29,11 @@ export function useMenuOpen() {
 }
 
 /**
- * True on the home page until the visitor has scrolled further than `limit` pixels.
+ * True on the home page (or `path`) until the visitor has scrolled further than `limit` pixels.
  * Without a limit it stays true while the hero is still on screen.
  */
-export function useOverHero(limit?: number) {
-  const isHome = usePathname() === "/";
+export function useOverHero(limit?: number, path = "/") {
+  const onPage = usePathname() === path;
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
@@ -45,9 +45,9 @@ export function useOverHero(limit?: number) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [isHome, limit]);
+  }, [onPage, limit]);
 
-  return isHome && !pastHero;
+  return onPage && !pastHero;
 }
 
 export function useTheme() {

@@ -66,6 +66,9 @@ export function Header() {
   const overHero = useOverHero(8);
   // In light mode the navbar turns light once it has a background of its own.
   const surface = overHero ? "" : "nav-surface";
+  // The contact header also runs under the navbar, but keeps the theme's text colours.
+  const overContact = useOverHero(8, "/contact");
+  const atTop = overHero || overContact;
   const pathname = usePathname();
   const isActive = (to: string) =>
     to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
@@ -205,7 +208,7 @@ export function Header() {
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 bg-hero-bg/20 backdrop-blur-[6px] transition-opacity duration-300 ${
-            overHero ? "opacity-0" : "opacity-100"
+            atTop ? "opacity-0" : "opacity-100"
           }`}
         />
 
@@ -213,10 +216,10 @@ export function Header() {
         <div
           ref={rowRef}
           className={`relative mx-auto hidden w-[min(1200px,100%-48px)] xl:block ${
-            overHero ? "pt-4" : ""
+            atTop ? "pt-4" : ""
           }`}
         >
-          <div className={`flex items-center justify-between ${overHero ? "h-[72px]" : "h-16"}`}>
+          <div className={`flex items-center justify-between ${atTop ? "h-[72px]" : "h-16"}`}>
             {brand(false)}
             <nav
               aria-label={t("navMenu.primary")}
@@ -293,7 +296,7 @@ export function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                style={{ left: panelLeft, top: overHero ? 98 : 66, width: PANEL_WIDTH }}
+                style={{ left: panelLeft, top: atTop ? 98 : 66, width: PANEL_WIDTH }}
                 className="absolute rounded-[24px] border border-hero-fg/[0.12] bg-hero-bg/[.86] px-3 pb-3.5 pt-3 shadow-[0_30px_60px_rgba(0,0,0,.5)] backdrop-blur-[32px]"
               >
                 <div className="grid grid-cols-[222px_222px_1fr] gap-3">
@@ -359,7 +362,7 @@ export function Header() {
         {/* Phones and tablets */}
         <div
           className={`relative flex items-center justify-between gap-2 px-5 xl:hidden ${
-            overHero ? "mt-11 h-[60px]" : "h-16"
+            atTop ? "mt-11 h-[60px]" : "h-16"
           }`}
         >
           {brand(true)}

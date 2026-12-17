@@ -9,6 +9,13 @@ import {
   sendMail,
 } from "@/lib/server/mail";
 
+// Topics on the contact form that belong to a division other than the main inbox.
+const TOPIC_INBOX: Record<string, string> = {
+  "Landscape lighting": "thinkocoltd@gmail.com",
+  "Quality home": "thinkocoltd@gmail.com",
+  "LED screen rental": "masharikigroove@gmail.com",
+};
+
 const text = (value: unknown, max: number) =>
   String(value ?? "")
     .trim()
@@ -37,7 +44,10 @@ export async function POST(request: Request) {
     return json({ error: "Verification failed. Please try again." }, 400);
   }
 
-  const { to, cc } = inboxRecipients();
+  const main = inboxRecipients();
+  const division = TOPIC_INBOX[enquiryType];
+  const to = division ? [division] : main.to;
+  const cc = main.cc.filter((address) => address !== division);
   const mail = await sendMail({
     to,
     cc,
