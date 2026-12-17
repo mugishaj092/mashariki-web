@@ -47,11 +47,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
-    localStorage.setItem("ml-language", language);
   }, [language]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
+    localStorage.setItem("ml-language", lang);
   };
 
   const t = (key: string): string => {
