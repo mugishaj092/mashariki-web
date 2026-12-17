@@ -24,10 +24,10 @@ export function ContactHero() {
       className="relative isolate -mt-16 px-5 pb-9 lg:h-[780px] lg:px-0 lg:pb-0"
     >
       <img
-        src="/images/contact-showroom.jpg"
+        src="/images/hq-building.jpg"
         alt={t("contact.photoAlt")}
         fetchPriority="high"
-        className="absolute inset-x-0 top-0 -z-30 h-[640px] w-full object-cover lg:h-full"
+        className="absolute inset-x-0 top-0 -z-30 h-[640px] w-full object-cover object-[38%_50%] lg:h-full lg:object-left"
       />
       <div
         aria-hidden="true"
