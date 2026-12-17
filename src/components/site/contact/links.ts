@@ -1,5 +1,5 @@
 // Contact details shown on the contact page (Figma "Contact page").
-export const WHATSAPP = { label: "+250 795 844 021", href: "https://wa.me/250795844021" };
+export const WHATSAPP = { label: "+250 799 900 990", href: "https://wa.me/250799900990" };
 export const PHONE = { label: "+250 799 900 990", href: "tel:+250799900990" };
 export const EMAIL = { label: "thindacoltd@gmail.com", href: "mailto:thindacoltd@gmail.com" };
 
