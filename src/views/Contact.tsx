@@ -8,12 +8,17 @@ import { BRAND_GRADIENT } from "@/components/site/contact/links";
 import { ShowroomCard } from "@/components/site/contact/ShowroomCard";
 import { BRAND_LOGOS } from "@/lib/brand-pages";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
 
 // The same logos as on the companies page.
 const DIVISIONS = [
   { name: "Thinda", email: "thindacoltd@gmail.com", logo: BRAND_LOGOS.thinda },
   { name: "Thinko", email: "thinkocoltd@gmail.com", logo: BRAND_LOGOS.thinko },
-  { name: "Mashariki Groove", email: "masharikigroove@gmail.com", logo: "/brands/mashariki-groove-logo.png" },
+  {
+    name: "Mashariki Groove",
+    email: "masharikigroove@gmail.com",
+    logo: "/brands/mashariki-groove-logo.png",
+  },
 ];
 
 const CARD =
@@ -49,7 +54,12 @@ export function Contact() {
                 >
                   {/* The logos are dark artwork, so they sit on a white plate in both themes. */}
                   <span className="grid h-11 w-22 shrink-0 place-items-center rounded-[12px] border border-[var(--c-border)] bg-white px-1.5">
-                    <img src={division.logo} alt="" className="h-10 w-full object-contain" />
+                    <SiteImage
+                      sizes="88px"
+                      src={division.logo}
+                      alt=""
+                      className="h-10 w-full object-contain"
+                    />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[15px] font-semibold">{division.name}</span>

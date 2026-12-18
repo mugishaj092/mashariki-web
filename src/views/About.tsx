@@ -7,6 +7,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Section, SectionHeader } from "@/components/site/Section";
 import { FadeUp } from "@/components/site/Motion";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
 
 export function About() {
   const { t } = useI18n();
@@ -60,7 +61,8 @@ export function About() {
       <Section>
         <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
           <FadeUp>
-            <img
+            <SiteImage
+              sizes="(min-width: 1024px) 50vw, 100vw"
               src="/life.png"
               alt="Mashariki Life logo"
               className="rounded-3xl border border-border/60 shadow-elegant"
@@ -102,7 +104,8 @@ export function About() {
             <FadeUp key={seg.title} delay={i * 0.1}>
               <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/60 backdrop-blur-sm">
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img
+                  <SiteImage
+                    sizes="(min-width: 1024px) 33vw, 100vw"
                     src={seg.image}
                     alt={seg.title}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
@@ -179,7 +182,8 @@ export function About() {
                   key={img.alt}
                   className={`overflow-hidden rounded-2xl border border-border/60 ${i === 4 ? "col-span-2" : ""}`}
                 >
-                  <img
+                  <SiteImage
+                    sizes="(min-width: 1024px) 25vw, 50vw"
                     src={img.src}
                     alt={img.alt}
                     className={`h-full w-full object-cover transition duration-500 hover:scale-105 ${i === 4 ? "aspect-[2/1]" : "aspect-square"}`}
@@ -211,7 +215,8 @@ export function About() {
                 },
               ].map((img) => (
                 <div key={img.alt} className="overflow-hidden rounded-2xl border border-border/60">
-                  <img
+                  <SiteImage
+                    sizes="(min-width: 768px) 33vw, 50vw"
                     src={img.src}
                     alt={img.alt}
                     className="h-full w-full object-cover transition duration-500 hover:scale-105"

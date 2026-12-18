@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { SiteImage } from "@/components/site/SiteImage";
 
 export function ProductImage({
   src,
@@ -23,7 +24,8 @@ export function ProductImage({
   }, [src]);
 
   return (
-    <img
+    <SiteImage
+      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       src={imgSrc}
       alt={alt || label || "Project item"}
       loading="lazy"

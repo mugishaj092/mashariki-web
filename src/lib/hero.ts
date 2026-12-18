@@ -1,16 +1,16 @@
 import en from "@/lib/i18n/translations/en.json";
-import bathroom from "@/assets/images/hero/bathroom.svg";
-import batteryStorage from "@/assets/images/hero/battery-storage.svg";
-import glassPendants from "@/assets/images/hero/glass-pendants.svg";
-import landscapeGarden from "@/assets/images/hero/landscape-garden.svg";
-import ledFacade from "@/assets/images/hero/led-facade.svg";
-import ledSetupCrew from "@/assets/images/hero/led-setup-crew.svg";
-import ledStage from "@/assets/images/hero/led-stage.svg";
-import livingLighting from "@/assets/images/hero/living-lighting.svg";
-import solarCanopy from "@/assets/images/hero/solar-canopy.svg";
-import solarRooftopHome from "@/assets/images/hero/solar-rooftop-home.svg";
-import solarStreetLights from "@/assets/images/hero/solar-street-lights.svg";
-import stadiumLed from "@/assets/images/hero/stadium-led.svg";
+import bathroom from "@/assets/images/hero/bathroom.webp";
+import batteryStorage from "@/assets/images/hero/battery-storage.webp";
+import glassPendants from "@/assets/images/hero/glass-pendants.webp";
+import landscapeGarden from "@/assets/images/hero/landscape-garden.webp";
+import ledFacade from "@/assets/images/hero/led-facade.webp";
+import ledSetupCrew from "@/assets/images/hero/led-setup-crew.webp";
+import ledStage from "@/assets/images/hero/led-stage.webp";
+import livingLighting from "@/assets/images/hero/living-lighting.webp";
+import solarCanopy from "@/assets/images/hero/solar-canopy.webp";
+import solarRooftopHome from "@/assets/images/hero/solar-rooftop-home.webp";
+import solarStreetLights from "@/assets/images/hero/solar-street-lights.webp";
+import stadiumLed from "@/assets/images/hero/stadium-led.webp";
 
 export type HeroServiceId = "green-energy" | "lighting" | "quality-home" | "led-displays";
 

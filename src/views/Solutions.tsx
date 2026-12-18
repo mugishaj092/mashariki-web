@@ -17,11 +17,13 @@ import {
 } from "lucide-react";
 import { Band, BrandHero, BrandUnion, ParallaxImage } from "@/components/site/Brand";
 import { SectionHeader } from "@/components/site/Section";
+import { imageAttrs } from "@/lib/optimized-image";
 import { Counter } from "@/components/site/Counter";
 import { Reveal } from "@/components/site/motion/Reveal";
 import { BRAND_LOGOS, THINKO, pick, type EnergyCase } from "@/lib/brand-pages";
 import { EASE_OUT, staggerContainer, staggerItem } from "@/lib/motion";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
 
 const LINE_ICONS = [BatteryCharging, Home, Lightbulb, Factory, Car, HardHat];
 
@@ -38,7 +40,7 @@ function CaseCard({ item, index }: { item: EnergyCase; index: number }) {
           <AnimatePresence mode="wait" initial={false}>
             <motion.img
               key={item.images[active]}
-              src={item.images[active]}
+              {...imageAttrs(item.images[active], "(min-width: 1024px) 50vw, 100vw")}
               alt={`${name} (${active + 1}/${item.images.length})`}
               loading="lazy"
               initial={{ opacity: 0, scale: 1.06 }}
@@ -68,7 +70,13 @@ function CaseCard({ item, index }: { item: EnergyCase; index: number }) {
                         : "border-white/40 opacity-70 hover:opacity-100"
                     }`}
                   >
-                    <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    <SiteImage
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      src={src}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
                   </button>
                 ))}
               </div>
@@ -226,7 +234,13 @@ export function Solutions() {
                 >
                   {/* The diagrams are drawn on white, so they stay on a white card. */}
                   <div className="overflow-hidden rounded-3xl border border-border bg-white p-3 shadow-xl sm:p-5">
-                    <img src={solution.image} alt={name} loading="lazy" className="w-full" />
+                    <SiteImage
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      src={solution.image}
+                      alt={name}
+                      loading="lazy"
+                      className="w-full"
+                    />
                   </div>
                 </Reveal>
                 <Reveal
@@ -322,7 +336,8 @@ export function Solutions() {
               <p className="mt-4 text-sm leading-7 text-muted-foreground">
                 {pick(THINKO.planned.description, language)}
               </p>
-              <img
+              <SiteImage
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 src={THINKO.planned.images[1]}
                 alt=""
                 loading="lazy"

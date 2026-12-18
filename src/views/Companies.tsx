@@ -9,6 +9,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/Section";
 import { FadeUp } from "@/components/site/Motion";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
 
 // Each company is shown with its own logo.
 const LOGOS: Record<string, { src: string; wide: boolean }> = {
@@ -40,7 +41,8 @@ export function Companies() {
               >
                 <div className="grid h-56 place-items-center rounded-2xl bg-white p-8 shadow-inner ring-1 ring-black/5 md:h-72">
                   {LOGOS[c.slug] && (
-                    <img
+                    <SiteImage
+                      sizes="200px"
                       src={LOGOS[c.slug].src}
                       alt={`${c.name} logo`}
                       className={

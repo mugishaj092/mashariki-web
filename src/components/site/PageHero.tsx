@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { EASE_OUT } from "@/lib/motion";
+import { imageAttrs } from "@/lib/optimized-image";
 
 export function PageHero({
   eyebrow,
@@ -30,7 +31,7 @@ export function PageHero({
         {image ? (
           <>
             <motion.img
-              src={image}
+              {...imageAttrs(image)}
               alt=""
               loading="eager"
               onError={(e) => {

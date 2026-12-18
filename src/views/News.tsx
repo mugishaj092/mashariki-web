@@ -9,6 +9,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/Section";
 import { FadeUp } from "@/components/site/Motion";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
 
 const COVERS = [
   IMG.cityNightAerial,
@@ -139,7 +140,8 @@ export function News() {
                   >
                     <div>
                       <div className="aspect-[16/10] overflow-hidden bg-secondary/30 relative">
-                        <img
+                        <SiteImage
+                          sizes="(min-width: 1024px) 33vw, 100vw"
                           src={coverImg}
                           alt={title}
                           className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
@@ -202,7 +204,7 @@ export function News() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="relative aspect-[21/9] sm:aspect-[16/7] overflow-hidden bg-secondary/40">
-                <img
+                <SiteImage
                   src={activeArticle.image || COVERS[0]}
                   alt=""
                   className="h-full w-full object-cover"

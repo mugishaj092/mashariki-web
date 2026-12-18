@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "luc
 import { track } from "@/lib/analytics";
 import { useI18n } from "@/lib/i18n/i18n";
 import { BRAND_GRADIENT, DIRECTIONS_URL, EMAIL, PHONES, WHATSAPP } from "./links";
+import { SiteImage } from "@/components/site/SiteImage";
 
 const CHANNELS = [
   { key: "whatsapp", icon: MessageCircle, ...WHATSAPP },
@@ -27,7 +28,7 @@ export function ContactHero() {
       aria-labelledby="contact-title"
       className="relative isolate -mt-16 px-5 pb-9 lg:h-[780px] lg:px-0 lg:pb-0"
     >
-      <img
+      <SiteImage
         src="/images/hq-building.jpg"
         alt={t("contact.photoAlt")}
         fetchPriority="high"

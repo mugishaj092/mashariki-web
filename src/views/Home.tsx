@@ -38,6 +38,7 @@ import { Reveal } from "@/components/site/motion/Reveal";
 import { pick } from "@/lib/brand-pages";
 import { SHOWROOM } from "@/lib/home-content";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
 
 // Division names (as they come back from content.ts / the API) mapped to the
 // camelCase keys used under the "divisions" branch of the translation files.
@@ -245,7 +246,7 @@ function DivisionLightbox({
           aria-label={labels.thumbnails}
         >
           {images.map((src, i) => (
-            <img
+            <SiteImage
               key={`${src}-${i}`}
               src={src}
               alt={`${title} — ${categoryLabel || labels.division} (${i + 1}/${images.length})`}
@@ -354,7 +355,12 @@ function DivisionLightbox({
                         : "border-white/20 opacity-60 hover:opacity-100 hover:border-white/40"
                     }`}
                   >
-                    <img src={thumbSrc} alt="" className="h-full w-full object-cover" />
+                    <SiteImage
+                      sizes="120px"
+                      src={thumbSrc}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
                   </button>
                 ))}
               </div>
@@ -481,7 +487,8 @@ export function Index() {
                       {/* Image fills the top of the card, edge to edge */}
                       {hasImages && (
                         <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-secondary/50 dark:bg-black/40">
-                          <img
+                          <SiteImage
+                            sizes="(min-width: 1024px) 25vw, 50vw"
                             src={images[0]}
                             loading="lazy"
                             decoding="async"

@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
 import { BRAND_LOGOS } from "@/lib/brand-pages";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
 
 const RED = "#d62828";
 const ORANGE = "#f39c12";
@@ -37,7 +38,12 @@ function CompanyCard({
         <h3>
           {/* The logos are dark artwork, so they get a white plate in dark mode. */}
           <span className="inline-flex rounded-md dark:bg-white dark:px-2 dark:py-1">
-            <img src={company.logo} alt={company.name} className="h-[26px] w-auto xl:h-8" />
+            <SiteImage
+              sizes="120px"
+              src={company.logo}
+              alt={company.name}
+              className="h-[26px] w-auto xl:h-8"
+            />
           </span>
         </h3>
         <p className="flex items-center gap-2 text-[13px] font-medium text-[var(--built-muted)]">
@@ -110,7 +116,8 @@ function Merge() {
       </div>
 
       <div className={`${CARD} flex flex-col p-2.5 min-[900px]:p-3`}>
-        <img
+        <SiteImage
+          sizes="(min-width: 900px) 400px, 100vw"
           src="/images/hq-building.jpg"
           alt={t("home.built.group.photoAlt")}
           loading="lazy"
@@ -121,7 +128,12 @@ function Merge() {
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white p-0.5 min-[900px]:h-10 min-[900px]:w-10">
-                <img src={BRAND_LOGOS.mashariki} alt="" className="h-full w-full object-contain" />
+                <SiteImage
+                  sizes="48px"
+                  src={BRAND_LOGOS.mashariki}
+                  alt=""
+                  className="h-full w-full object-contain"
+                />
               </span>
               <h3 className="font-hero text-xl font-bold tracking-[-0.02em] min-[900px]:text-2xl">
                 {t("home.built.group.name")}

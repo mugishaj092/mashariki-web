@@ -7,6 +7,7 @@ import { Reveal } from "@/components/site/motion/Reveal";
 import { PRODUCTS, WHATSAPP_NUMBER, type ProductItem } from "@/lib/products-data";
 import { track } from "@/lib/analytics";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
 
 const photosOf = (product: ProductItem) =>
   product.gallery?.length ? product.gallery : [product.image];
@@ -58,7 +59,8 @@ export function ProductPage({
         <Reveal direction="left" distance={40}>
           <div className="overflow-hidden rounded-3xl border border-border/70 bg-card">
             <div className="aspect-[4/3] bg-secondary/30">
-              <img
+              <SiteImage
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 src={photos[active]}
                 alt={`${name} — ${category}`}
                 className="h-full w-full object-contain p-3"
@@ -79,7 +81,13 @@ export function ProductPage({
                         : "border-transparent opacity-70 hover:opacity-100"
                     }`}
                   >
-                    <img src={src} alt="" loading="lazy" className="h-full w-full object-contain" />
+                    <SiteImage
+                      sizes="100px"
+                      src={src}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
                   </button>
                 ))}
               </div>
@@ -170,7 +178,8 @@ export function ProductPage({
                   className="group block overflow-hidden rounded-2xl border border-border/70 bg-card transition hover:border-emerald"
                 >
                   <div className="aspect-[4/3] bg-secondary/30">
-                    <img
+                    <SiteImage
+                      sizes="(min-width: 1024px) 25vw, 50vw"
                       src={item.image}
                       alt={isZh ? item.nameZh : item.name}
                       loading="lazy"

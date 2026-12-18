@@ -23,6 +23,7 @@ import { BRAND_LOGOS, THINDA, pick, type LightingProject } from "@/lib/brand-pag
 import { EASE_OUT, staggerContainer, staggerItem } from "@/lib/motion";
 import { useI18n } from "@/lib/i18n/i18n";
 import { THINDA_PRODUCTS } from "@/lib/thinda-products";
+import { SiteImage } from "@/components/site/SiteImage";
 
 const SERVICE_ICONS = [Lightbulb, MonitorPlay, Cpu, Leaf, Zap, Hammer];
 
@@ -79,7 +80,13 @@ function ProjectRow({ project, index }: { project: LightingProject; index: numbe
                       : "border-transparent opacity-60 hover:opacity-100"
                   }`}
                 >
-                  <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  <SiteImage
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </button>
               ))}
             </div>
@@ -154,7 +161,8 @@ function PhotoGrid({
               className="group relative overflow-hidden rounded-2xl border border-border bg-card"
             >
               <div className="aspect-[3/2] overflow-hidden">
-                <img
+                <SiteImage
+                  sizes="(min-width: 1024px) 33vw, 100vw"
                   src={item.image}
                   alt={name}
                   loading="lazy"
@@ -318,7 +326,8 @@ export function Projects({ q }: { q: string }) {
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition hover:-translate-y-1 hover:border-[var(--brand)]"
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-white">
-                    <img
+                    <SiteImage
+                      sizes="(min-width: 1024px) 33vw, 100vw"
                       src={item.image}
                       alt={name}
                       loading="lazy"
