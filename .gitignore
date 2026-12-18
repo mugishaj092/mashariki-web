@@ -53,3 +53,5 @@ public/uploads/
 !public/logo.png
 !public/life.png
 !public/brand.png
+# Resized copies of public/ images, made by scripts/optimize-images.mjs
+public/_opt

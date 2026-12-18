@@ -17,6 +17,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
 
 // Routes, photos and offering icons (one per offer, in the same order); the words live in the translation files under home.sectors.
 // The photos are placeholders until real project photos arrive.
@@ -91,7 +92,8 @@ function SectorRow({ index }: { index: number }) {
         </div>
 
         <span className="block h-[200px] overflow-hidden rounded-[14px] [grid-area:photo] min-[640px]:h-[180px] min-[900px]:h-[200px] min-[1200px]:h-[240px]">
-          <img
+          <SiteImage
+            sizes="(min-width: 900px) 33vw, 100vw"
             src={`/images/sectors/${sector.image}.webp`}
             alt={text("imageAlt")}
             loading="lazy"

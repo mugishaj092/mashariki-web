@@ -16,6 +16,7 @@ import { track } from "@/lib/analytics";
 import { keySpecs, rentLabelKey, shortValue } from "@/lib/products-browse";
 import { WHATSAPP_NUMBER, type ProductItem } from "@/lib/products-data";
 import { GRADIENT, useText } from "./text";
+import { SiteImage } from "@/components/site/SiteImage";
 
 const GLASS = "bg-[#0b1512]/45 text-white backdrop-blur-[14px] border border-white/15";
 
@@ -124,7 +125,8 @@ export function ProductCard({
           list ? "sm:aspect-auto sm:w-[372px]" : ""
         }`}
       >
-        <img
+        <SiteImage
+          sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
           src={product.image}
           alt={name}
           loading="lazy"

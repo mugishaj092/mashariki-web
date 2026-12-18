@@ -22,10 +22,11 @@ import { Reveal } from "@/components/site/motion/Reveal";
 import { TextReveal } from "@/components/site/motion/TextReveal";
 import { EASE_OUT, staggerContainer, staggerItem } from "@/lib/motion";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
+import { imageAttrs } from "@/lib/optimized-image";
 
 // Real photos of the venue, each used once and in the section it shows.
 const G = (name: string) => `/groove/${name}.jpg`;
-const S = (name: string) => `/groove/${name}-sm.jpg`;
 
 type Bi = { en: string; zh: string };
 const t = (text: Bi, zh: boolean) => (zh ? text.zh : text.en);
@@ -113,7 +114,7 @@ function Parallax({ src, alt, className = "" }: { src: string; alt: string; clas
   return (
     <div ref={ref} className={`overflow-hidden ${className}`}>
       <motion.img
-        src={src}
+        {...imageAttrs(src, "(min-width: 1024px) 50vw, 100vw")}
         alt={alt}
         loading="lazy"
         decoding="async"
@@ -163,7 +164,7 @@ function Lightbox({
     >
       <motion.img
         key={GALLERY[index]}
-        src={G(GALLERY[index])}
+        {...imageAttrs(G(GALLERY[index]))}
         alt="Mashariki Groove"
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -227,9 +228,7 @@ export function MasharikiGroove() {
         className="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-[#06140c] text-white"
       >
         <motion.img
-          src={G("screen-night")}
-          srcSet={`${S("screen-night")} 900w, ${G("screen-night")} 2000w`}
-          sizes="100vw"
+          {...imageAttrs(G("screen-night"))}
           alt={
             zh
               ? "夜晚的 Mashariki Groove：亮灯大树、户外大屏与露台"
@@ -251,7 +250,8 @@ export function MasharikiGroove() {
             transition={{ duration: 0.6, ease: EASE_OUT }}
             className="mb-10 hidden w-fit items-center gap-1 rounded-full border border-white/15 bg-black/30 px-2 py-1.5 backdrop-blur sm:flex"
           >
-            <img
+            <SiteImage
+              sizes="32px"
               src="/logo.png"
               alt="Mashariki Groove"
               className="mr-1 h-8 w-8 rounded-full bg-white object-contain p-0.5"
@@ -404,9 +404,8 @@ export function MasharikiGroove() {
                   className="group overflow-hidden rounded-3xl border border-[#d7ebdd] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div className="aspect-[16/10] overflow-hidden">
-                    <img
+                    <SiteImage
                       src={G(space.image)}
-                      srcSet={`${S(space.image)} 900w, ${G(space.image)} 2000w`}
                       sizes="(min-width: 640px) 50vw, 100vw"
                       alt={name}
                       loading="lazy"
@@ -444,7 +443,7 @@ export function MasharikiGroove() {
               className="aspect-[4/3] rounded-3xl"
             />
             <motion.img
-              src={S("bar-day")}
+              {...imageAttrs(G("bar-day"), "(min-width: 1024px) 20vw, 40vw")}
               alt={zh ? "傍晚阳光下的集装箱酒吧" : "The container bar in the evening sun"}
               loading="lazy"
               initial={{ opacity: 0, y: 40, rotate: 4 }}
@@ -569,8 +568,9 @@ export function MasharikiGroove() {
               aria-label={zh ? `查看图片 ${i + 1}` : `Open photo ${i + 1}`}
               className="group block w-full break-inside-avoid overflow-hidden rounded-2xl"
             >
-              <img
-                src={S(name)}
+              <SiteImage
+                sizes="(min-width: 1024px) 33vw, 100vw"
+                src={G(name)}
                 alt="Mashariki Groove"
                 loading="lazy"
                 decoding="async"

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n/i18n";
 import { MapPin, Check } from "lucide-react";
 import { cmsClient } from "@/lib/cms-db";
+import { SiteImage } from "@/components/site/SiteImage";
 
 interface SocialItem {
   label: string;
@@ -132,16 +133,19 @@ export function Footer({ overlapVideo = false }: { overlapVideo?: boolean }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={overlapVideo
-        ? "relative z-10 -mt-px min-h-[100svh] border-t border-border/60 bg-background motion-reduce:mt-24 motion-reduce:min-h-0"
-        : "mt-24 border-t border-border/60 bg-secondary/40"}
+      className={
+        overlapVideo
+          ? "relative z-10 -mt-px min-h-[100svh] border-t border-border/60 bg-background motion-reduce:mt-24 motion-reduce:min-h-0"
+          : "mt-24 border-t border-border/60 bg-secondary/40"
+      }
     >
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full shadow-elegant">
-                <img
+                <SiteImage
+                  sizes="48px"
                   src="/brand-logo.png"
                   alt="Mashariki Life Logo"
                   className="h-full w-full object-contain"
@@ -196,7 +200,10 @@ export function Footer({ overlapVideo = false }: { overlapVideo?: boolean }) {
               <ul className="mt-4 space-y-3">
                 {c.links.map((l) => (
                   <li key={l.labelKey}>
-                    <Link href={l.to} className="text-sm text-muted-foreground hover:text-foreground">
+                    <Link
+                      href={l.to}
+                      className="text-sm text-muted-foreground hover:text-foreground"
+                    >
                       {t(l.labelKey)}
                     </Link>
                   </li>
@@ -208,13 +215,13 @@ export function Footer({ overlapVideo = false }: { overlapVideo?: boolean }) {
         <div className="mt-12 grid gap-4 rounded-2xl border border-border/60 bg-background/40 p-6 text-xs leading-6 text-muted-foreground sm:grid-cols-3">
           <p>
             <span className="block font-medium uppercase tracking-widest text-foreground/80">
-               {t("footer.registered")}
+              {t("footer.registered")}
             </span>
-             {t("footer.registeredValue")}
+            {t("footer.registeredValue")}
           </p>
           <p>
             <span className="block font-medium uppercase tracking-widest text-foreground/80">
-               {t("footer.companyCode")}
+              {t("footer.companyCode")}
             </span>
             152027278
           </p>
@@ -232,7 +239,7 @@ export function Footer({ overlapVideo = false }: { overlapVideo?: boolean }) {
               className="mt-1.5 inline-flex items-center gap-1.5 font-medium text-emerald hover:underline"
             >
               <MapPin className="h-3.5 w-3.5" />
-               <span>{t("footer.viewLocation")} →</span>
+              <span>{t("footer.viewLocation")} →</span>
             </a>
           </div>
         </div>
@@ -244,10 +251,10 @@ export function Footer({ overlapVideo = false }: { overlapVideo?: boolean }) {
           </p>
           <div className="flex flex-wrap items-center gap-3 text-muted-foreground">
             <Link href="/privacy-policy" className="text-xs hover:text-foreground transition">
-               {t("cookieConsent.privacyPolicy")}
+              {t("cookieConsent.privacyPolicy")}
             </Link>
             <Link href="/cookie-policy" className="text-xs hover:text-foreground transition">
-               {t("cookieConsent.cookiePolicy")}
+              {t("cookieConsent.cookiePolicy")}
             </Link>
             <button
               type="button"

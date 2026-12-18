@@ -7,6 +7,8 @@ import { ArrowRight, Equal, Plus } from "lucide-react";
 import { BRAND_LOGOS, UNION, pick } from "@/lib/brand-pages";
 import { EASE_OUT } from "@/lib/motion";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
+import { imageAttrs } from "@/lib/optimized-image";
 
 type Brand = "thinda" | "thinko";
 
@@ -29,7 +31,7 @@ export function ParallaxImage({
   return (
     <div ref={ref} className={`overflow-hidden ${className}`}>
       <motion.img
-        src={src}
+        {...imageAttrs(src)}
         alt={alt}
         loading="lazy"
         style={reduced ? undefined : { y, scale: 1 + (strength * 2) / 100 }}
@@ -69,7 +71,7 @@ export function BrandHero({
     <section ref={ref} className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <motion.img
-          src={image}
+          {...imageAttrs(image)}
           alt=""
           loading="eager"
           style={reduced ? undefined : { y: imageY, scale: imageScale }}
@@ -87,7 +89,7 @@ export function BrandHero({
           transition={{ duration: 0.7, ease: EASE_OUT }}
         >
           <span className="inline-flex rounded-2xl bg-white px-5 py-3 shadow-lg ring-1 ring-black/5">
-            <img src={logo} alt={logoAlt} className="h-8 w-auto sm:h-10" />
+            <SiteImage sizes="160px" src={logo} alt={logoAlt} className="h-8 w-auto sm:h-10" />
           </span>
           <p className="mt-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-emerald">
             <span className="h-px w-10" style={{ backgroundColor: "var(--brand)" }} />
@@ -180,7 +182,8 @@ function UnionCard({ brand, current }: { brand: Brand; current?: Brand }) {
             {pick(UNION.youAreHere, language)}
           </span>
         )}
-        <img
+        <SiteImage
+          sizes="160px"
           src={BRAND_LOGOS[brand]}
           alt={brand === "thinda" ? "Thinda" : "Thinko Green Energy Technology"}
           className="h-9 w-auto self-start object-contain sm:h-10"
@@ -265,7 +268,8 @@ export function BrandUnion({ current }: { current?: Brand }) {
               style={{ backgroundImage: "linear-gradient(90deg, #c01028, #e8721c, #285048)" }}
             />
             <div className="flex items-center gap-3">
-              <img
+              <SiteImage
+                sizes="48px"
                 src={BRAND_LOGOS.mashariki}
                 alt=""
                 className="h-11 w-11 rounded-full object-contain"

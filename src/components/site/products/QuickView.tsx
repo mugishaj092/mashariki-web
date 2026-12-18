@@ -7,6 +7,7 @@ import type { ProductItem } from "@/lib/products-data";
 import { Dialog } from "./Dialog";
 import { ProductActions, type QuoteMode } from "./ProductCard";
 import { useText } from "./text";
+import { SiteImage } from "@/components/site/SiteImage";
 
 /** Gallery, the full title (the card cuts it at two lines), the full spec table and the same CTAs. */
 export function QuickView({
@@ -27,7 +28,8 @@ export function QuickView({
     <Dialog label={name} onClose={onClose} wide>
       <div className="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[1.1fr_1fr] lg:overflow-hidden">
         <div className="flex flex-col gap-3 p-3 lg:p-4">
-          <img
+          <SiteImage
+            sizes="(min-width: 1024px) 560px, 100vw"
             src={images[index]}
             alt={name}
             className="aspect-[4/3] w-full rounded-[22px] bg-[var(--c-surface-2)] object-cover"
@@ -48,7 +50,12 @@ export function QuickView({
                       i === index ? "border-[var(--c-accent)]" : "border-transparent opacity-70"
                     }`}
                   >
-                    <img src={src} alt="" className="h-full w-full object-cover" />
+                    <SiteImage
+                      sizes="80px"
+                      src={src}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
                   </button>
                 </li>
               ))}

@@ -21,13 +21,14 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import newsImage from "@/assets/images/hero/led-facade.svg";
+import newsImage from "@/assets/images/hero/led-facade.webp";
 import { track } from "@/lib/analytics";
 import { WHATSAPP_URL } from "@/lib/hero";
 import { SHOWROOM } from "@/lib/home-content";
 import { useI18n, type Language } from "@/lib/i18n/i18n";
 import { setMenuOpen, useOverHero, useTheme } from "@/lib/ui-state";
 import { SearchOverlay } from "./SearchOverlay";
+import { SiteImage } from "@/components/site/SiteImage";
 
 const PRIMARY_LINKS = [
   { to: "/solutions", key: "nav.solutions" },
@@ -139,10 +140,18 @@ export function Header() {
             mobile ? "h-11 w-11" : "h-12 w-12"
           }`}
         >
-          <img src="/brand-logo.png" alt="" className="h-full w-full object-contain" />
+          <SiteImage
+            sizes="48px"
+            priority
+            src="/brand-logo.png"
+            alt=""
+            className="h-full w-full object-contain"
+          />
         </span>
         {/* Christmas hat, placed as on the hero logo. */}
-        <img
+        <SiteImage
+          sizes="48px"
+          priority
           src="/christmas/santa-hat.webp"
           alt=""
           className="pointer-events-none absolute left-[39%] top-[-21%] w-[88%] max-w-none origin-[11%_100%] -rotate-6 drop-shadow-[0_2px_3px_rgba(0,0,0,.35)]"
@@ -311,7 +320,12 @@ export function Header() {
                   </Link>
                   <Link href="/news" className={`${MEGA_CARD} block bg-hero-fg/[0.04] p-3`}>
                     <span className="relative block h-[124px] overflow-hidden rounded-[14px]">
-                      <img src={newsImage.src} alt="" className="h-full w-full object-cover" />
+                      <SiteImage
+                        sizes="320px"
+                        src={newsImage.src}
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
                       <span className="absolute inset-0 bg-gradient-to-t from-[rgba(11,21,18,.6)] to-transparent" />
                       <span className="absolute left-2.5 top-2.5 rounded-md bg-[#005a2c] text-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
                         {t("navMenu.newsTag")}

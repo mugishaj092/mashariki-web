@@ -12,6 +12,7 @@ import { useMenuOpen } from "@/lib/ui-state";
 import { HeroSantaHat } from "./HeroSantaHat";
 import { HeroSnow } from "./HeroSnow";
 import { WhatsAppIcon } from "./WhatsAppButton";
+import { SiteImage } from "@/components/site/SiteImage";
 
 const IMAGE_MS = 5000;
 
@@ -138,7 +139,7 @@ export function Hero() {
             : "border border-hero-fg/[0.18] opacity-55 hover:opacity-90"
         }`}
       >
-        <img src={image.src} alt="" className="h-full w-full object-cover" />
+        <SiteImage sizes="96px" src={image.src} alt="" className="h-full w-full object-cover" />
       </button>
     ));
 
@@ -169,7 +170,7 @@ export function Hero() {
               }`}
             >
               {loaded.current.has(image.src) && (
-                <img
+                <SiteImage
                   src={image.src}
                   alt={active ? `${image.caption} — ${tabName}` : ""}
                   aria-hidden={!active}

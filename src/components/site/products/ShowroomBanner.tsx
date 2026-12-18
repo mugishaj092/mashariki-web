@@ -5,6 +5,7 @@ import { DIRECTIONS_URL } from "@/components/site/contact/links";
 import { track } from "@/lib/analytics";
 import { WHATSAPP_NUMBER } from "@/lib/products-data";
 import { GRADIENT, useText } from "./text";
+import { SiteImage } from "@/components/site/SiteImage";
 
 /** Replaces the "visit our showroom" box the old cards repeated. */
 export function ShowroomBanner() {
@@ -15,7 +16,8 @@ export function ShowroomBanner() {
       aria-labelledby="showroom-banner-title"
       className={`flex flex-col gap-6 rounded-[28px] p-3 lg:flex-row lg:items-center lg:gap-10 lg:py-3 lg:pl-12 lg:pr-3 ${GRADIENT}`}
     >
-      <img
+      <SiteImage
+        sizes="(min-width: 1024px) 420px, 100vw"
         src="/images/hq-building.jpg"
         alt=""
         loading="lazy"

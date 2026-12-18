@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { GRADIENT, useText } from "./text";
+import { SiteImage } from "@/components/site/SiteImage";
 
 const TILES = [
   {
@@ -184,7 +185,8 @@ export function ProductsHero({
                     }}
                     className="p-tile group relative block h-[116px] overflow-hidden rounded-[18px] bg-[#0b1512] shadow-[0_18px_36px_-14px_rgba(0,0,0,.12)] lg:h-[236px] lg:rounded-3xl"
                   >
-                    <img
+                    <SiteImage
+                      sizes="(min-width: 1024px) 244px, 50vw"
                       src={tile.image}
                       alt=""
                       loading="eager"

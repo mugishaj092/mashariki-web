@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useI18n } from "@/lib/i18n/i18n";
+import { SiteImage } from "@/components/site/SiteImage";
 
 export function SiteEntryLoader() {
   const { language } = useI18n();
@@ -73,7 +74,9 @@ export function SiteEntryLoader() {
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="relative h-24 w-24 sm:h-28 sm:w-28 rounded-full overflow-hidden shadow-[0_15px_35px_rgba(0,0,0,0.35)] border border-emerald/30 p-0.5 bg-background/50 backdrop-blur-md"
               >
-                <img
+                <SiteImage
+                  sizes="96px"
+                  priority
                   src="/brand-logo.png"
                   alt="Mashariki Life"
                   className="h-full w-full object-contain"
@@ -121,7 +124,6 @@ export function SiteEntryLoader() {
                   transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.4 }}
                 />
               </div>
-
             </motion.div>
           </div>
         </motion.div>
