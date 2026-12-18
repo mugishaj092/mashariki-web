@@ -66,9 +66,10 @@ export function Header() {
   const overHero = useOverHero(8);
   // In light mode the navbar turns light once it has a background of its own.
   const surface = overHero ? "" : "nav-surface";
-  // The contact header also runs under the navbar, but keeps the theme's text colours.
+  // The contact and products pages also run under the navbar, but keep the theme's text colours.
   const overContact = useOverHero(8, "/contact");
-  const atTop = overHero || overContact;
+  const overProducts = useOverHero(8, "/products");
+  const atTop = overHero || overContact || overProducts;
   const pathname = usePathname();
   const isActive = (to: string) =>
     to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);

@@ -12,10 +12,10 @@ export const metadata: Metadata = seo({
   image: "/images/indoor-lamps.jpg",
 });
 
-type Props = { searchParams: Promise<{ q?: string | string[] }> };
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export default async function Page({ searchParams }: Props) {
-  const { q } = await searchParams;
+  const params = await searchParams;
   return (
     <>
       <JsonLd
@@ -32,7 +32,7 @@ export default async function Page({ searchParams }: Props) {
           })),
         }}
       />
-      <ProductsPage q={typeof q === "string" ? q : ""} />
+      <ProductsPage params={params} />
     </>
   );
 }

@@ -783,7 +783,8 @@ body:has(.brand-thinko) .scroll-progress {
 }
 
 /* Contact page. Light and dark share one layout; only these colours change. */
-.contact-ui {
+.contact-ui,
+.products-ui {
   --c-bg: #0b1512;
   --c-bg-rgb: 11 21 18;
   --c-surface: #121e1a;
@@ -794,11 +795,13 @@ body:has(.brand-thinko) .scroll-progress {
   --c-muted: rgb(255 255 255 / 70%);
   --c-subtle: rgb(255 255 255 / 45%);
   --c-accent: #2e9a3c;
+  --c-accent-bg: #005a2c;
   background: var(--c-bg);
   color: var(--c-text);
 }
 
-.light .contact-ui {
+.light .contact-ui,
+.light .products-ui {
   --c-bg: #f5f7f2;
   --c-bg-rgb: 244 246 241;
   --c-surface: #ffffff;
@@ -811,7 +814,8 @@ body:has(.brand-thinko) .scroll-progress {
   --c-accent: #005a2c;
 }
 
-.contact-ui :focus-visible {
+.contact-ui :focus-visible,
+.products-ui :focus-visible {
   outline: 2px solid var(--c-accent);
   outline-offset: 2px;
 }
@@ -902,4 +906,177 @@ body:has(.brand-thinko) .scroll-progress {
 /* The OpenStreetMap embed has no dark style of its own. */
 .dark .contact-map {
   filter: invert(0.9) hue-rotate(180deg);
+}
+
+/* Products page. Tokens come from .products-ui above; this is its motion and hover states. */
+.products-ui .scrollbar-hide {
+  scrollbar-width: none;
+}
+.products-ui .scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cards: the hover look needs a fine pointer; focus-within covers the keyboard. */
+.p-card__tint,
+.p-card__quick {
+  opacity: 0;
+}
+.p-card__quick {
+  transform: translateY(14px);
+}
+.p-card:focus-within {
+  border-color: color-mix(in srgb, var(--c-accent) 45%, transparent);
+  box-shadow: 0 28px 56px -16px rgb(0 51 20 / 18%);
+}
+.p-card:focus-within .p-card__tint,
+.p-card:focus-within .p-card__quick {
+  opacity: 1;
+}
+.p-card:focus-within .p-card__quick {
+  transform: none;
+}
+.p-card:focus-within .p-card__title {
+  color: var(--c-accent);
+}
+@media (hover: hover) and (min-width: 64rem) {
+  .p-card:hover {
+    border-color: color-mix(in srgb, var(--c-accent) 45%, transparent);
+    box-shadow: 0 28px 56px -16px rgb(0 51 20 / 18%);
+  }
+  .p-card:hover .p-card__img {
+    transform: scale(1.08);
+  }
+  .p-card:hover .p-card__tint,
+  .p-card:hover .p-card__quick {
+    opacity: 1;
+  }
+  .p-card:hover .p-card__quick {
+    transform: none;
+  }
+  .p-card:hover .p-card__title {
+    color: var(--c-accent);
+  }
+  .p-tile:hover .p-tile__img {
+    transform: scale(1.06);
+  }
+  .p-tile:hover .p-tile__arrow {
+    transform: rotate(0deg);
+  }
+}
+.p-tile__arrow {
+  transform: rotate(-45deg);
+}
+
+@keyframes p-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes p-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes p-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes p-scrim {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes p-panel {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes p-sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.p-enter {
+  animation: p-fade 400ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.p-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--c-surface-2) 25%,
+    color-mix(in srgb, var(--c-text) 9%, transparent) 50%,
+    var(--c-surface-2) 75%
+  );
+  background-size: 200% 100%;
+}
+.p-scrim {
+  animation: p-scrim 250ms ease-out both;
+}
+.p-panel {
+  animation: p-fade 350ms ease-out both;
+}
+.p-sheet {
+  animation: p-fade 350ms ease-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .p-card,
+  .p-card__img,
+  .p-card__tint,
+  .p-card__quick,
+  .p-card__title {
+    transition-property: transform, opacity, color, border-color, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: ease-out;
+  }
+  .p-tile__img,
+  .p-tile__arrow {
+    transition: transform 400ms ease-out;
+  }
+  .p-enter {
+    animation-name: p-fade-up;
+  }
+  .p-skeleton {
+    animation: p-shimmer 1.2s linear infinite;
+  }
+  .p-panel {
+    animation-name: p-panel;
+  }
+  .p-sheet {
+    animation-name: p-sheet;
+  }
+  .p-indicator {
+    transition:
+      transform 300ms cubic-bezier(0.65, 0, 0.35, 1),
+      width 300ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .p-page-indicator {
+    transition: transform 350ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .p-progress {
+    transition: width 350ms ease-out;
+  }
+  .p-sticky {
+    transition:
+      box-shadow 200ms ease-out,
+      background-color 200ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+  .p-sheet {
+    animation-name: p-panel;
+  }
+}
+
+/* Search fields show focus through their border, not the page's outline. */
+.products-ui .p-input:focus-visible {
+  outline: none;
 }
