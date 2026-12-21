@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { seo } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { ORGANIZATION_LD, seo } from "@/lib/seo";
 import { About } from "@/views/About";
 
 export const metadata: Metadata = seo({
@@ -7,8 +8,14 @@ export const metadata: Metadata = seo({
   description:
     "Mashariki Life is a comprehensive green industry service provider rooted in Rwanda and serving the eight countries of East Africa, formed by Thinda and Thinko.",
   path: "/about",
+  image: "/images/hq-building.jpg",
 });
 
 export default function Page() {
-  return <About />;
+  return (
+    <>
+      <JsonLd data={ORGANIZATION_LD} />
+      <About />
+    </>
+  );
 }

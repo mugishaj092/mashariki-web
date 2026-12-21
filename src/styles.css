@@ -107,7 +107,9 @@
 
 .scroll-video-copy {
   color: var(--media-foreground);
-  text-shadow: 0 2px 16px var(--media-scrim), 0 1px 4px var(--media-scrim);
+  text-shadow:
+    0 2px 16px var(--media-scrim),
+    0 1px 4px var(--media-scrim);
 }
 
 .dark {
@@ -784,7 +786,8 @@ body:has(.brand-thinko) .scroll-progress {
 
 /* Contact page. Light and dark share one layout; only these colours change. */
 .contact-ui,
-.products-ui {
+.products-ui,
+.about-ui {
   --c-bg: #0b1512;
   --c-bg-rgb: 11 21 18;
   --c-surface: #121e1a;
@@ -801,7 +804,8 @@ body:has(.brand-thinko) .scroll-progress {
 }
 
 .light .contact-ui,
-.light .products-ui {
+.light .products-ui,
+.light .about-ui {
   --c-bg: #f5f7f2;
   --c-bg-rgb: 244 246 241;
   --c-surface: #ffffff;
@@ -815,7 +819,8 @@ body:has(.brand-thinko) .scroll-progress {
 }
 
 .contact-ui :focus-visible,
-.products-ui :focus-visible {
+.products-ui :focus-visible,
+.about-ui :focus-visible {
   outline: 2px solid var(--c-accent);
   outline-offset: 2px;
 }
@@ -1079,4 +1084,65 @@ body:has(.brand-thinko) .scroll-progress {
 /* Search fields show focus through their border, not the page's outline. */
 .products-ui .p-input:focus-visible {
   outline: none;
+}
+
+/* About page: load motion and card hovers. Tokens come from .about-ui above. */
+@keyframes about-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes about-settle {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-ui .about-rise {
+    opacity: 0;
+    animation: about-fade-up 400ms ease-out forwards;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+  .about-ui .about-settle {
+    animation: about-settle 800ms ease-out both;
+  }
+  .about-ui .about-seg__img {
+    transition: transform 500ms ease-out;
+  }
+  .about-ui .about-seg:hover .about-seg__img {
+    transform: scale(1.06);
+  }
+  .about-ui .about-seg {
+    transition: transform 300ms ease-out;
+  }
+  .about-ui .about-seg:hover {
+    transform: translateY(-4px);
+  }
+}
+.about-ui .about-seg:hover .about-seg__arrow {
+  background: linear-gradient(90deg, #005a2c, #003a19);
+  color: #fff;
+}
+.about-ui .about-value,
+.about-ui .about-value__icon {
+  transition:
+    border-color 250ms,
+    background 250ms,
+    color 250ms;
+}
+.about-ui .about-value:hover {
+  border-color: color-mix(in srgb, var(--c-accent) 40%, transparent);
+}
+.about-ui .about-value:hover .about-value__icon {
+  background: linear-gradient(90deg, #005a2c, #003a19);
+  border-color: transparent;
+  color: #fff;
 }
