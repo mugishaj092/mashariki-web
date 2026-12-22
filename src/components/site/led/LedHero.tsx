@@ -17,11 +17,10 @@ import { SiteImage } from "@/components/site/SiteImage";
 import { useText } from "@/components/site/products/text";
 import { track } from "@/lib/analytics";
 import { getLedSpecs, RENT_TYPES, todayISO, typeLabel, waLink, type LedPrefill } from "@/lib/led";
+import { LedDatePicker, LedSelect } from "./fields";
 import { GRADIENT } from "./shared";
 
 const GLASS_INK = "border border-white/[.14] bg-[#0b1512]/55 backdrop-blur-[28px]";
-const FIELD =
-  "h-11 w-full rounded-xl border border-white/[.14] bg-white/[.06] px-3 text-sm text-white !outline-none focus:border-[#5FCB73] [color-scheme:dark]";
 
 export function LedHero({ onQuote }: { onQuote: (p: Partial<LedPrefill>) => void }) {
   const { L } = useText();
@@ -43,7 +42,7 @@ export function LedHero({ onQuote }: { onQuote: (p: Partial<LedPrefill>) => void
     <section
       id="top"
       aria-labelledby="led-title"
-      className="relative isolate mx-2.5 -mt-16 overflow-hidden rounded-[28px] bg-[#0b1512] text-white lg:mx-4 lg:min-h-[800px] lg:rounded-[32px]"
+      className="relative isolate -mt-16 overflow-hidden bg-[#0b1512] text-white lg:min-h-[816px]"
     >
       <SiteImage
         src={stadium.src}
@@ -62,8 +61,12 @@ export function LedHero({ onQuote }: { onQuote: (p: Partial<LedPrefill>) => void
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,21,18,.75)_0%,rgba(11,21,18,.82)_50%,rgba(11,21,18,.96)_100%)] lg:bg-[linear-gradient(180deg,rgba(11,21,18,.7)_0%,rgba(11,21,18,0)_18%,rgba(11,21,18,0)_70%,rgba(11,21,18,.85)_100%)]"
       />
 
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-[max(24px,calc(50%-600px))] top-[116px] hidden h-px bg-white/[.12] xl:block"
+      />
       <div className="flex flex-col gap-8 px-5 pb-6 pt-32 lg:block lg:px-0 lg:pb-0 lg:pt-0">
-        <div className="lg:absolute lg:left-[104px] lg:top-[190px] lg:w-[620px]">
+        <div className="lg:absolute lg:left-[max(24px,calc(50%-600px))] lg:top-[187px] lg:w-[620px]">
           <div className="flex flex-col gap-5 lg:gap-[22px]">
             <nav
               aria-label="Breadcrumb"
@@ -136,7 +139,7 @@ export function LedHero({ onQuote }: { onQuote: (p: Partial<LedPrefill>) => void
         <form
           aria-label={L("Quick rental quote", "快速租赁报价")}
           onSubmit={(e) => e.preventDefault()}
-          className={`led-slide flex flex-col gap-4 rounded-[28px] p-5 lg:absolute lg:right-12 lg:top-[100px] lg:w-[380px] lg:p-6 ${GLASS_INK}`}
+          className={`led-slide flex flex-col gap-4 rounded-[28px] p-5 lg:absolute lg:right-[max(24px,calc(50%-600px))] lg:top-[224px] lg:w-[380px] lg:p-6 ${GLASS_INK}`}
         >
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -155,26 +158,32 @@ export function LedHero({ onQuote }: { onQuote: (p: Partial<LedPrefill>) => void
             </span>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <label className="flex flex-col gap-1.5 text-[11px] font-medium text-white/60">
-              {L("Event type", "活动类型")}
-              <select value={type} onChange={(e) => setType(e.target.value)} className={FIELD}>
-                {RENT_TYPES.map(([slug, label]) => (
-                  <option key={slug} value={slug} className="text-black">
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="flex flex-col gap-1.5 text-[11px] font-medium text-white/60">
-              {L("Event date", "活动日期")}
-              <input
-                type="date"
-                min={todayISO()}
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className={FIELD}
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <label htmlFor="quick-type" className="text-[11px] font-medium text-white/60">
+                {L("Event type", "活动类型")}
+              </label>
+              <LedSelect
+                id="quick-type"
+                tone="dark"
+                value={type}
+                onChange={setType}
+                options={RENT_TYPES}
+                placeholder={L("Choose", "请选择")}
               />
-            </label>
+            </div>
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <label htmlFor="quick-date" className="text-[11px] font-medium text-white/60">
+                {L("Event date", "活动日期")}
+              </label>
+              <LedDatePicker
+                id="quick-date"
+                tone="dark"
+                value={date}
+                onChange={setDate}
+                min={todayISO()}
+                placeholder={L("Select date", "选择日期")}
+              />
+            </div>
           </div>
           <fieldset>
             <legend className="mb-1.5 text-[11px] font-medium text-white/60">
@@ -220,7 +229,7 @@ export function LedHero({ onQuote }: { onQuote: (p: Partial<LedPrefill>) => void
 
         {/* Spec strip */}
         <ul
-          className={`grid grid-cols-2 rounded-3xl lg:absolute lg:inset-x-[104px] lg:bottom-12 lg:grid-cols-4 ${GLASS_INK}`}
+          className={`grid grid-cols-2 rounded-3xl lg:absolute lg:inset-x-[max(24px,calc(50%-600px))] lg:bottom-7 lg:grid-cols-4 ${GLASS_INK}`}
         >
           {strip.map(({ icon: Icon, value, label }, i) => (
             <li

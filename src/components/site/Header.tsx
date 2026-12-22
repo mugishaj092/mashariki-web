@@ -14,6 +14,7 @@ import {
   Globe,
   Link2,
   MessageCircle,
+  MonitorPlay,
   Moon,
   Newspaper,
   Search,
@@ -31,14 +32,17 @@ import { SearchOverlay } from "./SearchOverlay";
 import { SiteImage } from "@/components/site/SiteImage";
 
 const PRIMARY_LINKS = [
-  { to: "/led-displays", key: "nav.led" },
   { to: "/solutions", key: "nav.solutions" },
   { to: "/projects", key: "nav.projects" },
   { to: "/products", key: "nav.products" },
   { to: "/about", key: "nav.about" },
 ] as const;
 
-const MOBILE_LINKS = [...PRIMARY_LINKS, { to: "/contact", key: "nav.contact" }] as const;
+const MOBILE_LINKS = [
+  { to: "/led-displays", key: "nav.led" },
+  ...PRIMARY_LINKS,
+  { to: "/contact", key: "nav.contact" },
+] as const;
 
 const MOBILE_CARDS = [
   { to: "/companies", icon: Building2, title: "nav.companies", text: "navMenu.companiesShort" },
@@ -336,7 +340,13 @@ export function Header() {
                     </span>
                     <CardText title={t("nav.news")} text={t("navMenu.newsText")} />
                   </Link>
-                  <div className="grid grid-rows-2 gap-3">
+                  <div className="grid grid-rows-3 gap-2.5">
+                    <ListItem
+                      to="/led-displays"
+                      icon={MonitorPlay}
+                      title={t("nav.led")}
+                      text={t("navMenu.ledText")}
+                    />
                     <ListItem
                       to="/partners"
                       icon={Link2}
@@ -536,7 +546,7 @@ function ListItem({
   title,
   text,
 }: {
-  to: "/partners" | "/careers";
+  to: "/led-displays" | "/partners" | "/careers";
   icon: LucideIcon;
   title: string;
   text: string;
@@ -544,14 +554,14 @@ function ListItem({
   return (
     <Link
       href={to}
-      className={`${MEGA_CARD} flex items-center gap-3.5 bg-hero-fg/[0.03] pl-4 pr-1.5`}
+      className={`${MEGA_CARD} flex items-center gap-3 bg-hero-fg/[0.03] pl-3 pr-1.5`}
     >
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border border-hero-fg/[0.14]">
-        <Icon className="h-[18px] w-[18px]" />
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-hero-fg/[0.14]">
+        <Icon className="h-4 w-4" />
       </span>
       <span className="min-w-0">
-        <span className="block text-base font-semibold leading-5">{title}</span>
-        <span className="mt-0.5 block text-[13px] leading-4 text-hero-fg/60">{text}</span>
+        <span className="block text-[15px] font-semibold leading-5">{title}</span>
+        <span className="block text-xs leading-4 text-hero-fg/60">{text}</span>
       </span>
     </Link>
   );

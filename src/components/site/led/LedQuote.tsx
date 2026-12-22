@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Calendar,
   Check,
+  ChevronDown,
   LoaderCircle,
   MapPin,
   Phone,
@@ -26,6 +27,7 @@ import {
   type LedMode,
   type LedPrefill,
 } from "@/lib/led";
+import { LedDatePicker, LedSelect } from "./fields";
 import { BTN, Eyebrow, GRADIENT, WA_TINT, WhatsAppGlyph } from "./shared";
 
 const CONTROL =
@@ -62,6 +64,7 @@ export function LedQuote({ prefill }: { prefill: LedPrefill }) {
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [attempt, setAttempt] = useState(0);
+  const [more, setMore] = useState(false);
 
   const rent = mode === "rent";
   const types = rent ? RENT_TYPES : BUY_TYPES;
@@ -85,6 +88,11 @@ export function LedQuote({ prefill }: { prefill: LedPrefill }) {
 
   const set = (k: keyof Values) => (e: { target: { value: string } }) => {
     setV((cur) => ({ ...cur, [k]: e.target.value }));
+    if (errors[k]) setErrors((cur) => ({ ...cur, [k]: undefined }));
+  };
+
+  const setVal = (k: keyof Values) => (value: string) => {
+    setV((cur) => ({ ...cur, [k]: value }));
     if (errors[k]) setErrors((cur) => ({ ...cur, [k]: undefined }));
   };
 
@@ -328,20 +336,15 @@ export function LedQuote({ prefill }: { prefill: LedPrefill }) {
                   <label htmlFor="led-type" className={label}>
                     {rent ? L("Event type", "活动类型") : L("Use", "用途")} *
                   </label>
-                  <select
+                  <LedSelect
                     id="led-type"
                     {...a11y("type")}
+                    invalid={Boolean(errors.type)}
                     value={v.type}
-                    onChange={set("type")}
-                    className={CONTROL}
-                  >
-                    <option value="">{L("Choose…", "请选择…")}</option>
-                    {types.map(([s, l]) => (
-                      <option key={s} value={s}>
-                        {l}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={setVal("type")}
+                    options={types}
+                    placeholder={L("Choose…", "请选择…")}
+                  />
                   {err("type")}
                 </div>
                 {rent && (
@@ -349,14 +352,14 @@ export function LedQuote({ prefill }: { prefill: LedPrefill }) {
                     <label htmlFor="led-date" className={label}>
                       {L("Event date", "活动日期")} *
                     </label>
-                    <input
+                    <LedDatePicker
                       id="led-date"
-                      type="date"
-                      min={todayISO()}
                       {...a11y("date")}
+                      invalid={Boolean(errors.date)}
                       value={v.date}
-                      onChange={set("date")}
-                      className={CONTROL}
+                      onChange={setVal("date")}
+                      min={todayISO()}
+                      placeholder={L("Select date", "选择日期")}
                     />
                     {err("date")}
                   </div>
@@ -365,60 +368,22 @@ export function LedQuote({ prefill }: { prefill: LedPrefill }) {
                   <label htmlFor="led-venue" className={label}>
                     {L("Venue", "场地")} *
                   </label>
-                  <select
+                  <LedSelect
                     id="led-venue"
                     {...a11y("venue")}
+                    invalid={Boolean(errors.venue)}
                     value={v.venue}
-                    onChange={set("venue")}
-                    className={CONTROL}
-                  >
-                    <option value="">{L("Indoor or outdoor", "室内或室外")}</option>
-                    <option value="indoor">{L("Indoor", "室内")}</option>
-                    <option value="outdoor">{L("Outdoor", "室外")}</option>
-                  </select>
+                    onChange={setVal("venue")}
+                    options={
+                      [
+                        ["indoor", L("Indoor", "室内")],
+                        ["outdoor", L("Outdoor", "室外")],
+                      ] as const
+                    }
+                    placeholder={L("Indoor or outdoor", "室内或室外")}
+                  />
                   {err("venue")}
                 </div>
-                <div>
-                  <label htmlFor="led-location" className={label}>
-                    {L("Location", "地点")}
-                  </label>
-                  <input
-                    id="led-location"
-                    name="location"
-                    value={v.location}
-                    onChange={set("location")}
-                    placeholder="e.g. Kigali Arena"
-                    className={CONTROL}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="led-size" className={label}>
-                    {L("Screen size (approx.)", "大屏尺寸（约）")}
-                  </label>
-                  <input
-                    id="led-size"
-                    name="size"
-                    value={v.size}
-                    onChange={set("size")}
-                    placeholder="e.g. 4 × 3 m"
-                    className={CONTROL}
-                  />
-                </div>
-                {rent && (
-                  <div>
-                    <label htmlFor="led-audience" className={label}>
-                      {L("Audience size", "观众规模")}
-                    </label>
-                    <input
-                      id="led-audience"
-                      name="audience"
-                      value={v.audience}
-                      onChange={set("audience")}
-                      placeholder="e.g. 500 people"
-                      className={CONTROL}
-                    />
-                  </div>
-                )}
                 <div>
                   <label htmlFor="led-name" className={label}>
                     {L("Full name", "姓名")} *
@@ -453,17 +418,81 @@ export function LedQuote({ prefill }: { prefill: LedPrefill }) {
               </div>
 
               <div>
-                <label htmlFor="led-details" className={label}>
-                  {L("Anything else?", "还有其他需求？")}
-                </label>
-                <textarea
-                  id="led-details"
-                  name="details"
-                  value={v.details}
-                  onChange={set("details")}
-                  placeholder="Content you'll show, timings, power on site…"
-                  className={`${CONTROL} h-24 resize-y py-3`}
-                />
+                <button
+                  type="button"
+                  aria-expanded={more}
+                  aria-controls="led-more"
+                  onClick={() => setMore((o) => !o)}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--c-accent)] hover:underline"
+                >
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-4 w-4 transition-transform ${more ? "rotate-180" : ""}`}
+                  />
+                  {more
+                    ? L("Hide extra details", "收起更多信息")
+                    : L("Add more details (optional)", "添加更多信息（可选）")}
+                </button>
+                {more && (
+                  <div id="led-more" className="mt-4 flex flex-col gap-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="led-location" className={label}>
+                          {L("Location", "地点")}
+                        </label>
+                        <input
+                          id="led-location"
+                          name="location"
+                          value={v.location}
+                          onChange={set("location")}
+                          placeholder="e.g. Kigali Arena"
+                          className={CONTROL}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="led-size" className={label}>
+                          {L("Screen size (approx.)", "大屏尺寸（约）")}
+                        </label>
+                        <input
+                          id="led-size"
+                          name="size"
+                          value={v.size}
+                          onChange={set("size")}
+                          placeholder="e.g. 4 × 3 m"
+                          className={CONTROL}
+                        />
+                      </div>
+                      {rent && (
+                        <div>
+                          <label htmlFor="led-audience" className={label}>
+                            {L("Audience size", "观众规模")}
+                          </label>
+                          <input
+                            id="led-audience"
+                            name="audience"
+                            value={v.audience}
+                            onChange={set("audience")}
+                            placeholder="e.g. 500 people"
+                            className={CONTROL}
+                          />
+                        </div>
+                      )}
+                    </div>
+                    <div>
+                      <label htmlFor="led-details" className={label}>
+                        {L("Anything else?", "还有其他需求？")}
+                      </label>
+                      <textarea
+                        id="led-details"
+                        name="details"
+                        value={v.details}
+                        onChange={set("details")}
+                        placeholder="Content you'll show, timings, power on site…"
+                        className={`${CONTROL} h-24 resize-y py-3`}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               <input
