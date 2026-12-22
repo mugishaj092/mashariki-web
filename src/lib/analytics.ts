@@ -1,6 +1,12 @@
 import { getSupabase } from "./supabase";
 
-export type SiteEvent = "page_view" | "product_view" | "whatsapp_click" | "form_submit";
+export type SiteEvent = 
+  | "page_view"
+  | "product_view"
+  | "whatsapp_click"
+  | "form_submit"
+  | "led_quote_submit"
+  | "led_whatsapp_click";
 
 const CONSENT_KEY = "mashariki_cookie_consent";
 const SESSION_KEY = "ml_visit";

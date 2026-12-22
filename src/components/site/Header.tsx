@@ -31,6 +31,7 @@ import { SearchOverlay } from "./SearchOverlay";
 import { SiteImage } from "@/components/site/SiteImage";
 
 const PRIMARY_LINKS = [
+  { to: "/led-displays", key: "nav.led" },
   { to: "/solutions", key: "nav.solutions" },
   { to: "/projects", key: "nav.projects" },
   { to: "/products", key: "nav.products" },
@@ -65,13 +66,14 @@ export function Header() {
   const { isLight, toggle: toggleTheme } = useTheme();
   // Transparent only at the very top, so hero text never scrolls behind the logo.
   const overHero = useOverHero(8);
+  const overLed = useOverHero(8, "/led-displays");
   // In light mode the navbar turns light once it has a background of its own.
-  const surface = overHero ? "" : "nav-surface";
+  const surface = overHero || overLed ? "" : "nav-surface";
   // The contact, products and about pages also run under the navbar, but keep the theme's text colours.
   const overContact = useOverHero(8, "/contact");
   const overProducts = useOverHero(8, "/products");
   const overAbout = useOverHero(8, "/about");
-  const atTop = overHero || overContact || overProducts || overAbout;
+  const atTop = overHero || overLed || overContact || overProducts || overAbout;
   const pathname = usePathname();
   const isActive = (to: string) =>
     to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
