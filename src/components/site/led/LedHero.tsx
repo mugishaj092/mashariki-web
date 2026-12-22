@@ -43,7 +43,7 @@ export function LedHero({ onQuote }: { onQuote: (p: Partial<LedPrefill>) => void
     <section
       id="top"
       aria-labelledby="led-title"
-      className="relative isolate mx-2.5 -mt-16 overflow-hidden rounded-[28px] bg-[#0b1512] text-white lg:mx-4 lg:min-h-[800px] lg:rounded-[32px]"
+      className="relative isolate mx-2.5 -mt-[54px] overflow-hidden rounded-[28px] bg-[#0b1512] text-white lg:mx-4 lg:-mt-12 lg:min-h-[800px] lg:rounded-[32px]"
     >
       <SiteImage
         src={stadium.src}
@@ -62,8 +62,12 @@ export function LedHero({ onQuote }: { onQuote: (p: Partial<LedPrefill>) => void
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,21,18,.75)_0%,rgba(11,21,18,.82)_50%,rgba(11,21,18,.96)_100%)] lg:bg-[linear-gradient(180deg,rgba(11,21,18,.7)_0%,rgba(11,21,18,0)_18%,rgba(11,21,18,0)_70%,rgba(11,21,18,.85)_100%)]"
       />
 
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-[104px] top-[100px] hidden h-px bg-white/[.12] xl:block"
+      />
       <div className="flex flex-col gap-8 px-5 pb-6 pt-32 lg:block lg:px-0 lg:pb-0 lg:pt-0">
-        <div className="lg:absolute lg:left-[104px] lg:top-[190px] lg:w-[620px]">
+        <div className="lg:absolute lg:left-[104px] lg:top-[171px] lg:w-[620px]">
           <div className="flex flex-col gap-5 lg:gap-[22px]">
             <nav
               aria-label="Breadcrumb"
@@ -136,7 +140,7 @@ export function LedHero({ onQuote }: { onQuote: (p: Partial<LedPrefill>) => void
         <form
           aria-label={L("Quick rental quote", "快速租赁报价")}
           onSubmit={(e) => e.preventDefault()}
-          className={`led-slide flex flex-col gap-4 rounded-[28px] p-5 lg:absolute lg:right-12 lg:top-[100px] lg:w-[380px] lg:p-6 ${GLASS_INK}`}
+          className={`led-slide flex flex-col gap-4 rounded-[28px] p-5 lg:absolute lg:right-[104px] lg:top-[208px] lg:w-[380px] lg:p-6 ${GLASS_INK}`}
         >
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -220,7 +224,7 @@ export function LedHero({ onQuote }: { onQuote: (p: Partial<LedPrefill>) => void
 
         {/* Spec strip */}
         <ul
-          className={`grid grid-cols-2 rounded-3xl lg:absolute lg:inset-x-[104px] lg:bottom-12 lg:grid-cols-4 ${GLASS_INK}`}
+          className={`grid grid-cols-2 rounded-3xl lg:absolute lg:inset-x-[104px] lg:bottom-7 lg:grid-cols-4 ${GLASS_INK}`}
         >
           {strip.map(({ icon: Icon, value, label }, i) => (
             <li
