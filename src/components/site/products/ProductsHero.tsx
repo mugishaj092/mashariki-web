@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { GRADIENT, useText } from "./text";
+import Link from "next/link";
 import { SiteImage } from "@/components/site/SiteImage";
 
 const TILES = [
@@ -172,6 +173,14 @@ export function ProductsHero({
                   </button>
                 ))}
               </div>
+
+              <Link
+                href="/led-displays"
+                className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[var(--c-accent)] hover:underline"
+              >
+                {L("Renting? See our LED rental service", "想租用？了解 LED 租赁服务")}
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
             </div>
 
             <ul className="grid grid-cols-2 gap-3 lg:gap-4">

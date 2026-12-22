@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/seo";
 // Public pages, most important first. Product pages are added from the catalogue.
 const PAGES: [path: string, priority: number][] = [
   ["/", 1],
+  ["/led-displays", 0.9],
   ["/products", 0.9],
   ["/solutions", 0.8],
   ["/projects", 0.8],

@@ -6,6 +6,7 @@ import { AboutHero } from "@/components/site/about/AboutHero";
 import { AboutProfile } from "@/components/site/about/AboutProfile";
 import { AboutSegments } from "@/components/site/about/AboutSegments";
 import { AboutValues } from "@/components/site/about/AboutValues";
+import { LedDisplaysSection } from "@/components/site/led/LedDisplaysSection";
 
 export function About() {
   return (
@@ -13,6 +14,7 @@ export function About() {
       <AboutHero />
       <AboutProfile />
       <AboutSegments />
+      <LedDisplaysSection />
       <AboutCompanies />
       <AboutValues />
       <AboutCta />
