@@ -80,14 +80,17 @@ export function AboutProfile() {
           </div>
 
           <div className="flex flex-col gap-5 text-[15px] leading-[1.7] text-[var(--c-muted)] lg:pt-[40px] lg:text-base">
-            <p className="text-[17px] leading-[1.6] text-[var(--c-text)] lg:text-lg">
+            <p className="lg:text-lg lg:leading-[1.6] lg:text-[var(--c-text)]">
               {L(
                 "Mashariki Life is headquartered in Rwanda, with deep market presence across eight East African countries.",
                 "Mashariki Life 总部位于卢旺达，业务深入东非八国市场。",
               )}
             </p>
-            <div className="relative overflow-hidden rounded-[20px] border border-[var(--c-border)] bg-[var(--c-surface)] py-5 pl-[26px] pr-[22px] shadow-[0_16px_32px_-16px_rgba(0,0,0,.08)]">
-              <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-1 ${GRADIENT}`} />
+            <div className="relative overflow-hidden rounded-[20px] border border-[var(--c-border)] bg-[var(--c-surface)] px-[22px] py-5 lg:pl-[26px] shadow-[0_16px_32px_-16px_rgba(0,0,0,.08)]">
+              <span
+                aria-hidden="true"
+                className={`absolute inset-y-0 left-0 hidden w-1 lg:block ${GRADIENT}`}
+              />
               <p className="text-[15px] font-semibold text-[var(--c-text)]">
                 {L("Formed by the merger of Thinda and Thinko", "由 Thinda 与 Thinko 合并而成")}
               </p>
@@ -124,11 +127,11 @@ export function AboutProfile() {
                   aria-hidden="true"
                   className={`absolute inset-x-0 top-0 hidden h-[3px] origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100 lg:block ${GRADIENT}`}
                 />
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[var(--c-border)] bg-[var(--c-surface-2)] text-[var(--c-accent)] transition-colors group-hover:border-transparent group-hover:bg-[#005a2c] group-hover:text-white lg:h-11 lg:w-11">
+                <span className="hidden h-10 w-10 shrink-0 place-items-center rounded-xl border border-[var(--c-border)] bg-[var(--c-surface-2)] text-[var(--c-accent)] transition-colors group-hover:border-transparent group-hover:bg-[#005a2c] group-hover:text-white lg:grid lg:h-11 lg:w-11">
                   <Icon aria-hidden="true" className="h-[18px] w-[18px]" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-hero text-[32px] font-bold leading-none tracking-[-.04em] text-[var(--c-accent)] tabular-nums lg:text-[38px]">
+                  <p className="font-hero text-[40px] font-bold leading-none tracking-[-.04em] text-[var(--c-accent)] tabular-nums lg:text-[38px]">
                     <CountUp to={fact.n} />
                   </p>
                   <p className="mt-2 text-sm font-semibold">{zh ? fact.label.zh : fact.label.en}</p>

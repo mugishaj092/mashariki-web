@@ -79,7 +79,7 @@ export function AboutSegments() {
           {PROCESS.map(({ icon: Icon, title, sub }, i) => (
             <li
               key={i}
-              className="flex items-center gap-3.5 rounded-[20px] border border-[var(--c-border)] bg-[var(--c-surface)] p-[18px]"
+              className="flex items-center gap-3.5 rounded-[20px] border border-[var(--c-border)] bg-[var(--c-surface)] p-3.5 lg:p-[18px]"
             >
               <span
                 className={`grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[14px] ${GRADIENT}`}

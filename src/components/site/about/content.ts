@@ -1,6 +1,6 @@
 import solarCanopy from "@/assets/images/hero/solar-canopy.webp";
 import landscapeGarden from "@/assets/images/hero/landscape-garden.webp";
-import glassPendants from "@/assets/images/hero/glass-pendants.webp";
+import livingLighting from "@/assets/images/hero/living-lighting.webp";
 import streetLights from "@/assets/images/hero/solar-street-lights.webp";
 import ledFacade from "@/assets/images/hero/led-facade.webp";
 import batteryStorage from "@/assets/images/hero/battery-storage.webp";
@@ -78,7 +78,7 @@ export const SEGMENTS = [
   },
   {
     href: "/products",
-    image: glassPendants.src,
+    image: livingLighting.src,
     title: { en: "Premium Home Living", zh: "品质家居" },
     desc: {
       en: "Premium home materials, finishes and smart living solutions.",
