@@ -34,6 +34,7 @@ import { ScrollVideo } from "@/components/site/ScrollVideo";
 import { HowWeAreBuilt } from "@/components/site/HowWeAreBuilt";
 import { GreenEnergy } from "@/components/site/GreenEnergy";
 import { Sectors } from "@/components/site/Sectors";
+import { LedDisplaysSection } from "@/components/site/led/LedDisplaysSection";
 import { Reveal } from "@/components/site/motion/Reveal";
 import { pick } from "@/lib/brand-pages";
 import { SHOWROOM } from "@/lib/home-content";
@@ -405,6 +406,9 @@ export function Index() {
   return (
     <>
       <Hero />
+
+      {/* LED DISPLAYS: the main business, rent or buy */}
+      <LedDisplaysSection />
 
       {/* HOW THE GROUP IS BUILT: THINDA + THINKO = MASHARIKI LIFE */}
       <HowWeAreBuilt />

@@ -10,6 +10,44 @@ import { CompanyLogo, GRADIENT } from "./shared";
 const external = { target: "_blank", rel: "noopener noreferrer" };
 const rise = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
+function MergerStrip({
+  className = "",
+  style,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  const { L } = useText();
+  return (
+    <div
+      style={style}
+      className={`about-rise flex-wrap items-center gap-2.5 lg:mt-10 ${className}`}
+    >
+      <span className="text-[13px] text-[var(--c-subtle)]">
+        {L("Formed by the merger of", "由以下公司合并而成")}
+      </span>
+      <div className="flex flex-nowrap items-center gap-2 sm:gap-2.5">
+        {COMPANIES.map((c, i) => (
+          <span key={c.key} className="contents">
+            {i > 0 && (
+              <span aria-hidden="true" className="text-sm text-[var(--c-subtle)]">
+                +
+              </span>
+            )}
+            <a
+              href="#companies"
+              aria-label={c.name}
+              className="rounded-full border border-[var(--c-border)] bg-[var(--c-surface-2)] p-1 transition hover:border-[var(--c-border-strong)]"
+            >
+              <CompanyLogo src={c.logo} name={c.name} small />
+            </a>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function AboutHero() {
   const { zh, L } = useText();
 
@@ -86,34 +124,11 @@ export function AboutHero() {
                 </a>
               </div>
 
-              <div
-                style={rise(4)}
-                className="about-rise mt-2 flex flex-wrap items-center gap-2.5 lg:mt-10"
-              >
-                <span className="text-[13px] text-[var(--c-subtle)]">
-                  {L("Formed by the merger of", "由以下公司合并而成")}
-                </span>
-                {COMPANIES.map((c, i) => (
-                  <span key={c.key} className="contents">
-                    {i > 0 && (
-                      <span aria-hidden="true" className="text-sm text-[var(--c-subtle)]">
-                        +
-                      </span>
-                    )}
-                    <a
-                      href="#companies"
-                      aria-label={c.name}
-                      className="rounded-full border border-[var(--c-border)] bg-[var(--c-surface-2)] p-1 transition hover:border-[var(--c-border-strong)]"
-                    >
-                      <CompanyLogo src={c.logo} name={c.name} small />
-                    </a>
-                  </span>
-                ))}
-              </div>
+              <MergerStrip className="hidden lg:flex" style={rise(4)} />
             </div>
 
             {/* Collage */}
-            <div className="flex flex-col gap-3 lg:gap-4">
+            <div className="flex flex-col gap-3 px-2.5 lg:gap-4 lg:px-0">
               <div className="relative h-[210px] overflow-hidden rounded-[22px] shadow-[0_24px_48px_-16px_rgba(0,0,0,.14)] lg:h-[330px] lg:rounded-[26px]">
                 <SiteImage
                   src={SHOWROOM_PHOTO}
@@ -170,6 +185,7 @@ export function AboutHero() {
                   </div>
                 ))}
               </div>
+              <MergerStrip className="mt-3 flex lg:hidden" />
             </div>
           </div>
         </div>

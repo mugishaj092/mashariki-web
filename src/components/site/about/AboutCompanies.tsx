@@ -44,7 +44,7 @@ export function AboutCompanies() {
             </div>
 
             <div className="flex flex-1 flex-col gap-[18px] p-[18px] lg:p-7">
-              <div className="flex items-center gap-3.5">
+              <div className="flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:gap-3.5">
                 <CompanyLogo src={c.logo} name={c.name} />
                 <div>
                   <h3 className="font-hero text-[19px] font-bold leading-tight lg:text-2xl">
@@ -103,17 +103,15 @@ export function AboutCompanies() {
           <Plus aria-hidden="true" className="h-3.5 w-3.5 text-white/60" />
           <span>Thinko</span>
           <span aria-hidden="true">=</span>
-          <span className="flex items-center gap-2.5">
-            <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-white">
-              <SiteImage
-                src="/brand-logo.png"
-                alt=""
-                sizes="40px"
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span className="font-hero text-[17px] font-bold">Mashariki Life</span>
+          <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-white">
+            <SiteImage
+              src="/brand-logo.png"
+              alt=""
+              sizes="40px"
+              className="h-full w-full object-contain"
+            />
           </span>
+          <span className="w-full font-hero text-[17px] font-bold lg:w-auto">Mashariki Life</span>
         </div>
         <p className="pr-3 text-sm font-medium text-white/75">
           {L(

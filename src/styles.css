@@ -787,7 +787,8 @@ body:has(.brand-thinko) .scroll-progress {
 /* Contact page. Light and dark share one layout; only these colours change. */
 .contact-ui,
 .products-ui,
-.about-ui {
+.about-ui,
+.led-ui {
   --c-bg: #0b1512;
   --c-bg-rgb: 11 21 18;
   --c-surface: #121e1a;
@@ -805,7 +806,8 @@ body:has(.brand-thinko) .scroll-progress {
 
 .light .contact-ui,
 .light .products-ui,
-.light .about-ui {
+.light .about-ui,
+.light .led-ui {
   --c-bg: #f5f7f2;
   --c-bg-rgb: 244 246 241;
   --c-surface: #ffffff;
@@ -820,7 +822,8 @@ body:has(.brand-thinko) .scroll-progress {
 
 .contact-ui :focus-visible,
 .products-ui :focus-visible,
-.about-ui :focus-visible {
+.about-ui :focus-visible,
+.led-ui :focus-visible {
   outline: 2px solid var(--c-accent);
   outline-offset: 2px;
 }
@@ -1145,4 +1148,117 @@ body:has(.brand-thinko) .scroll-progress {
   background: linear-gradient(90deg, #005a2c, #003a19);
   border-color: transparent;
   color: #fff;
+}
+
+/* LED Displays: section + page. Tokens come from .led-ui above; motion only when allowed. */
+@keyframes led-pulse {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes led-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes led-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+@keyframes led-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes led-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.led-step,
+.led-line {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .led-ui .led-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #25d366;
+    animation: led-pulse 2s ease-out infinite;
+  }
+  .led-ui .led-rise {
+    opacity: 0;
+    animation: about-fade-up 450ms ease-out forwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  .led-ui .led-slide {
+    opacity: 0;
+    animation: led-slide-in 500ms ease-out 150ms forwards;
+  }
+  .led-ui .led-zoom {
+    animation: led-zoom 20s ease-in-out infinite alternate;
+  }
+  .led-ui .led-media {
+    transition: transform 500ms ease-out;
+  }
+  .led-ui .led-hover:hover .led-media {
+    transform: scale(1.05);
+  }
+  .led-ui .led-lift {
+    transition:
+      transform 300ms ease-out,
+      border-color 300ms;
+  }
+  .led-ui .led-lift:hover {
+    transform: translateY(-4px);
+  }
+  /* "How renting works": the line draws, then each step fades up as it arrives. */
+  .led-ui .led-how .led-line {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .led-ui .led-how .led-step {
+    opacity: 0;
+  }
+  .led-ui .led-how.is-in .led-line {
+    animation: led-draw 1.2s ease-out forwards;
+  }
+  .led-ui .led-how.is-in .led-step {
+    animation: about-fade-up 500ms ease-out forwards;
+    animation-delay: calc(var(--i, 0) * 250ms);
+  }
+  @media (max-width: 63.99rem) {
+    .led-ui .led-how .led-line {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    .led-ui .led-how.is-in .led-line {
+      animation-name: led-draw-y;
+    }
+  }
+}
+.led-ui .led-card-border:hover {
+  border-color: color-mix(in srgb, var(--c-accent) 40%, transparent);
 }

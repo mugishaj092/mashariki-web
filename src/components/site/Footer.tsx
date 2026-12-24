@@ -99,6 +99,7 @@ const COLS = [
     titleKey: "footer.businesses",
     links: [
       { labelKey: "nav.solutions", to: "/solutions" },
+      { labelKey: "nav.led", to: "/led-displays" },
       { labelKey: "nav.products", to: "/products" },
       { labelKey: "nav.projects", to: "/projects" },
       { labelKey: "nav.partners", to: "/partners" },
