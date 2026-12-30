@@ -1,15 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { GALLERY } from "@/lib/images";
-import { PARTNERS } from "@/lib/content";
-import { getPartners } from "@/lib/api";
 import { Hero } from "@/components/site/Hero";
-import { Section, SectionHeader } from "@/components/site/Section";
-import { Counter } from "@/components/site/Counter";
 import { CtaLink } from "@/components/site/Button";
-import { Gallery } from "@/components/site/Gallery";
 import { ScrollVideo } from "@/components/site/ScrollVideo";
 import { HowWeAreBuilt } from "@/components/site/HowWeAreBuilt";
 import { GreenEnergy } from "@/components/site/GreenEnergy";
@@ -18,14 +11,12 @@ import { LedDisplaysSection } from "@/components/site/led/LedDisplaysSection";
 import { Reveal } from "@/components/site/motion/Reveal";
 import { useI18n } from "@/lib/i18n/i18n";
 import { ProductsServices } from "@/components/site/home/ProductsServices";
+import { AuthorisedBrands } from "@/components/site/home/AuthorisedBrands";
+import { SelectedWork } from "@/components/site/home/SelectedWork";
 import { ShowroomFloors } from "@/components/site/home/ShowroomFloors";
 
 export function Index() {
   const { t } = useI18n();
-  const [partners, setPartners] = useState(PARTNERS);
-  useEffect(() => {
-    getPartners().then(setPartners);
-  }, []);
 
   return (
     <>
@@ -46,45 +37,11 @@ export function Index() {
       {/* GREEN ENERGY: four solutions as photo cards */}
       <GreenEnergy />
 
-      <Section className="pt-10 sm:pt-14">
-        <div className="space-y-10">
-          <div>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHeader
-                eyebrow={t("ecosystem.selectedWork.eyebrow")}
-                title={t("ecosystem.selectedWork.title")}
-              />
-              <CtaLink to="/projects" variant="outline">
-                {t("home.allProjects")} <ArrowRight className="h-4 w-4" />
-              </CtaLink>
-            </div>
-            <div className="mt-8">
-              <Gallery items={GALLERY.slice(0, 6)} showFilter={false} />
-            </div>
-          </div>
+      {/* SELECTED WORK */}
+      <SelectedWork />
 
-          <div>
-            <SectionHeader
-              align="center"
-              eyebrow={t("ecosystem.trustedWith.eyebrow")}
-              title={t("ecosystem.trustedWith.title")}
-            />
-            <div className="mt-8 grid grid-cols-3 gap-6 sm:grid-cols-4 md:grid-cols-6">
-              {partners.map((p, i) => (
-                <Reveal
-                  key={p}
-                  distance={20}
-                  scale={0.92}
-                  delay={(i % 6) * 0.05}
-                  className="rounded-xl border border-border/60 bg-card px-4 py-6 text-center font-display text-sm font-semibold text-muted-foreground transition hover:text-foreground"
-                >
-                  {p}
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Section>
+      {/* AUTHORISED BRANDS */}
+      <AuthorisedBrands />
 
       {/* SHOWROOM */}
       <ShowroomFloors />

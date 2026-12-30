@@ -1499,3 +1499,290 @@ body:has(.brand-thinko) .scroll-progress {
     animation-delay: calc(var(--i, 0) * 60ms);
   }
 }
+
+/* Home "Selected work": carousel on phones, grid from tablet, bento on desktop. */
+.sw-scroll {
+  scrollbar-width: none;
+}
+.sw-scroll::-webkit-scrollbar {
+  display: none;
+}
+.sw-grid {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 20px;
+  margin: -6px -20px;
+  padding: 6px 20px;
+}
+.sw-grid > li {
+  display: flex;
+  flex: 0 0 min(300px, calc(100vw - 60px));
+  height: 460px;
+  scroll-snap-align: start;
+}
+.sw-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #0b1512;
+  color: #fff;
+  padding: 18px;
+  box-shadow: 0 20px 40px -18px rgb(0 0 0 / 12%);
+}
+.sw-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sw-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgb(11 21 18 / 0.3) 0%,
+    rgb(11 21 18 / 0) 25%,
+    rgb(11 21 18 / 0.08) 50%,
+    rgb(11 21 18 / 0.92) 100%
+  );
+}
+/* The hero card has much more text, so its shade starts higher. */
+.sw-card--hero .sw-shade {
+  background: linear-gradient(
+    180deg,
+    rgb(11 21 18 / 0.3) 0%,
+    rgb(11 21 18 / 0) 22%,
+    rgb(11 21 18 / 0.55) 52%,
+    rgb(11 21 18 / 0.95) 100%
+  );
+}
+.home-ui .sw-card:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+.sw-arrow__icon {
+  transform: rotate(-45deg);
+}
+
+@media (min-width: 48rem) {
+  .sw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .sw-grid > li {
+    height: auto;
+    min-height: 280px;
+  }
+  .sw-card {
+    padding: 20px;
+  }
+  .sw-grid--bento > li:first-child,
+  .sw-grid--bento > li:last-child {
+    grid-column: 1 / -1;
+  }
+  .sw-grid--bento > li:first-child {
+    min-height: 420px;
+  }
+}
+@media (min-width: 75rem) {
+  .sw-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sw-grid > li {
+    min-height: 300px;
+  }
+  .sw-grid--bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 300px);
+    grid-template-areas:
+      "hero hero hero a a a"
+      "hero hero hero b b b"
+      "c c d d e e";
+  }
+  .sw-grid.sw-grid--bento > li {
+    grid-area: var(--area);
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw-card {
+    transition:
+      transform 250ms ease-out,
+      box-shadow 250ms ease-out;
+  }
+  .sw-img {
+    transition: transform 600ms ease-out;
+  }
+  .sw-arrow__icon {
+    transition: transform 250ms ease-out;
+  }
+  @media (hover: hover) and (min-width: 64rem) {
+    .sw-card:hover {
+      transform: translateY(-4px);
+    }
+    .sw-card:hover .sw-img {
+      transform: scale(1.06);
+    }
+  }
+}
+@media (hover: hover) and (min-width: 64rem) {
+  .sw-card:hover .sw-shade {
+    box-shadow: inset 0 -120px 90px -60px rgb(11 21 18 / 0.45);
+  }
+  .sw-card:hover .sw-arrow {
+    background: linear-gradient(90deg, #005a2c, #003a19);
+    color: #fff;
+  }
+  .sw-card:hover .sw-arrow__icon {
+    transform: rotate(0deg);
+  }
+}
+
+/* Home "Authorised brands": two logo rows that loop in opposite directions. Each track holds
+   the row six times and moves by exactly half. Durations are three times the design's, because
+   each half is three rows long. */
+.brand-row {
+  overflow: hidden;
+  padding: 4px 0 8px;
+  margin: -4px 0 -8px;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.brand-track {
+  --gap: 12px;
+  display: flex;
+  width: max-content;
+  gap: var(--gap);
+  animation: brand-marquee 102s linear infinite;
+  will-change: transform;
+}
+.brand-row--reverse .brand-track {
+  animation-direction: reverse;
+  animation-duration: 120s;
+}
+.brand-row:hover .brand-track,
+.brand-row:focus-within .brand-track,
+.brand-row:active .brand-track {
+  animation-play-state: paused;
+}
+@keyframes brand-marquee {
+  to {
+    transform: translateX(calc(-50% - var(--gap) / 2));
+  }
+}
+.brand-tile {
+  display: flex;
+  height: 80px;
+  width: 168px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.brand-name {
+  font-family: var(--font-hero);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--c-subtle);
+}
+.brand-logo {
+  max-height: 34px;
+  max-width: 120px;
+  object-fit: contain;
+  transform: scale(var(--scale, 1));
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+.brand-tile:hover,
+.brand-tile:focus-visible {
+  border-color: color-mix(in srgb, var(--c-accent) 45%, transparent);
+  box-shadow: 0 16px 32px -14px rgb(0 0 0 / 8%);
+}
+.brand-tile:hover .brand-logo,
+.brand-tile:focus-visible .brand-logo {
+  filter: none;
+  opacity: 1;
+}
+.brand-tile:hover .brand-name,
+.brand-tile:focus-visible .brand-name {
+  color: var(--c-text);
+}
+
+@media (min-width: 48rem) {
+  .brand-track {
+    --gap: 16px;
+    animation-duration: 120s;
+  }
+  .brand-row--reverse .brand-track {
+    animation-duration: 138s;
+  }
+  .brand-tile {
+    height: 96px;
+    width: 208px;
+  }
+  .brand-name {
+    font-size: 17px;
+  }
+  .brand-logo {
+    max-height: 40px;
+    max-width: 140px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-tile {
+    transition:
+      transform 250ms ease-out,
+      border-color 250ms ease-out,
+      box-shadow 250ms ease-out;
+  }
+  .brand-logo {
+    transition:
+      filter 250ms,
+      opacity 250ms;
+  }
+  .brand-tile:hover,
+  .brand-tile:focus-visible {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-row {
+    mask-image: none;
+  }
+  .brand-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+  .brand-track > [aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Home: neighbouring sections share one gap instead of stacking both paddings. */
+#led-displays + #products-services,
+#projects + #brands,
+#brands + #showroom {
+  padding-top: 0;
+}
+#products-services:has(+ .built-ui) {
+  padding-bottom: 0;
+}
